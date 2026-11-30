@@ -368,3 +368,22 @@ input[type="range"] { width: 100%; accent-color: var(--ciano); height: 32px; cur
 .plano .plano-preco { font-family: var(--titulo); font-size: 34px; color: var(--texto); margin-bottom: 12px; }
 .plano-pago { border-color: rgba(41, 182, 255, .45); background: linear-gradient(180deg, rgba(41, 182, 255, .08), transparent 60%), var(--painel); }
 @media (max-width: 700px) { .planos { grid-template-columns: 1fr; } }
+
+/* Support tiers: five cards in a row, one highlighted; stack on small screens. */
+/* Níveis de apoio: cinco cartões lado a lado, um em destaque; empilham em tela pequena. */
+.niveis-apoio { margin-top: clamp(40px, 6vw, 64px); }
+.niveis-titulo { margin: 0 0 8px; font-family: var(--titulo); text-transform: uppercase; letter-spacing: .12em; font-size: clamp(20px, 2.4vw, 26px); }
+.niveis { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; counter-reset: nivel; }
+.nivel { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 22px 18px; border-radius: var(--raio); background: var(--painel); border: 1px solid var(--borda); transition: transform .3s cubic-bezier(.22,1,.36,1), border-color .2s cubic-bezier(.4,0,.2,1); }
+.nivel:hover { transform: translateY(-4px); border-color: rgba(41, 182, 255, .45); }
+.nivel p { margin: 0; }
+.nivel-nome { font-family: var(--titulo); text-transform: uppercase; letter-spacing: .2em; font-size: 13px; color: var(--ciano); }
+.nivel-nome::before { counter-increment: nivel; content: counter(nivel) " · "; color: var(--texto-2); }
+.nivel-valor { font-family: var(--titulo); font-size: 28px; color: var(--texto); }
+.nivel-valor > span { display: block; font-family: inherit; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--texto-2); }
+.nivel ul { margin: 12px 0 0; padding: 0 0 0 16px; color: var(--texto-2); font-size: 14px; line-height: 1.45; display: grid; gap: 6px; }
+.nivel-destaque { border-color: rgba(41, 182, 255, .6); background: linear-gradient(180deg, rgba(41, 182, 255, .12), transparent 65%), var(--painel); box-shadow: 0 0 0 4px rgba(41, 182, 255, .08); }
+.nivel-selo { position: absolute; top: -11px; left: 18px; padding: 3px 10px; border-radius: 999px; background: var(--ciano); color: #0c0c0e; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+@media (max-width: 1000px) { .niveis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .niveis { grid-template-columns: 1fr; gap: 16px; } }
+@media (prefers-reduced-motion: reduce) { .nivel, .nivel:hover { transition: none; transform: none; } }
