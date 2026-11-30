@@ -359,3 +359,12 @@ input[type="range"] { width: 100%; accent-color: var(--ciano); height: 32px; cur
 .pix-nome { margin: 0; font-size: 14px; color: var(--texto-2); }
 .pix-copiar { align-self: center; padding: 10px 16px; font-size: 13px; }
 @media (max-width: 760px) { .apoio { grid-template-columns: 1fr; } .pix { justify-self: center; } }
+
+/* Plans: free and paid cards / Planos: cartões grátis e pago */
+.planos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 860px; margin: 36px auto 0; }
+.plano { padding: 28px; border-radius: var(--raio); background: var(--painel); border: 1px solid var(--borda); }
+.plano p { color: var(--texto-2); margin: 0; }
+.plano .plano-nome { font-family: var(--titulo); text-transform: uppercase; letter-spacing: .2em; font-size: 14px; color: var(--ciano); margin-bottom: 6px; }
+.plano .plano-preco { font-family: var(--titulo); font-size: 34px; color: var(--texto); margin-bottom: 12px; }
+.plano-pago { border-color: rgba(41, 182, 255, .45); background: linear-gradient(180deg, rgba(41, 182, 255, .08), transparent 60%), var(--painel); }
+@media (max-width: 700px) { .planos { grid-template-columns: 1fr; } }

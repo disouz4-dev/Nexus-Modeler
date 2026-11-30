@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nexus Inside</title>
-<meta name="description" content="Nexus Inside: o hub para instalar firmwares próprios em pedaleiras multiefeitos. Em desenvolvimento." data-en="Nexus Inside: the hub for installing custom firmware on multi-effects pedalboards. In development.">
+<meta name="description" content="Nexus Inside: o hub para instalar firmwares próprios em pedaleiras multiefeitos, com planos grátis e pagos. Em desenvolvimento." data-en="Nexus Inside: the hub for installing custom firmware on multi-effects pedalboards, with free and paid plans. In development.">
 <meta name="theme-color" content="#0c0c0e">
 <meta property="og:title" content="Nexus Inside — firmware novo para a sua pedaleira">
 <meta property="og:description" content="O hub para instalar firmwares próprios em pedaleiras multiefeitos. Em desenvolvimento.">
@@ -14,8 +14,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../estilo.css?v=20261130">
-<link rel="stylesheet" href="../porta.css?v=20261130">
+<link rel="stylesheet" href="../estilo.css?v=20261130b">
+<link rel="stylesheet" href="../porta.css?v=20261130b">
 </head>
 <body>
 
@@ -102,6 +102,7 @@
       <svg viewBox="-2 -2 416 100" role="img" aria-hidden="true"><use href="#logo-inside"/></svg>
     </a>
     <nav class="menu" aria-label="Seções" data-aria-en="Sections">
+      <a href="#apoiar"><span class="pt">Apoiar</span><span class="en" lang="en">Support</span></a>
       <a href="#o-que-e"><span class="pt">O que é</span><span class="en" lang="en">What it is</span></a>
       <a href="#como"><span class="pt">Como vai funcionar</span><span class="en" lang="en">How it will work</span></a>
       <a href="#riscos"><span class="pt">Riscos</span><span class="en" lang="en">Risks</span></a>
@@ -111,7 +112,7 @@
       <button class="idioma" type="button" id="trocar-idioma" aria-label="Read this page in English" data-aria-en="Ler a página em português">
         <span class="pt"><b>PT</b> <span aria-hidden="true">/</span> EN</span><span class="en">PT <span aria-hidden="true">/</span> <b>EN</b></span>
       </button>
-      <a class="botao botao-linha botao-pequeno" href="../modeler/">Nexus Modeler</a>
+      <a class="botao botao-principal botao-pequeno" href="#apoiar"><span class="pt">Apoiar</span><span class="en" lang="en">Support</span></a>
     </div>
   </div>
 </header>
@@ -129,11 +130,33 @@
     </h1>
     <p class="lead pt">O Nexus Inside é o hub para instalar firmwares próprios em pedaleiras multiefeitos. Você escolhe o firmware, instala pelo computador e o aparelho ganha uma vida nova.</p>
     <p class="lead en" lang="en">Nexus Inside is the hub for installing custom firmware on multi-effects pedalboards. Pick a firmware, install it from your computer, and the unit gets a new life.</p>
+    <ul class="selos"><li><span class="pt">Planos grátis e pagos</span><span class="en" lang="en">Free and paid plans</span></li></ul>
     <div class="chamadas">
-      <a class="botao botao-principal" href="#acompanhar"><span class="pt">Acompanhar o projeto</span><span class="en" lang="en">Follow the project</span></a>
+      <a class="botao botao-principal" href="#apoiar"><span class="pt">Apoiar o projeto</span><span class="en" lang="en">Support the project</span></a>
       <a class="botao botao-linha" href="#como"><span class="pt">Como vai funcionar</span><span class="en" lang="en">How it will work</span></a>
     </div>
     <div class="inside-ilustra"><img src="../img/inside-pedaleira.webp" width="1600" height="900" alt="Pedaleira multiefeitos com tela colorida, botões de metal, pisantes iluminados e pedal de expressão." data-alt-en="Multi-effects pedalboard with a color screen, metal knobs, lit footswitches and an expression pedal."></div>
+  </div>
+</section>
+
+<!-- SUPPORT: right after the opening, so nobody misses it. -->
+<!-- APOIAR: logo depois da abertura, para ninguém deixar de ver. -->
+<section class="secao inside-apoio" id="apoiar">
+  <div class="contem apoio">
+    <div>
+      <p class="chapeu"><span class="pt">Apoiar</span><span class="en" lang="en">Support</span></p>
+      <h2><span class="pt">O Nexus Inside precisa de você</span><span class="en" lang="en">Nexus Inside needs you</span></h2>
+      <p class="lead pt">Fazer firmware para pedaleira custa caro: cada aparelho testado precisa ser comprado, e cada versão leva meses de trabalho. O seu apoio é o que faz o Nexus Inside sair do papel.</p>
+      <p class="lead en" lang="en">Building pedalboard firmware is expensive: every unit we test has to be bought, and every version takes months of work. Your support is what gets Nexus Inside off the ground.</p>
+      <p class="pt">Aponte a câmera do app do seu banco para o QR, ou copie o código e cole em "Pix copia e cola". Você escolhe o valor.</p>
+      <p class="en" lang="en">Point your bank app's camera at the QR, or copy the code and paste it into "Pix copia e cola". You choose the amount.</p>
+    </div>
+    <div class="pix">
+      <p class="pix-titulo"><span class="pt">Pix</span><span class="en" lang="en">Pix (Brazil)</span></p>
+      <img class="pix-qr" src="../img/pix-qr.svg" width="240" height="240" alt="QR Code do Pix para apoiar o Nexus." data-alt-en="Pix QR code to support Nexus.">
+      <p class="pix-nome">Diego di Souza</p>
+      <button type="button" class="copiar pix-copiar" data-copiar="00020101021126580014br.gov.bcb.pix01360351e595-3db3-4437-b1ea-bad4d92832c65204000053039865802BR5925DIEGO ISRAEL SOUZA DOS SA6009SAO PAULO622905251M8PDZ9VPAGYD4CASHNX1BNFS6304466A" aria-label="Copiar o código Pix" data-aria-en="Copy the Pix code"><span class="pt">Copiar o código Pix</span><span class="en" lang="en">Copy the Pix code</span></button>
+    </div>
   </div>
 </section>
 
@@ -142,8 +165,8 @@
   <div class="contem">
     <p class="chapeu"><span class="pt">O que é</span><span class="en" lang="en">What it is</span></p>
     <h2><span class="pt">Um hub, um firmware e um editor</span><span class="en" lang="en">A hub, a firmware and an editor</span></h2>
-    <p class="lead pt">O Nexus Inside é da família Nexus, feito pelo mesmo desenvolvedor do Nexus Modeler, e é um projeto separado dele.</p>
-    <p class="lead en" lang="en">Nexus Inside belongs to the Nexus family, made by the same developer as Nexus Modeler, and is a separate project.</p>
+    <p class="lead pt">O Nexus Inside é da família Nexus, feito pelo mesmo desenvolvedor do Nexus Modeler, e é um projeto separado dele. Vai ter plano grátis e plano pago.</p>
+    <p class="lead en" lang="en">Nexus Inside belongs to the Nexus family, made by the same developer as Nexus Modeler, and is a separate project. It will have a free plan and a paid plan.</p>
     <div class="recursos" style="margin-top:36px">
       <article class="recurso">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="1.8"/><circle cx="20" cy="5" r="1.8"/><circle cx="4" cy="19" r="1.8"/><circle cx="20" cy="19" r="1.8"/><path d="M5.5 6.2 9.8 10M18.5 6.2 14.2 10M5.5 17.8 9.8 14M18.5 17.8 14.2 14"/></svg>
@@ -259,7 +282,8 @@
     <p class="lead pt">O projeto está no começo. As novidades saem aqui, no site do Nexus.</p>
     <p class="lead en" lang="en">The project is just starting. News comes out here, on the Nexus site.</p>
     <div class="chamadas">
-      <a class="botao botao-principal" href="../modeler/"><span class="pt">Conhecer o Nexus Modeler</span><span class="en" lang="en">Meet Nexus Modeler</span></a>
+      <a class="botao botao-principal" href="#apoiar"><span class="pt">Apoiar o Nexus Inside</span><span class="en" lang="en">Support Nexus Inside</span></a>
+      <a class="botao botao-linha" href="../modeler/"><span class="pt">Conhecer o Nexus Modeler</span><span class="en" lang="en">Meet Nexus Modeler</span></a>
     </div>
   </div>
 </section>
@@ -275,6 +299,6 @@
   </div>
 </footer>
 
-<script src="../porta.js?v=20261130" defer></script>
+<script src="../porta.js?v=20261130b" defer></script>
 </body>
 </html>

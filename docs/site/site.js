@@ -7,12 +7,12 @@
   var textos = {
     pt: {
       titulo: "Nexus Modeler",
-      descricao: "A qualidade da captura com a facilidade da modelagem. Plugin de guitarra gratuito para Windows, Mac e Linux que toca capturas NAM A2 da TONE3000.",
+      descricao: "A qualidade da captura com a facilidade da modelagem. Plugin de guitarra para Windows, Mac e Linux que toca capturas NAM A2 da TONE3000, com planos grátis e pagos.",
       demoTitulo: "Botão de ganho com as posições de 0 a 10"
     },
     en: {
       titulo: "Nexus Modeler",
-      descricao: "Capture quality with the ease of modeling. A free guitar plugin for Windows, Mac and Linux that plays NAM A2 captures from TONE3000.",
+      descricao: "Capture quality with the ease of modeling. A guitar plugin for Windows, Mac and Linux that plays NAM A2 captures from TONE3000, with free and paid plans.",
       demoTitulo: "Gain knob with positions from 0 to 10"
     }
   };

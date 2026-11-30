@@ -54,6 +54,28 @@
 
   aplicarIdioma(idiomaInicial());
 
+  // Copy buttons (Pix code): clipboard first, select-and-copy as fallback.
+  // Botões de copiar (código Pix): área de transferência primeiro, selecionar e copiar como reserva.
+  document.querySelectorAll("[data-copiar]").forEach(function (botao) {
+    botao.addEventListener("click", function () {
+      var texto = botao.getAttribute("data-copiar");
+      var antes = botao.innerHTML;
+      var feito = function () {
+        botao.classList.add("copiado");
+        botao.innerHTML = '<span class="pt">Copiado</span><span class="en" lang="en">Copied</span>';
+        setTimeout(function () { botao.classList.remove("copiado"); botao.innerHTML = antes; }, 1600);
+      };
+      var reserva = function () {
+        var campo = document.createElement("textarea");
+        campo.value = texto; document.body.appendChild(campo); campo.select();
+        try { document.execCommand("copy"); feito(); } catch (e) { /* nothing else to try / nada mais a tentar */ }
+        document.body.removeChild(campo);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texto).then(feito, reserva);
+      else reserva();
+    });
+  });
+
   // Door title enters word by word: wrap each word in a span with its index (--w).
   // O título da porta entra palavra por palavra: cada palavra vira um span com o seu número (--w).
   document.querySelectorAll("[data-palavras] > span").forEach(function (linha) {

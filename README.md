@@ -2,7 +2,7 @@
 
 **A qualidade da captura com a facilidade da modelagem.**
 
-Plugin de guitarra gratuito para Windows, Mac e Linux.
+Plugin de guitarra para Windows, Mac e Linux, com planos grátis e pagos.
 
 Site do projeto: https://disouz4-dev.github.io/Nexus-Modeler/
 
@@ -284,7 +284,7 @@ Criado por **Diego di Souza** ([disouz4](https://github.com/disouz4-dev)).
 
 ## Licença
 
-O Nexus Modeler é gratuito, mas o código dele é fechado. Este repositório guarda
+O Nexus Modeler tem planos grátis e pagos, e o código dele é fechado. Este repositório guarda
 o site, a arte dos equipamentos, as notas de versão e os instaladores; o código
 do programa fica num repositório privado. Todos os direitos reservados (veja
 [LICENSE](LICENSE)). Os componentes de terceiros e as licenças deles estão em

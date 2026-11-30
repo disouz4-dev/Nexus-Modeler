@@ -141,3 +141,15 @@
 .inside-alerta strong { color: #ffd38a; font-weight: 600; }
 .inside-cuidados .recurso svg { color: var(--alerta, #f5b03a); }
 .inside-cuidados { --alerta: #f5b03a; }
+
+/* Plans line on each door card / Linha de planos em cada cartão da porta */
+.p-planos { margin: -10px 0 18px; font-size: 13px; letter-spacing: .02em; color: var(--texto-3); }
+/* Support pill in the door bar / Pílula Apoiar na barra da porta */
+.p-nav .p-nav-apoiar { color: #04121b; background: var(--ciano); padding: 7px 14px; border-radius: 980px; font-weight: 600; margin-block: -7px; }
+.p-nav .p-nav-apoiar:hover { color: #04121b; background: var(--ciano-claro); }
+
+/* Inside support band: stands out from the rest of the page. */
+/* Faixa de apoio do Inside: se destaca do resto da página. */
+.inside-apoio { background: radial-gradient(80% 120% at 100% 50%, rgba(41, 182, 255, .16), transparent 60%), var(--fundo-2); border-block: 1px solid rgba(41, 182, 255, .35); }
+.inside-apoio .pix { border-color: rgba(41, 182, 255, .5); box-shadow: 0 0 0 6px rgba(41, 182, 255, .08), 0 30px 60px -30px rgba(41, 182, 255, .5); }
+.inside-apoio h2 { color: var(--texto); }
