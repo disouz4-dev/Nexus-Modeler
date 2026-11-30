@@ -1,0 +1,143 @@
+/* Door page (root) and Nexus Inside page. Loaded after estilo.css and reuses its tokens. */
+/* Porta (raiz) e página do Nexus Inside. Vem depois do estilo.css e usa as mesmas variáveis. */
+
+/* ---------- Door / Porta ----------
+   EN: two equal product cards (Apple/Google), cut-out renders staged by the page, timed entrance (Microsoft/Amazon), PlayStation-style ring on hover.
+   PT: dois cartões iguais (Apple/Google), renders recortados com luz feita pela página, entrada com hora certa (Microsoft/Amazon), anel do PlayStation no hover. */
+.p-corpo {
+  --p-fonte: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", sans-serif;
+  --p-cartao: #111114;
+  --p-cartao-2: #16161a;
+  --p-entrar: cubic-bezier(.22, 1, .36, 1);
+  --p-suave: cubic-bezier(.33, 0, 0, 1);
+  --p-ui: cubic-bezier(.4, 0, .2, 1);
+  --p-raio: 28px;
+  background: var(--fundo); color: var(--texto); font-family: var(--p-fonte); color-scheme: dark;
+}
+
+/* Thin frosted bar / Barra fina e fosca */
+.p-barra { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(12, 12, 14, .78); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(255, 255, 255, .06); }
+.p-barra-miolo { max-width: 1024px; margin: 0 auto; height: 44px; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); display: flex; align-items: center; justify-content: space-between; }
+.p-icone svg { width: 20px; height: auto; }
+.p-nav { display: flex; gap: 32px; }
+.p-nav a, .p-idioma { color: var(--texto-2); font: 12px/1 var(--p-fonte); text-decoration: none; transition: color .24s var(--p-ui); }
+.p-nav a:hover, .p-idioma:hover { color: var(--texto); }
+.p-idioma { background: none; border: 0; cursor: pointer; padding: 10px 0; min-width: 32px; text-align: right; }
+
+/* Ambient light drifting at the top / Luz de fundo andando devagar no alto */
+.p-main { position: relative; padding: 0 max(12px, env(safe-area-inset-right, 0px)) 12px max(12px, env(safe-area-inset-left, 0px)); isolation: isolate; }
+.p-luz { position: absolute; inset: -120px 0 auto; height: 900px; z-index: -1; pointer-events: none; overflow: hidden; }
+.p-luz::before, .p-luz::after { content: ""; position: absolute; width: 70vw; height: 620px; border-radius: 50%; opacity: .6; }
+.p-luz::before { left: 5vw; top: 0; background: radial-gradient(closest-side, rgba(15, 95, 214, .45), rgba(15, 95, 214, .12) 55%, transparent); }
+.p-luz::after { right: 5vw; top: 60px; background: radial-gradient(closest-side, rgba(41, 182, 255, .28), rgba(41, 182, 255, .08) 55%, transparent); }
+
+.p-pergunta { font-family: var(--titulo); font-weight: 500; text-transform: uppercase; letter-spacing: .05em; font-size: clamp(28px, 3.8vw, 52px); line-height: 1.05; text-align: center; padding: clamp(32px, 3.6vw, 56px) 16px clamp(24px, 2.4vw, 36px); margin: 0; text-wrap: balance; }
+.p-palavra { display: inline-block; }
+
+/* Two equal cards / Dois cartões iguais */
+.p-blocos { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 1560px; margin: 0 auto; }
+.p-bloco { position: relative; }
+.p-cartao { position: relative; height: 100%; min-height: clamp(540px, calc(100svh - 220px), 700px); display: flex; flex-direction: column; align-items: center; text-align: center; overflow: hidden; isolation: isolate; border-radius: var(--p-raio); padding-top: clamp(40px, 4.5vw, 56px); background: linear-gradient(180deg, var(--p-cartao-2), var(--p-cartao) 55%); border: 1px solid rgba(255, 255, 255, .06); }
+/* Cursor spotlight (set by porta.js) / Foco de luz que segue o cursor (porta.js) */
+.p-cartao::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .5s var(--p-suave); background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 30%), rgba(41, 182, 255, .10), transparent 60%); }
+.p-bloco:hover .p-cartao::before { opacity: 1; }
+/* PlayStation ring, also the keyboard focus / Anel do PlayStation, também o foco do teclado */
+.p-bloco::after { content: ""; position: absolute; inset: -7px; border-radius: calc(var(--p-raio) + 7px); padding: 2px; pointer-events: none; opacity: 0; transform: scale(.985); transition: opacity .3s var(--p-ui), transform .5s var(--p-entrar);
+  background: linear-gradient(135deg, var(--ciano-claro), rgba(41, 182, 255, .25) 45%, var(--azul-fundo) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.p-bloco:hover::after, .p-bloco:focus-within::after { opacity: 1; transform: none; }
+
+.p-texto { position: relative; z-index: 2; padding: 0 24px; display: flex; flex-direction: column; align-items: center; }
+.p-marca { margin: 0 0 14px; width: min(320px, 72vw); }
+.p-marca svg { width: 100%; height: auto; }
+.p-tipo { font-family: var(--titulo); text-transform: uppercase; letter-spacing: .34em; font-size: 13px; font-weight: 500; color: var(--ciano); margin: 0 0 12px; padding-left: .34em; }
+.p-frase { font-size: clamp(19px, 1.7vw, 24px); line-height: 1.25; letter-spacing: -.01em; font-weight: 500; color: var(--texto); max-width: 22ch; margin: 0 0 22px; text-wrap: balance; }
+.p-acoes { display: flex; align-items: center; justify-content: center; gap: 22px; flex-wrap: wrap; }
+.p-botao { display: inline-flex; align-items: center; min-height: 44px; padding: 0 24px; border-radius: 980px; background: var(--ciano); color: #04121b; font: 600 16px/1 var(--p-fonte); text-decoration: none; transition: background .24s var(--p-ui), transform .2s var(--p-ui); }
+.p-botao:hover { background: var(--ciano-claro); color: #04121b; }
+.p-botao:active { transform: scale(.98); }
+/* The main button covers the whole card, so the card is one big link. */
+/* O botão principal cobre o cartão inteiro: o cartão vira um link só. */
+.p-entrar::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: var(--p-raio); }
+.p-mais, .p-breve { position: relative; z-index: 3; display: inline-flex; align-items: center; gap: 6px; font: 500 16px/1 var(--p-fonte); color: var(--ciano); text-decoration: none; }
+.p-mais svg { width: 8px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s var(--p-entrar); }
+.p-mais:hover { color: var(--ciano-claro); }
+.p-mais:hover svg { transform: translateX(3px); }
+.p-breve { color: var(--texto-3); }
+
+/* Product stage: glow behind, render, floor shadow / Palco: luz atrás, render, sombra no chão */
+.p-palco { position: relative; flex: 1; width: 100%; display: flex; align-items: flex-end; justify-content: center; min-height: 260px; margin-top: 16px; perspective: 1200px; }
+.p-brilho { position: absolute; left: 50%; bottom: 8%; width: 78%; height: 70%; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(41, 182, 255, .28), rgba(15, 95, 214, .12) 55%, transparent 100%); opacity: .7; transition: opacity .6s var(--p-suave), transform .8s var(--p-suave); }
+.p-bloco:hover .p-brilho { opacity: 1; transform: translateX(-50%) scale(1.08); }
+.p-produto { position: relative; z-index: 1; display: block; height: auto; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--s, 1)); transition: transform .7s var(--p-suave); will-change: transform; }
+.p-bloco:hover .p-produto { --s: 1.04; }
+.p-amp { width: min(80%, 600px); margin-bottom: clamp(52px, 6vw, 84px); filter: drop-shadow(0 22px 26px rgba(0, 0, 0, .55)); }
+.p-chao { position: absolute; left: 50%; bottom: clamp(38px, 4.6vw, 66px); width: 70%; height: 34px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .75), transparent); filter: blur(6px); }
+.p-ped { width: min(92%, 680px); margin-bottom: 4%; }
+
+.p-rodape { text-align: center; font-size: 12px; color: var(--texto-3); padding: 28px 16px 36px; }
+.p-rodape a { color: var(--texto-2); text-decoration: none; }
+.p-rodape a:hover { color: var(--ciano); }
+
+/* Timed entrance, only when motion is welcome / Entrada com hora certa, só quando movimento é bem-vindo */
+@media (prefers-reduced-motion: no-preference) {
+  .p-barra { animation: p-aparece .8s var(--p-ui) both; }
+  .p-luz::before { animation: p-deriva 18s ease-in-out infinite alternate; }
+  .p-luz::after { animation: p-deriva 22s ease-in-out -6s infinite alternate-reverse; }
+  .p-palavra { animation: p-sobe .8s var(--p-entrar) both; animation-delay: calc(.12s + var(--w, 0) * 55ms); }
+  .p-bloco { animation: p-sobe-cartao 1s var(--p-entrar) both; animation-delay: calc(.45s + var(--i, 0) * 120ms); }
+  .p-produto { animation: p-revela 1.8s var(--p-suave) both; animation-delay: calc(.75s + var(--i, 0) * 120ms); }
+  .p-bloco:nth-child(2) .p-produto { animation-delay: .87s; }
+  .p-brilho { animation: p-respira 7s ease-in-out 2.4s infinite; }
+}
+@keyframes p-aparece { from { opacity: 0; } }
+@keyframes p-sobe { from { opacity: 0; transform: translateY(28px); } }
+@keyframes p-sobe-cartao { from { opacity: 0; transform: translateY(40px); } }
+@keyframes p-revela { from { clip-path: inset(100% 0 0 0); scale: 1.08; } to { clip-path: inset(-20% -20% -20% -20%); scale: 1; } }
+@keyframes p-respira { 50% { opacity: .95; } }
+@keyframes p-deriva { to { transform: translate3d(6vw, 40px, 0) scale(1.1); } }
+
+@media (max-width: 834px) {
+  .p-blocos { grid-template-columns: 1fr; gap: 24px; }
+  .p-cartao { min-height: 0; }
+  .p-palco { min-height: 0; margin-top: 32px; }
+  .p-amp { margin-bottom: 64px; }
+  .p-chao { bottom: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .p-produto, .p-brilho, .p-bloco::after, .p-cartao::before { transition: none; }
+  .p-bloco:hover .p-produto { --s: 1; }
+}
+
+/* "In development" badge, used on the Inside page. */
+/* Selo "Em desenvolvimento", usado na página do Inside. */
+.selo-dev { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border: 1px solid rgba(41, 182, 255, 0.4); border-radius: 999px; font: 600 12px/1 var(--corpo); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ciano-claro); }
+.selo-dev::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ciano); box-shadow: 0 0 0 3px rgba(41, 182, 255, 0.2); }
+
+.porta-rodape { position: relative; text-align: center; font-size: 13px; color: var(--texto-3); padding: 0 var(--margem) 28px; }
+.porta-rodape a { color: var(--texto-2); }
+
+/* ---------- Inside page / Página do Inside ---------- */
+.inside-passos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; counter-reset: passo; margin-top: 36px; }
+.inside-passos li { list-style: none; background: var(--painel); border: 1px solid var(--borda); border-radius: var(--raio); padding: 24px; counter-increment: passo; }
+.inside-passos li::before { content: counter(passo, decimal-leading-zero); display: block; font-family: var(--titulo); font-size: 30px; color: var(--ciano); margin-bottom: 10px; letter-spacing: 0.04em; }
+.inside-passos h3 { font-size: 17px; margin-bottom: 8px; }
+.inside-passos p { color: var(--texto-2); font-size: 15px; margin: 0; }
+.inside-passos { padding: 0; }
+.inside-duas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 36px; }
+.inside-ilustra { width: min(820px, 100%); margin: 16px auto 48px; }
+.inside-ilustra img { width: 100%; height: auto; }
+
+@media (max-width: 860px) {
+  .inside-passos, .inside-duas { grid-template-columns: 1fr; }
+}
+
+/* Risk warning on the Inside page: warning amber, separate from the cyan accent. */
+/* Aviso de risco na página do Inside: âmbar de alerta, separado do ciano da marca. */
+.inside-alerta { --alerta: #f5b03a; display: flex; gap: 18px; align-items: flex-start; margin: 28px 0 32px; padding: 22px 24px; border-radius: var(--raio); border: 1px solid rgba(245, 176, 58, .45); background: linear-gradient(180deg, rgba(245, 176, 58, .10), rgba(245, 176, 58, .04)); }
+.inside-alerta > svg { flex-shrink: 0; width: 28px; height: 28px; color: var(--alerta); margin-top: 2px; }
+.inside-alerta p { color: var(--texto); margin: 0 0 10px; max-width: 75ch; }
+.inside-alerta p:last-child { margin-bottom: 0; }
+.inside-alerta strong { color: #ffd38a; font-weight: 600; }
+.inside-cuidados .recurso svg { color: var(--alerta, #f5b03a); }
+.inside-cuidados { --alerta: #f5b03a; }

@@ -6,7 +6,7 @@ Plugin de guitarra gratuito para Windows, Mac e Linux.
 
 Site do projeto: https://disouz4-dev.github.io/Nexus-Modeler/
 
-Criado por **Diego de Souza**, desenvolvedor ([@disouz4-dev](https://github.com/disouz4-dev)).
+Criado por **Diego di Souza** ([disouz4](https://github.com/disouz4-dev)).
 
 Hoje o guitarrista escolhe entre dois mundos:
 
@@ -330,7 +330,7 @@ O que mudou em cada versão está em [NOTAS-DE-VERSAO.md](NOTAS-DE-VERSAO.md).
 
 ## Autor
 
-Criado por **Diego de Souza**, desenvolvedor ([@disouz4-dev](https://github.com/disouz4-dev)).
+Criado por **Diego di Souza** ([disouz4](https://github.com/disouz4-dev)).
 
 ## Licença
 
