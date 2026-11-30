@@ -37,8 +37,7 @@ Tudo isso toca capturas do
 [Neural Amp Modeler](https://github.com/sdatkinson/NeuralAmpModelerCore)
 (NAM A2 Full e A2 Lite).
 
-> **Estado atual: versão de teste publicada (0.2.0-beta.4).** Dá para
-> baixar e testar nos três sistemas. Funcionam o motor de troca de capturas,
+> **Estado atual: downloads suspensos até a próxima versão.** Funcionam o motor de troca de capturas,
 > a tela 3D com 94 cabeçotes (de guitarra e de baixo), 29 caixas e 63
 > pedais, o afinador de rack no começo da cadeia, a cadeia com
 > dois cabeçotes e pedal A/B, as capturas da TONE3000 dentro do programa (a
@@ -272,57 +271,8 @@ ele oferece mandar o relatório do travamento.
 
 ## Como instalar
 
-Pelo site, cada sistema tem o botão do instalador e o comando do terminal:
-https://disouz4-dev.github.io/Nexus-Modeler/#sistemas
-
-Os instaladores ficam na página de
-[lançamentos](https://github.com/disouz4-dev/Nexus-Modeler/releases/latest)
-(hoje, a versão de teste 0.2.0-beta.4). Depois de instalado, o Nexus
-avisa sozinho quando sai uma versão nova e instala com um clique.
-
-### Windows
-
-Instalador: `NexusModeler-<versão>-Windows-instalador.exe`. Instala o VST3 e
-o programa independente, com atalho no menu Iniciar, e pergunta o idioma.
-
-Pelo terminal (PowerShell, sem administrador; o VST3 vai para a pasta VST3 do
-usuário):
-
-```powershell
-irm https://disouz4-dev.github.io/Nexus-Modeler/instalar.ps1 | iex
-```
-
-### Mac
-
-Instalador: `NexusModeler-<versão>-Mac.dmg`. Abra o `.dmg` e depois
-**Instalar Nexus Modeler.pkg**; em **Tipo de instalação**, escolha VST3, AU
-e/ou o programa independente. Enquanto o instalador não for assinado pela
-Apple, abra com o botão direito e **Abrir** na primeira vez.
-
-Pelo terminal (sem administrador; plugins em `~/Library/Audio/Plug-Ins` e o
-programa em `~/Applications`):
-
-```bash
-curl -fsSL https://disouz4-dev.github.io/Nexus-Modeler/instalar.sh | bash
-```
-
-### Linux
-
-Instalador para Debian, Ubuntu e derivados: `NexusModeler-<versão>-Linux-amd64.deb`
-(`sudo apt install ./NexusModeler-<versão>-Linux-amd64.deb`). Instala o VST3
-em `/usr/lib/vst3`, o LV2 em `/usr/lib/lv2` e o programa `nexus-modeler`, com
-atalho no menu.
-
-Pelo terminal, em qualquer distribuição (sem administrador; `~/.vst3`,
-`~/.lv2` e `~/.local/bin`):
-
-```bash
-curl -fsSL https://disouz4-dev.github.io/Nexus-Modeler/instalar.sh | bash
-```
-
-Os comandos do terminal perguntam o idioma (ou use `--idioma pt-BR`, por
-exemplo). Os pacotes são gerados pelo fluxo `.github/workflows/pacotes.yml`
-(scripts em `packaging/`).
+**Downloads suspensos.** O Nexus Modeler está temporariamente indisponível
+para baixar. Os downloads voltam assim que a próxima versão estiver pronta.
 
 ## Novidades
 

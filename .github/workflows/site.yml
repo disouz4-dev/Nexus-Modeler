@@ -32,10 +32,8 @@ jobs:
 
       - uses: actions/configure-pages@v5
 
-      # Os instaladores de terminal também ficam no site, para o comando ser
-      # curto: curl -fsSL https://disouz4-dev.github.io/Nexus-Modeler/instalar.sh | bash
-      - name: Instaladores de terminal no site
-        run: cp packaging/instalar.sh packaging/instalar.ps1 packaging/instalar-windows.ps1 docs/site/
+      # EN: downloads suspended (30/11): the terminal installers are no longer published on the site.
+      # PT: downloads suspensos (30/11): os instaladores de terminal não são mais publicados no site.
 
       - uses: actions/upload-pages-artifact@v4
         with:
