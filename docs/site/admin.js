@@ -18,7 +18,7 @@ const em = () => raiz.getAttribute("data-lang") === "en";
 // Neutral product names (same as conta.js).
 // Nomes neutros dos produtos (os mesmos do conta.js).
 const PRODUTOS = {
-  "fw-a1": ["Firmware da pedaleira compacta", "Compact pedalboard firmware"],
+  "fw-a1": ["Firmware da Cube Baby", "Cube Baby firmware"],
   "fw-a2": ["Firmware da pedaleira de chão", "Floor pedalboard firmware"]
 };
 const ESTADOS = { paga: ["Paga", "Paid"], concedida: ["Concedida", "Granted"], estornada: ["Estornada", "Refunded"], cancelada: ["Cancelada", "Cancelled"] };

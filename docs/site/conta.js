@@ -12,6 +12,7 @@ import {
   getFirestore, collection, query, where, getDocs, doc, getDoc, setDoc, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
+import { LOJA, NIVEL } from "./loja.js";
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -58,10 +59,10 @@ function mostrar(vista) {
   if (alvo && document.activeElement && document.activeElement !== document.body) { alvo.setAttribute("tabindex", "-1"); alvo.focus({ preventScroll: true }); }
 }
 
-// Neutral product names: no brand, model or chip until the INPI filing.
-// Nomes neutros dos produtos: sem marca, modelo ou chip até o depósito no INPI.
+// Product names: the unit is named since 01/12 (cleared by the lawyer); the floor unit keeps a neutral name for now.
+// Nomes dos produtos: o aparelho é citado pelo nome desde 01/12 (liberado pelo advogado); o de chão segue neutro por ora.
 const PRODUTOS = {
-  "fw-a1": ["Firmware da pedaleira compacta", "Compact pedalboard firmware"],
+  "fw-a1": ["Firmware da Cube Baby", "Cube Baby firmware"],
   "fw-a2": ["Firmware da pedaleira de chão", "Floor pedalboard firmware"]
 };
 const ESTADOS = { paga: ["Paga", "Paid"], concedida: ["Concedida", "Granted"], estornada: ["Estornada", "Refunded"], cancelada: ["Cancelada", "Cancelled"] };
@@ -123,7 +124,10 @@ async function listarCompras(u) {
     const li = document.createElement("li");
     const info = document.createElement("div");
     const nome = document.createElement("b");
-    nome.textContent = par(PRODUTOS, c.produto);
+    // The plan after the unit (Essentials or Pro; the old single "completo" plan reads as Pro).
+    // O plano depois do aparelho (Essentials ou Pro; o plano único antigo "completo" aparece como Pro).
+    const planoNome = { essentials: "Essentials", pro: "Pro", completo: "Pro" }[c.plano] || "";
+    nome.textContent = par(PRODUTOS, c.produto) + (planoNome ? " · " + planoNome : "");
     const quando = document.createElement("small");
     const data = c.criadaEm && c.criadaEm.toDate ? c.criadaEm.toDate() : null;
     quando.textContent = data ? data.toLocaleDateString(em() ? "en" : "pt-BR") : "";
@@ -262,32 +266,90 @@ function ligarConta() {
 }
 
 // ----- Purchase page / Página de compra -----
+// Loads Paddle.js once, on demand, and sets the environment and the public token.
+// Carrega o Paddle.js uma vez, só quando precisa, e põe o ambiente e o token público.
+let paddlePronto = null;
+function carregarPaddle(aoTerminar) {
+  if (paddlePronto) return paddlePronto;
+  paddlePronto = new Promise((ok, falha) => {
+    const sc = document.createElement("script");
+    sc.src = "https://cdn.paddle.com/paddle/v2/paddle.js";
+    sc.onload = () => {
+      try {
+        if (LOJA.ambiente === "sandbox") window.Paddle.Environment.set("sandbox");
+        window.Paddle.Initialize({ token: LOJA.token, eventCallback: (ev) => { if (ev && ev.name === "checkout.completed") aoTerminar(); } });
+        ok(window.Paddle);
+      } catch (e) { falha(e); }
+    };
+    sc.onerror = falha;
+    document.head.appendChild(sc);
+  });
+  return paddlePronto;
+}
+
 function ligarCompra() {
-  // Neutral product keys only: lowercase letters, digits and hyphens.
-  // Só chaves de produto neutras: letras minúsculas, números e hífen.
-  const produto = (new URLSearchParams(location.search).get("produto") || "").trim();
-  if (!/^[a-z0-9][a-z0-9-]{0,39}$/.test(produto)) { mostrar("sem-produto"); return; }
-  document.querySelector("[data-produto]").textContent = produto;
-  const volta = "../comprar/?produto=" + produto;
+  // Neutral product keys only, and a known plan; Pro is the default.
+  // Só chaves de produto neutras e um plano conhecido; a Pro é o padrão.
+  const qs = new URLSearchParams(location.search);
+  const produto = (qs.get("produto") || "").trim();
+  const plano = (qs.get("plano") || "pro").trim();
+  const item = LOJA.produtos[produto];
+  const oferta = item && item.planos[plano];
+  if (!/^[a-z0-9][a-z0-9-]{0,39}$/.test(produto) || !oferta) { mostrar("sem-produto"); return; }
+  document.querySelector("[data-produto]").textContent = item.aparelho;
+  document.querySelector("[data-plano]").textContent = oferta.nome;
+  document.querySelector("[data-preco]").textContent = oferta.preco;
+  document.querySelector("[data-preco-botao]").textContent = oferta.preco;
+  const volta = "../comprar/?produto=" + produto + "&plano=" + plano;
   document.querySelector("[data-ir-entrar]").href = "../conta/?volta=" + encodeURIComponent(volta) + "#entrar";
+  const fimPagamento = () => {
+    document.querySelector("[data-pagar]").hidden = true;
+    document.querySelector("[data-pago]").hidden = false;
+  };
   onAuthStateChanged(auth, (u) => {
     if (!u) { mostrar("fora"); return; }
     registrarConta(u);
     document.querySelector("[data-email]").textContent = u.email || "";
     mostrar("pronto");
-    // Already bought and paid: say so instead of offering checkout again.
-    // Já comprou e pagou: avisa em vez de oferecer o pagamento de novo.
-    // A paid or granted purchase wins; otherwise a creator record that covers this product.
-    // Compra paga ou concedida vem primeiro; senão, registro de criador que cubra este produto.
+    if (qs.get("pago") === "1") { fimPagamento(); return; }
+    // A paid or granted purchase of this plan or a higher one wins; otherwise a creator record that covers it.
+    // Compra paga ou concedida deste plano ou de um mais alto vem primeiro; senão, registro de criador que cubra o produto.
     Promise.all([
       getDoc(doc(db, "compras", u.uid + "_" + produto)).catch(() => null),
       lerCriador(u)
     ]).then(([d, c]) => {
-      const paga = !!d && d.exists() && LIBERA.includes(d.data().estado);
+      const dados = d && d.exists() ? d.data() : null;
+      const valida = !!dados && LIBERA.includes(dados.estado);
+      const nivelTem = valida ? (NIVEL[dados.plano] || NIVEL.pro) : 0;
+      const paga = nivelTem >= NIVEL[plano];
       const criador = !paga && criadorLibera(c, produto);
       document.querySelector("[data-ja-tem]").hidden = !paga;
       document.querySelector("[data-ja-criador]").hidden = !criador;
-      document.querySelector("[data-pagar]").hidden = paga || criador;
+      if (paga || criador) return;
+      document.querySelectorAll("[data-subir]").forEach((e) => { e.hidden = !(valida && nivelTem < NIVEL[plano]); });
+      const aberto = !!LOJA.token && !!oferta.priceId;
+      document.querySelector("[data-em-breve]").hidden = aberto;
+      document.querySelector("[data-pagar]").hidden = !aberto;
+      if (!aberto) return;
+      const botao = document.querySelector("[data-abrir-pagamento]");
+      const erro = document.querySelector("[data-erro-pagamento]");
+      botao.onclick = () => {
+        erro.hidden = true;
+        carregarPaddle(fimPagamento).then((P) => {
+          // The uid, product and plan travel with the order; the payment Worker reads them to write the purchase.
+          // O uid, o produto e o plano vão junto com o pedido; o Worker do pagamento lê esses dados para gravar a compra.
+          P.Checkout.open({
+            items: [{ priceId: oferta.priceId, quantity: 1 }],
+            customer: { email: u.email },
+            customData: { uid: u.uid, email: (u.email || "").toLowerCase(), produto, plano },
+            settings: { displayMode: "overlay", locale: em() ? "en" : "pt-BR", theme: "dark",
+                        successUrl: location.origin + location.pathname + "?produto=" + produto + "&plano=" + plano + "&pago=1" }
+          });
+        }).catch(() => {
+          erro.textContent = em() ? "The payment window didn't open. Turn off the ad blocker for this site and try again." : "A janela de pagamento não abriu. Desligue o bloqueador de anúncios para este site e tente de novo.";
+          erro.hidden = false;
+        });
+      };
     });
   });
 }

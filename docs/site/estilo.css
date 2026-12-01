@@ -576,3 +576,21 @@ input[type="range"] { width: 100%; accent-color: var(--ciano); height: 32px; cur
 .fw-aviso h3 { font-size: 19px; color: #ffd68a; margin-bottom: 10px; }
 .fw-aviso p { color: var(--texto-2); font-size: 15px; margin: 0 0 10px; max-width: 80ch; }
 .fw-aviso p:last-child { margin-bottom: 0; }
+
+/* STORE: price and buy button on each firmware card, the store page and the pay block on /comprar/. */
+/* LOJA: preço e botão de comprar em cada firmware, a página da loja e o bloco de pagar em /comprar/. */
+.fw-acao { margin-top: auto; display: grid; gap: 12px; border-top: 1px solid var(--borda); padding-top: 18px; }
+.fw-fora + .fw-acao { margin-top: 0; }
+.fw-valor { margin: 0; font-family: var(--titulo); font-size: 30px; letter-spacing: 0.04em; color: var(--texto); }
+.fw-valor small { font-family: var(--corpo); font-size: 13px; letter-spacing: 0; color: var(--texto-3); margin-left: 6px; }
+.fw-acao .botao { width: 100%; }
+.fw-acao .nota { margin: 0; }
+.loja-aparelho { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 48px); align-items: center; margin-top: 40px; background: var(--painel); border: 1px solid var(--borda); border-radius: var(--raio); padding: clamp(18px, 3vw, 28px); }
+.loja-foto { display: block; background: radial-gradient(ellipse at 50% 35%, #1d2128, #101114 75%); border-radius: 12px; padding: 18px; }
+.loja-texto h2 { font-size: 30px; margin-bottom: 8px; }
+.loja-texto p { margin: 0 0 6px; color: var(--texto-2); }
+.loja-grade { margin-top: 20px; }
+.conta-pagar { display: grid; gap: 10px; }
+.conta-pagar .botao { width: 100%; }
+.conta-pagar .nota { margin: 0; }
+@media (max-width: 760px) { .loja-aparelho { grid-template-columns: minmax(0, 1fr); } }

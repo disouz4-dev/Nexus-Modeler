@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../estilo.css?v=20261201e">
+<link rel="stylesheet" href="../estilo.css?v=20261201f">
 <link rel="stylesheet" href="../porta.css?v=20261130b">
 </head>
 <body>
@@ -137,7 +137,9 @@
       <section class="conta-vista" data-vista="pronto" hidden>
         <h2><span class="pt">Sua compra</span><span class="en" lang="en">Your purchase</span></h2>
         <dl class="conta-ficha">
-          <dt><span class="pt">Produto</span><span class="en" lang="en">Product</span></dt><dd><code data-produto></code></dd>
+          <dt><span class="pt">Aparelho</span><span class="en" lang="en">Unit</span></dt><dd data-produto></dd>
+          <dt><span class="pt">Firmware</span><span class="en" lang="en">Firmware</span></dt><dd data-plano></dd>
+          <dt><span class="pt">Preço</span><span class="en" lang="en">Price</span></dt><dd data-preco></dd>
           <dt><span class="pt">Conta</span><span class="en" lang="en">Account</span></dt><dd data-email></dd>
         </dl>
         <div class="conta-aviso conta-aviso-ok" data-ja-tem hidden>
@@ -148,9 +150,21 @@
           <p class="pt">A sua conta de criador de conteúdo já libera esta firmware. Abra o Nexus Inside Editor para instalar.</p>
           <p class="en" lang="en">Your content creator account already unlocks this firmware. Open Nexus Inside Editor to install it.</p>
         </div>
-        <div class="conta-aviso" data-pagar>
+        <div class="conta-aviso" data-em-breve hidden>
           <p class="pt">O pagamento abre em breve. Quando abrir, este mesmo link leva direto ao pagamento.</p>
           <p class="en" lang="en">Payment opens soon. When it does, this same link goes straight to checkout.</p>
+        </div>
+        <div class="conta-pagar" data-pagar hidden>
+          <p class="nota pt" data-subir hidden>Você já tem a Essentials. A Pro inclui tudo dela e mais o resto.</p>
+          <p class="nota en" lang="en" data-subir hidden>You already own Essentials. Pro includes all of it and the rest.</p>
+          <button class="botao botao-principal" type="button" data-abrir-pagamento><span class="pt">Pagar</span><span class="en" lang="en">Pay</span> <span data-preco-botao></span></button>
+          <p class="nota pt">Pix ou cartão. O pagamento é feito pela Paddle, que emite o recibo. Pagamento único, para sempre nesta conta.</p>
+          <p class="nota en" lang="en">Pix or card. Payment is handled by Paddle, which issues the receipt. One payment, yours for good on this account.</p>
+          <p class="conta-erro" data-erro-pagamento hidden></p>
+        </div>
+        <div class="conta-aviso conta-aviso-ok" data-pago hidden>
+          <p class="pt">Pagamento recebido. A firmware libera na sua conta assim que a Paddle confirmar, em geral em poucos minutos (no Pix, depois que o banco confirmar). Depois, no Nexus Inside Editor, clique em "Já comprei: conferir de novo".</p>
+          <p class="en" lang="en">Payment received. The firmware unlocks on your account as soon as Paddle confirms it, usually within minutes (with Pix, once the bank confirms). Then, in Nexus Inside Editor, click "Already bought: check again".</p>
         </div>
         <a class="botao botao-linha" href="../conta/"><span class="pt">Ver a conta</span><span class="en" lang="en">See the account</span></a>
       </section>
@@ -168,6 +182,6 @@
 </footer>
 
 <script src="../porta.js?v=20261130b" defer></script>
-<script type="module" src="../conta.js?v=20261201b"></script>
+<script type="module" src="../conta.js?v=20261201d"></script>
 </body>
 </html>
