@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../estilo.css?v=20261130e">
+<link rel="stylesheet" href="../estilo.css?v=20261130f">
 <link rel="stylesheet" href="../porta.css?v=20261130b">
 </head>
 <body>
@@ -140,7 +140,11 @@
           <dt><span class="pt">Produto</span><span class="en" lang="en">Product</span></dt><dd><code data-produto></code></dd>
           <dt><span class="pt">Conta</span><span class="en" lang="en">Account</span></dt><dd data-email></dd>
         </dl>
-        <div class="conta-aviso">
+        <div class="conta-aviso conta-aviso-ok" data-ja-tem hidden>
+          <p class="pt">Você já tem esta firmware nesta conta. Abra o Nexus Inside Editor para instalar.</p>
+          <p class="en" lang="en">You already own this firmware on this account. Open Nexus Inside Editor to install it.</p>
+        </div>
+        <div class="conta-aviso" data-pagar>
           <p class="pt">O pagamento abre em breve. Quando abrir, este mesmo link leva direto ao pagamento.</p>
           <p class="en" lang="en">Payment opens soon. When it does, this same link goes straight to checkout.</p>
         </div>
@@ -160,6 +164,6 @@
 </footer>
 
 <script src="../porta.js?v=20261130b" defer></script>
-<script type="module" src="../conta.js?v=20261130a"></script>
+<script type="module" src="../conta.js?v=20261130b"></script>
 </body>
 </html>

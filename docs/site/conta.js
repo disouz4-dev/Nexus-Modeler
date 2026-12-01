@@ -8,9 +8,14 @@ import {
   signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, sendEmailVerification,
   sendPasswordResetEmail, signOut, useDeviceLanguage
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {
+  getFirestore, collection, query, where, getDocs, doc, getDoc
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
 
-const auth = getAuth(initializeApp(firebaseConfig));
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 useDeviceLanguage(auth);
 const raiz = document.documentElement;
 const ehCompra = !!document.querySelector('[data-vista="pronto"]');
@@ -51,6 +56,46 @@ function mostrar(vista) {
   document.querySelectorAll("[data-vista]").forEach((s) => { s.hidden = s.getAttribute("data-vista") !== vista; });
   const alvo = document.querySelector(`[data-vista="${vista}"] h2`);
   if (alvo && document.activeElement && document.activeElement !== document.body) { alvo.setAttribute("tabindex", "-1"); alvo.focus({ preventScroll: true }); }
+}
+
+// Neutral product names: no brand, model or chip until the INPI filing.
+// Nomes neutros dos produtos: sem marca, modelo ou chip até o depósito no INPI.
+const PRODUTOS = {
+  "fw-a1": ["Firmware da pedaleira compacta", "Compact pedalboard firmware"],
+  "fw-a2": ["Firmware da pedaleira de chão", "Floor pedalboard firmware"]
+};
+const ESTADOS = { paga: ["Paga", "Paid"], estornada: ["Estornada", "Refunded"], cancelada: ["Cancelada", "Cancelled"] };
+const par = (t, k) => (t[k] || [k, k])[em() ? 1 : 0];
+
+// Purchases live in "compras/{uid}_{produto}"; the rules only let the owner read them and nobody write from the browser.
+// As compras ficam em "compras/{uid}_{produto}"; as regras só deixam o dono ler e ninguém gravar pelo navegador.
+async function listarCompras(u) {
+  const lista = document.querySelector("[data-compras]");
+  if (!lista) return;
+  let docs = [];
+  try {
+    const r = await getDocs(query(collection(db, "compras"), where("uid", "==", u.uid)));
+    docs = r.docs.map((d) => d.data());
+  } catch (e) { docs = []; /* store not open yet / loja ainda não abriu */ }
+  lista.replaceChildren();
+  docs.forEach((c) => {
+    const li = document.createElement("li");
+    const info = document.createElement("div");
+    const nome = document.createElement("b");
+    nome.textContent = par(PRODUTOS, c.produto);
+    const quando = document.createElement("small");
+    const data = c.criadaEm && c.criadaEm.toDate ? c.criadaEm.toDate() : null;
+    quando.textContent = data ? data.toLocaleDateString(em() ? "en" : "pt-BR") : "";
+    info.append(nome, quando);
+    const est = document.createElement("span");
+    est.className = "conta-estado";
+    est.dataset.estado = c.estado || "";
+    est.textContent = par(ESTADOS, c.estado || "");
+    li.append(info, est);
+    lista.append(li);
+  });
+  lista.hidden = docs.length === 0;
+  document.querySelectorAll("[data-sem-compras]").forEach((p) => { p.toggleAttribute("data-vazio", docs.length === 0); p.style.display = docs.length ? "none" : ""; });
 }
 
 function erroNo(form, e) {
@@ -157,6 +202,7 @@ function ligarConta() {
     if (volta) { location.replace(volta); return; }
     preencherPainel(u);
     mostrar("painel");
+    listarCompras(u);
   });
 }
 
@@ -173,6 +219,13 @@ function ligarCompra() {
     if (!u) { mostrar("fora"); return; }
     document.querySelector("[data-email]").textContent = u.email || "";
     mostrar("pronto");
+    // Already bought and paid: say so instead of offering checkout again.
+    // Já comprou e pagou: avisa em vez de oferecer o pagamento de novo.
+    getDoc(doc(db, "compras", u.uid + "_" + produto)).then((d) => {
+      const paga = d.exists() && d.data().estado === "paga";
+      document.querySelector("[data-ja-tem]").hidden = !paga;
+      document.querySelector("[data-pagar]").hidden = paga;
+    }).catch(() => { /* store not open yet / loja ainda não abriu */ });
   });
 }
 

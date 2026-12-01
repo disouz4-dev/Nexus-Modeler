@@ -463,3 +463,10 @@ input[type="range"] { width: 100%; accent-color: var(--ciano); height: 32px; cur
 .conta-ficha code { color: var(--ciano-claro); }
 .entrar-topo { white-space: nowrap; }
 @media (max-width: 860px) { .conta-grade { grid-template-columns: minmax(0, 1fr); } .conta { align-items: flex-start; } }
+.conta-compras { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 10px; }
+.conta-compras li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--borda); border-radius: 12px; background: var(--fundo); font-size: 14px; min-width: 0; }
+.conta-compras b { display: block; font-weight: 600; }
+.conta-compras small { color: var(--texto-3); }
+.conta-estado { flex-shrink: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--borda-forte); color: var(--texto-2); }
+.conta-estado[data-estado="paga"] { color: #7ee2a8; border-color: rgba(126, 226, 168, 0.45); }
+.conta-aviso-ok { border-color: rgba(126, 226, 168, 0.45); background: rgba(126, 226, 168, 0.08); }
