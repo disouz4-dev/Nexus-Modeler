@@ -1,0 +1,180 @@
+// Nexus account (Firebase Auth, project "nexusmodeler"): sign in, sign up, password reset, account panel and the purchase page.
+// Conta Nexus (Firebase Auth, projeto "nexusmodeler"): entrar, criar conta, senha esquecida, painel da conta e a página de compra.
+// Purchases are never written from the browser; the store (payment function) writes them.
+// Compras nunca são gravadas pelo navegador; quem grava é a loja (função do pagamento).
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {
+  getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
+  signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, sendEmailVerification,
+  sendPasswordResetEmail, signOut, useDeviceLanguage
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { firebaseConfig } from "./firebase-config.js";
+
+const auth = getAuth(initializeApp(firebaseConfig));
+useDeviceLanguage(auth);
+const raiz = document.documentElement;
+const ehCompra = !!document.querySelector('[data-vista="pronto"]');
+
+// Friendly error text for the Firebase codes people actually hit.
+// Texto de erro amigável para os códigos do Firebase que as pessoas encontram de verdade.
+const ERROS = {
+  "auth/invalid-email": ["E-mail inválido.", "Invalid email."],
+  "auth/missing-password": ["Digite a senha.", "Type the password."],
+  "auth/invalid-credential": ["E-mail ou senha não conferem.", "Email or password don't match."],
+  "auth/wrong-password": ["E-mail ou senha não conferem.", "Email or password don't match."],
+  "auth/user-not-found": ["E-mail ou senha não conferem.", "Email or password don't match."],
+  "auth/email-already-in-use": ["Já existe conta com esse e-mail. Entre ou peça uma senha nova.", "There's already an account with that email. Sign in or reset the password."],
+  "auth/weak-password": ["A senha precisa de 8 letras ou mais.", "The password needs 8 characters or more."],
+  "auth/too-many-requests": ["Muitas tentativas. Espere alguns minutos.", "Too many attempts. Wait a few minutes."],
+  "auth/network-request-failed": ["Sem conexão. Tente de novo.", "No connection. Try again."],
+  "auth/popup-closed-by-user": ["A janela do Google foi fechada antes de terminar.", "The Google window was closed before finishing."],
+  "auth/unauthorized-domain": ["Este endereço ainda não foi liberado para entrar. Avise o Nexus.", "This address isn't allowed to sign in yet. Let Nexus know."],
+  "auth/operation-not-allowed": ["Esse jeito de entrar ainda não está ligado. Use o Google.", "This sign-in method isn't on yet. Use Google."],
+  "auth/account-exists-with-different-credential": ["Esse e-mail já entra de outro jeito. Use o mesmo de antes.", "This email already signs in another way. Use the same one as before."]
+};
+const em = () => raiz.getAttribute("data-lang") === "en";
+function textoErro(e) {
+  const par = ERROS[e && e.code] || ["Não deu certo. Tente de novo.", "That didn't work. Try again."];
+  return par[em() ? 1 : 0];
+}
+
+// Only same-site relative return paths, so a link can't bounce people elsewhere.
+// Só caminhos de volta relativos do próprio site, para nenhum link mandar a pessoa para fora.
+function destinoVolta() {
+  const v = new URLSearchParams(location.search).get("volta");
+  if (!v || !/^\.\.\/[a-z0-9\-\/]*(\?[a-z0-9=&\-]*)?$/i.test(v)) return null;
+  return v;
+}
+
+function mostrar(vista) {
+  document.querySelector("[data-carregando]").hidden = true;
+  document.querySelectorAll("[data-vista]").forEach((s) => { s.hidden = s.getAttribute("data-vista") !== vista; });
+  const alvo = document.querySelector(`[data-vista="${vista}"] h2`);
+  if (alvo && document.activeElement && document.activeElement !== document.body) { alvo.setAttribute("tabindex", "-1"); alvo.focus({ preventScroll: true }); }
+}
+
+function erroNo(form, e) {
+  const p = form.querySelector("[data-erro]");
+  p.textContent = textoErro(e);
+  p.hidden = false;
+}
+
+function ocupado(form, sim) {
+  form.querySelectorAll("button, input").forEach((el) => { el.disabled = sim; });
+}
+
+// ----- Account page / Página da conta -----
+function vistaPorHash() {
+  const h = location.hash.replace("#", "");
+  return ["entrar", "criar", "senha"].includes(h) ? h : "entrar";
+}
+
+function preencherPainel(u) {
+  document.querySelectorAll("[data-nome]").forEach((el) => { el.textContent = u.displayName || u.email; });
+  document.querySelectorAll("[data-email]").forEach((el) => { el.textContent = u.email || ""; });
+  const av = document.querySelector("[data-avatar]");
+  if (av) av.textContent = (u.displayName || u.email || "?").trim().charAt(0).toUpperCase();
+  const ver = document.querySelector("[data-verificar]");
+  if (ver) ver.hidden = !!u.emailVerified;
+}
+
+async function entrarGoogle() {
+  const prov = new GoogleAuthProvider();
+  prov.setCustomParameters({ prompt: "select_account" });
+  try {
+    await signInWithPopup(auth, prov);
+  } catch (e) {
+    // Popup blocked (common on phones): fall back to a full-page redirect.
+    // Janela bloqueada (comum no celular): cai para o redirecionamento da página inteira.
+    if (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment") {
+      await signInWithRedirect(auth, prov);
+      return;
+    }
+    if (e.code === "auth/cancelled-popup-request") return;
+    const form = document.querySelector('[data-vista]:not([hidden]) form');
+    if (form) erroNo(form, e);
+  }
+}
+
+function ligarConta() {
+  document.querySelectorAll("[data-google]").forEach((b) => b.addEventListener("click", entrarGoogle));
+
+  const fEntrar = document.querySelector('[data-form="entrar"]');
+  fEntrar.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    fEntrar.querySelector("[data-erro]").hidden = true;
+    ocupado(fEntrar, true);
+    try { await signInWithEmailAndPassword(auth, fEntrar.email.value.trim(), fEntrar.senha.value); }
+    catch (e) { erroNo(fEntrar, e); }
+    finally { ocupado(fEntrar, false); }
+  });
+
+  const fCriar = document.querySelector('[data-form="criar"]');
+  fCriar.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    fCriar.querySelector("[data-erro]").hidden = true;
+    if (fCriar.senha.value.length < 8) { erroNo(fCriar, { code: "auth/weak-password" }); return; }
+    ocupado(fCriar, true);
+    try {
+      const r = await createUserWithEmailAndPassword(auth, fCriar.email.value.trim(), fCriar.senha.value);
+      const nome = fCriar.nome.value.trim();
+      if (nome) await updateProfile(r.user, { displayName: nome });
+      await sendEmailVerification(r.user, { url: location.origin + location.pathname });
+      preencherPainel(r.user);
+    } catch (e) { erroNo(fCriar, e); }
+    finally { ocupado(fCriar, false); }
+  });
+
+  const fSenha = document.querySelector('[data-form="senha"]');
+  fSenha.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    fSenha.querySelector("[data-erro]").hidden = true;
+    fSenha.querySelector("[data-ok]").hidden = true;
+    ocupado(fSenha, true);
+    try {
+      await sendPasswordResetEmail(auth, fSenha.email.value.trim(), { url: location.origin + location.pathname + "#entrar" });
+      fSenha.querySelector("[data-ok]").hidden = false;
+    } catch (e) {
+      // Don't reveal whether the email has an account.
+      // Não revela se o e-mail tem conta.
+      if (e.code === "auth/user-not-found") fSenha.querySelector("[data-ok]").hidden = false;
+      else erroNo(fSenha, e);
+    } finally { ocupado(fSenha, false); }
+  });
+
+  document.querySelector("[data-reenviar]").addEventListener("click", async (ev) => {
+    const b = ev.currentTarget;
+    b.disabled = true;
+    try { await sendEmailVerification(auth.currentUser, { url: location.origin + location.pathname }); } catch (e) { b.disabled = false; }
+  });
+  document.querySelector("[data-sair]").addEventListener("click", () => signOut(auth));
+
+  window.addEventListener("hashchange", () => { if (!auth.currentUser) mostrar(vistaPorHash()); });
+
+  onAuthStateChanged(auth, (u) => {
+    if (!u) { mostrar(vistaPorHash()); return; }
+    const volta = destinoVolta();
+    if (volta) { location.replace(volta); return; }
+    preencherPainel(u);
+    mostrar("painel");
+  });
+}
+
+// ----- Purchase page / Página de compra -----
+function ligarCompra() {
+  // Neutral product keys only: lowercase letters, digits and hyphens.
+  // Só chaves de produto neutras: letras minúsculas, números e hífen.
+  const produto = (new URLSearchParams(location.search).get("produto") || "").trim();
+  if (!/^[a-z0-9][a-z0-9-]{0,39}$/.test(produto)) { mostrar("sem-produto"); return; }
+  document.querySelector("[data-produto]").textContent = produto;
+  const volta = "../comprar/?produto=" + produto;
+  document.querySelector("[data-ir-entrar]").href = "../conta/?volta=" + encodeURIComponent(volta) + "#entrar";
+  onAuthStateChanged(auth, (u) => {
+    if (!u) { mostrar("fora"); return; }
+    document.querySelector("[data-email]").textContent = u.email || "";
+    mostrar("pronto");
+  });
+}
+
+getRedirectResult(auth).catch(() => { /* handled by the state listener / o ouvinte de estado cuida */ });
+if (ehCompra) ligarCompra(); else ligarConta();
