@@ -177,13 +177,26 @@ async function entrarGoogle() {
       return;
     }
     if (e.code === "auth/cancelled-popup-request") return;
-    const form = document.querySelector('[data-vista]:not([hidden]) form');
-    if (form) erroNo(form, e);
+    // Google errors show under the Google button, since the email form may be closed.
+    // Erros do Google aparecem embaixo do botão do Google, porque o formulário de e-mail pode estar fechado.
+    const p = document.querySelector('[data-vista]:not([hidden]) [data-erro-google]');
+    if (p) { p.textContent = textoErro(e); p.hidden = false; }
   }
 }
 
 function ligarConta() {
   document.querySelectorAll("[data-google]").forEach((b) => b.addEventListener("click", entrarGoogle));
+
+  // The email and password fields stay closed until the "with email" button is clicked.
+  // Os campos de e-mail e senha ficam fechados até clicar no botão "com e-mail".
+  document.querySelectorAll("[data-abrir-email]").forEach((b) => b.addEventListener("click", () => {
+    const vista = b.closest("[data-vista]");
+    const form = vista.querySelector("[data-form-email]");
+    b.hidden = true;
+    vista.querySelector(".conta-ou").hidden = true;
+    form.hidden = false;
+    form.querySelector("input").focus();
+  }));
 
   const fEntrar = document.querySelector('[data-form="entrar"]');
   fEntrar.addEventListener("submit", async (ev) => {

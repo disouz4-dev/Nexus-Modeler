@@ -521,3 +521,9 @@ input[type="range"] { width: 100%; accent-color: var(--ciano); height: 32px; cur
 .admin-criador-corpo button { min-height: 34px; padding: 0 16px; border-radius: 999px; font: 600 13px var(--corpo); cursor: pointer; border: 1px solid var(--ciano); background: transparent; color: var(--ciano-claro); }
 .admin-criador-corpo button[data-confirmar] { background: var(--ciano); color: #04121b; }
 .admin-criador-corpo button:disabled { opacity: 0.6; cursor: wait; }
+.conta-cartao > section > .conta-com-email { width: 100%; cursor: pointer; background: transparent; border: 1px solid var(--borda-forte); color: var(--texto); }
+.conta-cartao > section > .conta-com-email:hover { border-color: var(--ciano); }
+.conta-erro-google { margin-top: 12px; }
+.conta-ou[hidden], .conta-form[hidden] { display: none; }
+.conta-form[data-form-email] { margin-top: 20px; }
+.conta-cartao > section > .conta-com-email[hidden] { display: none; }
