@@ -570,3 +570,9 @@ input[type="range"] { width: 100%; accent-color: var(--ciano); height: 32px; cur
 .fw-tabela td { color: var(--texto); }
 @media (max-width: 980px) { .fw-grade { grid-template-columns: minmax(0, 1fr); } .equip-topo { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 520px) { .equip-fichas { grid-template-columns: minmax(0, 1fr); } }
+/* Notice about what was cut from the firmware on purpose. */
+/* Aviso do que foi cortado da firmware de propósito. */
+.fw-aviso { margin-top: 24px; border: 1px solid rgba(255, 196, 87, 0.45); border-left: 4px solid #ffc457; border-radius: var(--raio); background: linear-gradient(90deg, rgba(255, 196, 87, 0.08), var(--painel) 60%); padding: 22px 26px; scroll-margin-top: 90px; }
+.fw-aviso h3 { font-size: 19px; color: #ffd68a; margin-bottom: 10px; }
+.fw-aviso p { color: var(--texto-2); font-size: 15px; margin: 0 0 10px; max-width: 80ch; }
+.fw-aviso p:last-child { margin-bottom: 0; }
