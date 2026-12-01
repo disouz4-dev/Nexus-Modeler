@@ -33,8 +33,8 @@ const ERROS = {
   "auth/too-many-requests": ["Muitas tentativas. Espere alguns minutos.", "Too many attempts. Wait a few minutes."],
   "auth/network-request-failed": ["Sem conexão. Tente de novo.", "No connection. Try again."],
   "auth/popup-closed-by-user": ["A janela do Google foi fechada antes de terminar.", "The Google window was closed before finishing."],
-  "auth/unauthorized-domain": ["Este endereço ainda não foi liberado para entrar. Avise o Nexus.", "This address isn't allowed to sign in yet. Let Nexus know."],
-  "auth/operation-not-allowed": ["Esse jeito de entrar ainda não está ligado. Use o Google.", "This sign-in method isn't on yet. Use Google."],
+  "auth/unauthorized-domain": ["O login com o Google está fora do ar neste momento. Tente de novo mais tarde ou entre com e-mail e senha.", "Google sign-in is down right now. Try again later or sign in with email and password."],
+  "auth/operation-not-allowed": ["Esse jeito de entrar está fora do ar neste momento. Tente o outro.", "This sign-in method is down right now. Try the other one."],
   "auth/account-exists-with-different-credential": ["Esse e-mail já entra de outro jeito. Use o mesmo de antes.", "This email already signs in another way. Use the same one as before."]
 };
 const em = () => raiz.getAttribute("data-lang") === "en";

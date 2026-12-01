@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../estilo.css?v=20261201a">
+<link rel="stylesheet" href="../estilo.css?v=20261201b">
 <link rel="stylesheet" href="../porta.css?v=20261130b">
 </head>
 <body>
@@ -110,25 +110,43 @@
 </header>
 
 <main id="conteudo" class="admin">
-  <div class="contem">
-    <p class="chapeu"><span class="pt">Administração</span><span class="en" lang="en">Administration</span></p>
-    <h1 class="conta-titulo"><span class="pt">Contas e compras</span><span class="en" lang="en">Accounts and purchases</span></h1>
-    <noscript><p class="conta-erro"><span class="pt">Precisa do JavaScript ligado.</span><span class="en" lang="en">Needs JavaScript turned on.</span></p></noscript>
-    <p class="conta-carregando" data-carregando><span class="pt">Carregando…</span><span class="en" lang="en">Loading…</span></p>
+  <noscript><div class="contem"><p class="conta-erro"><span class="pt">Precisa do JavaScript ligado.</span><span class="en" lang="en">Needs JavaScript turned on.</span></p></div></noscript>
+  <div class="contem"><p class="conta-carregando" data-carregando><span class="pt">Carregando…</span><span class="en" lang="en">Loading…</span></p></div>
 
-    <section class="conta-cartao admin-aviso" data-vista="fora" hidden>
-      <h2><span class="pt">Entre com a conta principal</span><span class="en" lang="en">Sign in with the main account</span></h2>
+  <!-- Signed out and no-access views use the same layout as /conta/. -->
+  <!-- As vistas de fora e sem acesso usam o mesmo desenho de /conta/. -->
+  <div class="contem conta-grade admin-porta" data-vista="fora" hidden>
+    <div class="conta-lado">
+      <p class="chapeu"><span class="pt">Administração</span><span class="en" lang="en">Administration</span></p>
+      <h1 class="conta-titulo"><span class="pt">Contas e compras</span><span class="en" lang="en">Accounts and purchases</span></h1>
+      <p class="lead pt">Área da conta principal do Nexus para conferir contas, compras e criadores de conteúdo.</p>
+      <p class="lead en" lang="en">Main Nexus account area to check accounts, purchases and content creators.</p>
+    </div>
+    <section class="conta-cartao" aria-labelledby="t-fora">
+      <h2 id="t-fora"><span class="pt">Entrar</span><span class="en" lang="en">Sign in</span></h2>
+      <p class="pt">Entre com a conta principal para abrir o painel.</p>
+      <p class="en" lang="en">Sign in with the main account to open the panel.</p>
       <a class="botao botao-principal" href="../conta/?volta=..%2Fadmin%2F#entrar"><span class="pt">Entrar</span><span class="en" lang="en">Sign in</span></a>
     </section>
+  </div>
 
-    <section class="conta-cartao admin-aviso" data-vista="negado" hidden>
-      <h2><span class="pt">Sem acesso</span><span class="en" lang="en">No access</span></h2>
+  <div class="contem conta-grade admin-porta" data-vista="negado" hidden>
+    <div class="conta-lado">
+      <p class="chapeu"><span class="pt">Administração</span><span class="en" lang="en">Administration</span></p>
+      <h1 class="conta-titulo"><span class="pt">Contas e compras</span><span class="en" lang="en">Accounts and purchases</span></h1>
+    </div>
+    <section class="conta-cartao" aria-labelledby="t-negado">
+      <h2 id="t-negado"><span class="pt">Sem acesso</span><span class="en" lang="en">No access</span></h2>
       <p class="pt">Esta área é só da conta principal do Nexus.</p>
       <p class="en" lang="en">This area is only for the main Nexus account.</p>
       <a class="botao botao-linha" href="../conta/"><span class="pt">Ir para a sua conta</span><span class="en" lang="en">Go to your account</span></a>
     </section>
+  </div>
 
+  <div class="contem">
     <section data-vista="painel" hidden>
+      <p class="chapeu"><span class="pt">Administração</span><span class="en" lang="en">Administration</span></p>
+      <h1 class="conta-titulo"><span class="pt">Contas e compras</span><span class="en" lang="en">Accounts and purchases</span></h1>
       <div class="admin-numeros">
         <div><b data-n="contas">0</b><span class="pt">contas</span><span class="en" lang="en">accounts</span></div>
         <div><b data-n="com">0</b><span class="pt">com acesso</span><span class="en" lang="en">with access</span><small data-n="detalhe"></small></div>
