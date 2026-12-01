@@ -500,3 +500,18 @@ input[type="range"] { width: 100%; accent-color: var(--ciano); height: 32px; cur
 .admin-acao button[data-acao="conceder"][data-confirmar] { background: var(--ciano); border-color: var(--ciano); color: #04121b; }
 .admin-acao button:disabled { opacity: 0.6; cursor: wait; }
 @media (max-width: 760px) { .admin-lista > li { grid-template-columns: minmax(0, 1fr); } .admin-acao { justify-content: flex-start; } .admin-numeros b { font-size: 26px; } }
+/* Criador de conteúdo no painel de administração. */
+.admin-numeros small { color: var(--texto-3); font-size: 12px; }
+.admin-selo-criador { display: inline-block; vertical-align: 2px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: rgba(255, 196, 87, 0.14); color: #ffc457; border: 1px solid rgba(255, 196, 87, 0.45); }
+.conta-estado[data-estado="criador"] { color: #ffc457; border-color: rgba(255, 196, 87, 0.45); }
+.conta-estado[data-estado="concedida"] { color: #7ee2a8; border-color: rgba(126, 226, 168, 0.45); }
+.admin-criador { grid-column: 1 / -1; border-top: 1px solid var(--borda); padding-top: 10px; font-size: 14px; }
+.admin-criador summary { cursor: pointer; color: var(--texto-2); }
+.admin-criador-corpo { display: grid; gap: 10px; margin-top: 12px; justify-items: start; }
+.admin-modos, .admin-caixas { display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--texto-2); }
+.admin-modos label, .admin-caixas label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.admin-modos input, .admin-caixas input { accent-color: var(--ciano); }
+.admin-nota { width: min(100%, 420px); min-height: 38px; padding: 0 12px; background: var(--fundo); color: var(--texto); border: 1px solid var(--borda-forte); border-radius: 10px; font: 400 14px var(--corpo); }
+.admin-criador-corpo button { min-height: 34px; padding: 0 16px; border-radius: 999px; font: 600 13px var(--corpo); cursor: pointer; border: 1px solid var(--ciano); background: transparent; color: var(--ciano-claro); }
+.admin-criador-corpo button[data-confirmar] { background: var(--ciano); color: #04121b; }
+.admin-criador-corpo button:disabled { opacity: 0.6; cursor: wait; }

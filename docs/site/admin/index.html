@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../estilo.css?v=20261130f">
+<link rel="stylesheet" href="../estilo.css?v=20261201a">
 <link rel="stylesheet" href="../porta.css?v=20261130b">
 </head>
 <body>
@@ -131,16 +131,17 @@
     <section data-vista="painel" hidden>
       <div class="admin-numeros">
         <div><b data-n="contas">0</b><span class="pt">contas</span><span class="en" lang="en">accounts</span></div>
-        <div><b data-n="com">0</b><span class="pt">compraram</span><span class="en" lang="en">bought</span></div>
-        <div><b data-n="sem">0</b><span class="pt">não compraram</span><span class="en" lang="en">didn't buy</span></div>
+        <div><b data-n="com">0</b><span class="pt">com acesso</span><span class="en" lang="en">with access</span><small data-n="detalhe"></small></div>
+        <div><b data-n="sem">0</b><span class="pt">sem acesso</span><span class="en" lang="en">no access</span></div>
       </div>
       <div class="admin-filtros">
         <label><span class="pt">Produto</span><span class="en" lang="en">Product</span>
           <select data-filtro="produto"></select></label>
         <div class="admin-chips" role="group" aria-label="Situação" data-aria-en="Status">
           <button type="button" data-situacao="todas" aria-pressed="true"><span class="pt">Todas</span><span class="en" lang="en">All</span></button>
-          <button type="button" data-situacao="com" aria-pressed="false"><span class="pt">Comprou</span><span class="en" lang="en">Bought</span></button>
+          <button type="button" data-situacao="com" aria-pressed="false"><span class="pt">Comprou ou criador</span><span class="en" lang="en">Bought or creator</span></button>
           <button type="button" data-situacao="sem" aria-pressed="false"><span class="pt">Não comprou</span><span class="en" lang="en">Didn't buy</span></button>
+          <button type="button" data-situacao="criadores" aria-pressed="false"><span class="pt">Criadores</span><span class="en" lang="en">Creators</span></button>
         </div>
         <label class="admin-busca"><span class="pt">Buscar</span><span class="en" lang="en">Search</span>
           <input type="search" data-filtro="busca" placeholder="e-mail ou nome"></label>
@@ -162,6 +163,6 @@
 </footer>
 
 <script src="../porta.js?v=20261130b" defer></script>
-<script type="module" src="../admin.js?v=20261130a"></script>
+<script type="module" src="../admin.js?v=20261201a"></script>
 </body>
 </html>

@@ -69,9 +69,33 @@ const par = (t, k) => (t[k] || [k, k])[em() ? 1 : 0];
 // "paga" and "concedida" both unlock the firmware.
 // "paga" e "concedida" liberam a firmware.
 const LIBERA = ["paga", "concedida"];
+const T = (pt, en) => (em() ? en : pt);
 
 // Account profile in "contas/{uid}" (same fields the editor writes); "origem" and "criadaEm" only on the first write.
 // Perfil da conta em "contas/{uid}" (os mesmos campos que o editor grava); "origem" e "criadaEm" só na primeira gravação.
+// Content creator record in "criadores/{uid}": while "ativo", unlocks every paid firmware ("todas") or the listed "produtos".
+// Registro de criador em "criadores/{uid}": enquanto "ativo", libera todas as firmwares pagas ("todas") ou as de "produtos".
+async function lerCriador(u) {
+  try {
+    const d = await getDoc(doc(db, "criadores", u.uid));
+    const c = d.exists() ? d.data() : null;
+    return c && c.ativo ? c : null;
+  } catch (e) { return null; }
+}
+const criadorLibera = (c, p) => !!c && (c.todas || (Array.isArray(c.produtos) && c.produtos.includes(p)));
+
+async function mostrarCriador(u) {
+  const caixa = document.querySelector("[data-criador]");
+  if (!caixa) return;
+  const c = await lerCriador(u);
+  caixa.hidden = !c;
+  if (!c) return;
+  const txt = c.todas
+    ? T("Todas as firmwares pagas estão liberadas para você.", "Every paid firmware is unlocked for you.")
+    : T("Liberadas para você: ", "Unlocked for you: ") + (c.produtos || []).map((p) => par(PRODUTOS, p)).join(", ") + ".";
+  caixa.querySelector("[data-criador-texto]").textContent = txt;
+}
+
 async function registrarConta(u) {
   if (!u.email) return;
   try {
@@ -220,6 +244,7 @@ function ligarConta() {
     preencherPainel(u);
     mostrar("painel");
     registrarConta(u).then(() => listarCompras(u));
+    mostrarCriador(u);
   });
 }
 
@@ -239,11 +264,18 @@ function ligarCompra() {
     mostrar("pronto");
     // Already bought and paid: say so instead of offering checkout again.
     // Já comprou e pagou: avisa em vez de oferecer o pagamento de novo.
-    getDoc(doc(db, "compras", u.uid + "_" + produto)).then((d) => {
-      const paga = d.exists() && LIBERA.includes(d.data().estado);
+    // A paid or granted purchase wins; otherwise a creator record that covers this product.
+    // Compra paga ou concedida vem primeiro; senão, registro de criador que cubra este produto.
+    Promise.all([
+      getDoc(doc(db, "compras", u.uid + "_" + produto)).catch(() => null),
+      lerCriador(u)
+    ]).then(([d, c]) => {
+      const paga = !!d && d.exists() && LIBERA.includes(d.data().estado);
+      const criador = !paga && criadorLibera(c, produto);
       document.querySelector("[data-ja-tem]").hidden = !paga;
-      document.querySelector("[data-pagar]").hidden = paga;
-    }).catch(() => { /* store not open yet / loja ainda não abriu */ });
+      document.querySelector("[data-ja-criador]").hidden = !criador;
+      document.querySelector("[data-pagar]").hidden = paga || criador;
+    });
   });
 }
 
