@@ -9,7 +9,7 @@ import {
   sendPasswordResetEmail, signOut, useDeviceLanguage
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {
-  getFirestore, collection, query, where, getDocs, doc, getDoc
+  getFirestore, collection, query, where, getDocs, doc, getDoc, setDoc, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
 
@@ -64,8 +64,25 @@ const PRODUTOS = {
   "fw-a1": ["Firmware da pedaleira compacta", "Compact pedalboard firmware"],
   "fw-a2": ["Firmware da pedaleira de chão", "Floor pedalboard firmware"]
 };
-const ESTADOS = { paga: ["Paga", "Paid"], estornada: ["Estornada", "Refunded"], cancelada: ["Cancelada", "Cancelled"] };
+const ESTADOS = { paga: ["Paga", "Paid"], concedida: ["Concedida", "Granted"], estornada: ["Estornada", "Refunded"], cancelada: ["Cancelada", "Cancelled"] };
 const par = (t, k) => (t[k] || [k, k])[em() ? 1 : 0];
+// "paga" and "concedida" both unlock the firmware.
+// "paga" e "concedida" liberam a firmware.
+const LIBERA = ["paga", "concedida"];
+
+// Account profile in "contas/{uid}" (same fields the editor writes); "origem" and "criadaEm" only on the first write.
+// Perfil da conta em "contas/{uid}" (os mesmos campos que o editor grava); "origem" e "criadaEm" só na primeira gravação.
+async function registrarConta(u) {
+  if (!u.email) return;
+  try {
+    const ref = doc(db, "contas", u.uid);
+    const atual = await getDoc(ref);
+    const dados = { email: u.email, ultimoAcesso: serverTimestamp() };
+    if (u.displayName) dados.nome = u.displayName.slice(0, 120);
+    if (!atual.exists()) { dados.origem = "site"; dados.criadaEm = serverTimestamp(); }
+    await setDoc(ref, dados, { merge: true });
+  } catch (e) { /* profile is best effort / o perfil é só registro */ }
+}
 
 // Purchases live in "compras/{uid}_{produto}"; the rules only let the owner read them and nobody write from the browser.
 // As compras ficam em "compras/{uid}_{produto}"; as regras só deixam o dono ler e ninguém gravar pelo navegador.
@@ -163,7 +180,7 @@ function ligarConta() {
     try {
       const r = await createUserWithEmailAndPassword(auth, fCriar.email.value.trim(), fCriar.senha.value);
       const nome = fCriar.nome.value.trim();
-      if (nome) await updateProfile(r.user, { displayName: nome });
+      if (nome) { await updateProfile(r.user, { displayName: nome }); registrarConta(r.user); }
       await sendEmailVerification(r.user, { url: location.origin + location.pathname });
       preencherPainel(r.user);
     } catch (e) { erroNo(fCriar, e); }
@@ -202,7 +219,7 @@ function ligarConta() {
     if (volta) { location.replace(volta); return; }
     preencherPainel(u);
     mostrar("painel");
-    listarCompras(u);
+    registrarConta(u).then(() => listarCompras(u));
   });
 }
 
@@ -217,12 +234,13 @@ function ligarCompra() {
   document.querySelector("[data-ir-entrar]").href = "../conta/?volta=" + encodeURIComponent(volta) + "#entrar";
   onAuthStateChanged(auth, (u) => {
     if (!u) { mostrar("fora"); return; }
+    registrarConta(u);
     document.querySelector("[data-email]").textContent = u.email || "";
     mostrar("pronto");
     // Already bought and paid: say so instead of offering checkout again.
     // Já comprou e pagou: avisa em vez de oferecer o pagamento de novo.
     getDoc(doc(db, "compras", u.uid + "_" + produto)).then((d) => {
-      const paga = d.exists() && d.data().estado === "paga";
+      const paga = d.exists() && LIBERA.includes(d.data().estado);
       document.querySelector("[data-ja-tem]").hidden = !paga;
       document.querySelector("[data-pagar]").hidden = paga;
     }).catch(() => { /* store not open yet / loja ainda não abriu */ });
