@@ -1,21 +1,18 @@
-// Store catalogue and Paddle settings. The client-side token and price ids are public by design (Paddle.js needs them
-// in the browser); the secret API key and the webhook secret never come here, they live only in the payment Worker.
-// Catálogo da loja e dados da Paddle. O token do navegador e os ids de preço são públicos por natureza (o Paddle.js
-// precisa deles no navegador); a chave secreta e o segredo do aviso de pagamento nunca vêm para cá, ficam só no Worker.
+// Store catalogue shown on the site, and the address of the payment Worker (Mercado Pago). Prices here are only for
+// display: the Worker charges and checks its own prices, never one sent by the browser. No secret ever comes here.
+// Catálogo da loja mostrado no site e o endereço do Worker de pagamento (Mercado Pago). Os preços daqui são só para
+// mostrar: o Worker cobra e confere os próprios preços, nunca um mandado pelo navegador. Nenhum segredo vem para cá.
 export const LOJA = {
-  // "sandbox" while testing, "production" once Paddle approves the account.
-  // "sandbox" enquanto testa, "production" quando a Paddle aprovar a conta.
-  ambiente: "sandbox",
-  // Paddle client-side token (starts with "test_" in sandbox, "live_" in production). Empty = checkout not open yet.
-  // Token do navegador da Paddle (começa com "test_" no sandbox e "live_" em produção). Vazio = pagamento ainda fechado.
-  token: "",
+  // Payment Worker address (https://nexus-loja.<conta>.workers.dev). Empty = checkout not open yet.
+  // Endereço do Worker de pagamento (https://nexus-loja.<conta>.workers.dev). Vazio = pagamento ainda fechado.
+  servidor: "",
   produtos: {
     "fw-a1": {
       aparelho: "Cube Baby",
       pagina: "inside/equipamentos/cube-baby/",
       planos: {
-        essentials: { nome: "Nexus Inside Essentials", preco: "R$ 29", centavos: 2900, priceId: "" },
-        pro: { nome: "Nexus Inside Pro", preco: "R$ 59", centavos: 5900, priceId: "" }
+        essentials: { nome: "Nexus Inside Essentials", preco: "R$ 29" },
+        pro: { nome: "Nexus Inside Pro", preco: "R$ 59" }
       }
     }
   }

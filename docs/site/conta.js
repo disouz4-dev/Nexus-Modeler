@@ -1,7 +1,7 @@
 // Nexus account (Firebase Auth, project "nexusmodeler"): sign in, sign up, password reset, account panel and the purchase page.
 // Conta Nexus (Firebase Auth, projeto "nexusmodeler"): entrar, criar conta, senha esquecida, painel da conta e a página de compra.
-// Purchases are never written from the browser; the store (payment function) writes them.
-// Compras nunca são gravadas pelo navegador; quem grava é a loja (função do pagamento).
+// Purchases are never written from the browser; the payment Worker (Mercado Pago) writes them.
+// Compras nunca são gravadas pelo navegador; quem grava é o Worker de pagamento (Mercado Pago).
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {
   getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
@@ -266,27 +266,6 @@ function ligarConta() {
 }
 
 // ----- Purchase page / Página de compra -----
-// Loads Paddle.js once, on demand, and sets the environment and the public token.
-// Carrega o Paddle.js uma vez, só quando precisa, e põe o ambiente e o token público.
-let paddlePronto = null;
-function carregarPaddle(aoTerminar) {
-  if (paddlePronto) return paddlePronto;
-  paddlePronto = new Promise((ok, falha) => {
-    const sc = document.createElement("script");
-    sc.src = "https://cdn.paddle.com/paddle/v2/paddle.js";
-    sc.onload = () => {
-      try {
-        if (LOJA.ambiente === "sandbox") window.Paddle.Environment.set("sandbox");
-        window.Paddle.Initialize({ token: LOJA.token, eventCallback: (ev) => { if (ev && ev.name === "checkout.completed") aoTerminar(); } });
-        ok(window.Paddle);
-      } catch (e) { falha(e); }
-    };
-    sc.onerror = falha;
-    document.head.appendChild(sc);
-  });
-  return paddlePronto;
-}
-
 function ligarCompra() {
   // Neutral product keys only, and a known plan; Pro is the default.
   // Só chaves de produto neutras e um plano conhecido; a Pro é o padrão.
@@ -327,28 +306,31 @@ function ligarCompra() {
       document.querySelector("[data-ja-criador]").hidden = !criador;
       if (paga || criador) return;
       document.querySelectorAll("[data-subir]").forEach((e) => { e.hidden = !(valida && nivelTem < NIVEL[plano]); });
-      const aberto = !!LOJA.token && !!oferta.priceId;
+      const aberto = !!LOJA.servidor;
       document.querySelector("[data-em-breve]").hidden = aberto;
       document.querySelector("[data-pagar]").hidden = !aberto;
       if (!aberto) return;
       const botao = document.querySelector("[data-abrir-pagamento]");
       const erro = document.querySelector("[data-erro-pagamento]");
-      botao.onclick = () => {
+      botao.onclick = async () => {
         erro.hidden = true;
-        carregarPaddle(fimPagamento).then((P) => {
-          // The uid, product and plan travel with the order; the payment Worker reads them to write the purchase.
-          // O uid, o produto e o plano vão junto com o pedido; o Worker do pagamento lê esses dados para gravar a compra.
-          P.Checkout.open({
-            items: [{ priceId: oferta.priceId, quantity: 1 }],
-            customer: { email: u.email },
-            customData: { uid: u.uid, email: (u.email || "").toLowerCase(), produto, plano },
-            settings: { displayMode: "overlay", locale: em() ? "en" : "pt-BR", theme: "dark",
-                        successUrl: location.origin + location.pathname + "?produto=" + produto + "&plano=" + plano + "&pago=1" }
+        botao.disabled = true;
+        try {
+          // The Worker checks who is signed in and creates the Mercado Pago checkout for this plan; then we go there.
+          // O Worker confere quem está logado e cria o pagamento do Mercado Pago para este plano; depois vamos para lá.
+          const r = await fetch(LOJA.servidor.replace(/\/$/, "") + "/preferencia", {
+            method: "POST",
+            headers: { Authorization: "Bearer " + (await u.getIdToken()), "Content-Type": "application/json" },
+            body: JSON.stringify({ produto, plano })
           });
-        }).catch(() => {
-          erro.textContent = em() ? "The payment window didn't open. Turn off the ad blocker for this site and try again." : "A janela de pagamento não abriu. Desligue o bloqueador de anúncios para este site e tente de novo.";
+          const j = await r.json();
+          if (!r.ok || !j.url) throw new Error(j.erro || "pagamento");
+          location.href = j.url;
+        } catch (e) {
+          erro.textContent = em() ? "The payment didn't open. Try again in a moment." : "O pagamento não abriu. Tente de novo em instantes.";
           erro.hidden = false;
-        });
+          botao.disabled = false;
+        }
       };
     });
   });
