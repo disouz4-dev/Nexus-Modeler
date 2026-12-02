@@ -1,6 +1,6 @@
-// Store catalogue shown on the site, and the address of the payment Worker (Mercado Pago). Prices here are only for
+// Store catalogue shown on the site, and the address of the payment Worker (InfinitePay). Prices here are only for
 // display: the Worker charges and checks its own prices, never one sent by the browser. No secret ever comes here.
-// Catálogo da loja mostrado no site e o endereço do Worker de pagamento (Mercado Pago). Os preços daqui são só para
+// Catálogo da loja mostrado no site e o endereço do Worker de pagamento (InfinitePay). Os preços daqui são só para
 // mostrar: o Worker cobra e confere os próprios preços, nunca um mandado pelo navegador. Nenhum segredo vem para cá.
 export const LOJA = {
   // Payment Worker address (https://nexus-loja.<conta>.workers.dev). Empty = checkout not open yet.

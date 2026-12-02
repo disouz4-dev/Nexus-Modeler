@@ -1,7 +1,7 @@
 // Nexus account (Firebase Auth, project "nexusmodeler"): sign in, sign up, password reset, account panel and the purchase page.
 // Conta Nexus (Firebase Auth, projeto "nexusmodeler"): entrar, criar conta, senha esquecida, painel da conta e a página de compra.
-// Purchases are never written from the browser; the payment Worker (Mercado Pago) writes them.
-// Compras nunca são gravadas pelo navegador; quem grava é o Worker de pagamento (Mercado Pago).
+// Purchases are never written from the browser; the payment Worker (InfinitePay) writes them.
+// Compras nunca são gravadas pelo navegador; quem grava é o Worker de pagamento (InfinitePay).
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {
   getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
@@ -316,8 +316,8 @@ function ligarCompra() {
         erro.hidden = true;
         botao.disabled = true;
         try {
-          // The Worker checks who is signed in and creates the Mercado Pago checkout for this plan; then we go there.
-          // O Worker confere quem está logado e cria o pagamento do Mercado Pago para este plano; depois vamos para lá.
+          // The Worker checks who is signed in and creates the InfinitePay checkout for this plan; then we go there.
+          // O Worker confere quem está logado e cria o pagamento da InfinitePay para este plano; depois vamos para lá.
           const r = await fetch(LOJA.servidor.replace(/\/$/, "") + "/preferencia", {
             method: "POST",
             headers: { Authorization: "Bearer " + (await u.getIdToken()), "Content-Type": "application/json" },
