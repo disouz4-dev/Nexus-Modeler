@@ -3,9 +3,12 @@
 // Catálogo da loja mostrado no site e o endereço do Worker de pagamento (InfinitePay). Os preços daqui são só para
 // mostrar: o Worker cobra e confere os próprios preços, nunca um mandado pelo navegador. Nenhum segredo vem para cá.
 export const LOJA = {
-  // Payment Worker address (https://nexus-loja.<conta>.workers.dev). Empty = checkout not open yet.
-  // Endereço do Worker de pagamento (https://nexus-loja.<conta>.workers.dev). Vazio = pagamento ainda fechado.
+  // Payment Worker address (https://nexus-loja.nexusmodeler.workers.dev). Empty = checkout not open yet.
+  // Endereço do Worker de pagamento (https://nexus-loja.nexusmodeler.workers.dev). Vazio = pagamento ainda fechado.
   servidor: "",
+  // Same Worker, used only with ?teste=1 in the address while the checkout is closed to everyone.
+  // O mesmo Worker, usado só com ?teste=1 no endereço enquanto o pagamento está fechado para todos.
+  teste: "https://nexus-loja.nexusmodeler.workers.dev",
   produtos: {
     "fw-a1": {
       aparelho: "Cube Baby",

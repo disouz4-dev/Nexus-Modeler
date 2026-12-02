@@ -12,7 +12,7 @@ import {
   getFirestore, collection, query, where, getDocs, doc, getDoc, setDoc, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
-import { LOJA, NIVEL } from "./loja.js?v=20261202b";
+import { LOJA, NIVEL } from "./loja.js?v=20261202c";
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -279,7 +279,7 @@ function ligarCompra() {
   document.querySelector("[data-plano]").textContent = oferta.nome;
   document.querySelector("[data-preco]").textContent = oferta.preco;
   document.querySelector("[data-preco-botao]").textContent = oferta.preco;
-  const volta = "../comprar/?produto=" + produto + "&plano=" + plano;
+  const volta = "../comprar/?produto=" + produto + "&plano=" + plano + (qs.get("teste") === "1" ? "&teste=1" : "");
   document.querySelector("[data-ir-entrar]").href = "../conta/?volta=" + encodeURIComponent(volta) + "#entrar";
   const fimPagamento = () => {
     document.querySelector("[data-pagar]").hidden = true;
@@ -306,7 +306,8 @@ function ligarCompra() {
       document.querySelector("[data-ja-criador]").hidden = !criador;
       if (paga || criador) return;
       document.querySelectorAll("[data-subir]").forEach((e) => { e.hidden = !(valida && nivelTem < NIVEL[plano]); });
-      const aberto = !!LOJA.servidor;
+      const servidor = LOJA.servidor || (qs.get("teste") === "1" ? LOJA.teste : "");
+      const aberto = !!servidor;
       document.querySelector("[data-em-breve]").hidden = aberto;
       document.querySelector("[data-pagar]").hidden = !aberto;
       if (!aberto) return;
@@ -318,7 +319,7 @@ function ligarCompra() {
         try {
           // The Worker checks who is signed in and creates the InfinitePay checkout for this plan; then we go there.
           // O Worker confere quem está logado e cria o pagamento da InfinitePay para este plano; depois vamos para lá.
-          const r = await fetch(LOJA.servidor.replace(/\/$/, "") + "/preferencia", {
+          const r = await fetch(servidor.replace(/\/$/, "") + "/preferencia", {
             method: "POST",
             headers: { Authorization: "Bearer " + (await u.getIdToken()), "Content-Type": "application/json" },
             body: JSON.stringify({ produto, plano })
