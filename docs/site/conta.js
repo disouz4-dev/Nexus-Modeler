@@ -304,7 +304,10 @@ function ligarCompra() {
       const criador = !paga && criadorLibera(c, produto);
       document.querySelector("[data-ja-tem]").hidden = !paga;
       document.querySelector("[data-ja-criador]").hidden = !criador;
-      if (paga || criador) return;
+      // Test mode lets an account that already has the firmware reach the payment; the normal address still stops here.
+      // O modo de teste deixa quem já tem a firmware chegar ao pagamento; no endereço normal continua parando aqui.
+      const testando = !LOJA.servidor && qs.get("teste") === "1";
+      if ((paga || criador) && !testando) return;
       document.querySelectorAll("[data-subir]").forEach((e) => { e.hidden = !(valida && nivelTem < NIVEL[plano]); });
       const servidor = LOJA.servidor || (qs.get("teste") === "1" ? LOJA.teste : "");
       const aberto = !!servidor;
