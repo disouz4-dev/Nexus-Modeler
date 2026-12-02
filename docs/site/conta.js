@@ -12,7 +12,7 @@ import {
   getFirestore, collection, query, where, getDocs, doc, getDoc, setDoc, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
-import { LOJA, NIVEL } from "./loja.js";
+import { LOJA, NIVEL } from "./loja.js?v=20261202b";
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);

@@ -11,8 +11,8 @@ export const LOJA = {
       aparelho: "Cube Baby",
       pagina: "inside/equipamentos/cube-baby/",
       planos: {
-        essentials: { nome: "Nexus Inside Essentials", preco: "R$ 29" },
-        pro: { nome: "Nexus Inside Pro", preco: "R$ 59" }
+        essentials: { nome: "Nexus Inside Essentials", preco: "R$ 29,99" },
+        pro: { nome: "Nexus Inside Pro", preco: "R$ 59,99" }
       }
     }
   }
