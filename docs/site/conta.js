@@ -12,7 +12,7 @@ import {
   getFirestore, collection, query, where, getDocs, doc, getDoc, setDoc, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
-import { LOJA, NIVEL } from "./loja.js?v=20261202c";
+import { LOJA, NIVEL } from "./loja.js?v=20261202g";
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -274,7 +274,7 @@ function ligarCompra() {
   const plano = (qs.get("plano") || "pro").trim();
   const item = LOJA.produtos[produto];
   const oferta = item && item.planos[plano];
-  if (!/^[a-z0-9][a-z0-9-]{0,39}$/.test(produto) || !oferta) { mostrar("sem-produto"); return; }
+  if (!/^[a-z0-9][a-z0-9-]{0,39}$/.test(produto) || !oferta || (produto === "teste" && qs.get("teste") !== "1")) { mostrar("sem-produto"); return; }
   document.querySelector("[data-produto]").textContent = item.aparelho;
   document.querySelector("[data-plano]").textContent = oferta.nome;
   document.querySelector("[data-preco]").textContent = oferta.preco;

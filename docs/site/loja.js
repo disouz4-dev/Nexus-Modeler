@@ -10,6 +10,9 @@ export const LOJA = {
   // O mesmo Worker, usado só com ?teste=1 no endereço enquanto o pagamento está fechado para todos.
   teste: "https://nexus-loja.nexusmodeler.workers.dev",
   produtos: {
+    // R$ 1 test purchase: unlocks nothing and is only reachable by its address, with ?teste=1.
+    // Compra de teste de R$ 1: não libera nada e só se chega pelo endereço, com ?teste=1.
+    "teste": { aparelho: "Teste da loja", pagina: "loja/", planos: { essentials: { nome: "Compra de teste", preco: "R$ 1,00" } } },
     "fw-a1": {
       aparelho: "Cube Baby",
       pagina: "inside/equipamentos/cube-baby/",
