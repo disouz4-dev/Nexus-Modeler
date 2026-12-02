@@ -325,6 +325,8 @@ function ligarCompra() {
       botao.onclick = async () => {
         erro.hidden = true;
         botao.disabled = true;
+        const rotulos = botao.innerHTML;
+        botao.textContent = em() ? "Opening InfinitePay…" : "Abrindo a InfinitePay…";
         try {
           // The Worker checks who is signed in and creates the InfinitePay checkout for this plan; then we go there.
           // O Worker confere quem está logado e cria o pagamento da InfinitePay para este plano; depois vamos para lá.
@@ -338,7 +340,10 @@ function ligarCompra() {
           location.href = j.url;
         } catch (e) {
           erro.textContent = em() ? "The payment didn't open. Try again in a moment." : "O pagamento não abriu. Tente de novo em instantes.";
+          // In test mode the reason is shown. / No modo de teste o motivo aparece.
+          if (qs.get("teste") === "1") erro.textContent += " (" + e.message + ")";
           erro.hidden = false;
+          botao.innerHTML = rotulos;
           botao.disabled = false;
         }
       };

@@ -591,6 +591,9 @@ input[type="range"] { width: 100%; accent-color: var(--ciano); height: 32px; cur
 .loja-texto p { margin: 0 0 6px; color: var(--texto-2); }
 .loja-grade { margin-top: 20px; }
 .conta-pagar { display: grid; gap: 10px; }
+/* The grid above beat the hidden attribute, so the pay button showed up with nothing behind it. */
+/* A grade acima vencia o atributo hidden, e o botão de pagar aparecia sem função nenhuma. */
+.conta-cartao [hidden] { display: none !important; }
 .conta-pagar .botao { width: 100%; }
 .conta-pagar .nota { margin: 0; }
 @media (max-width: 760px) { .loja-aparelho { grid-template-columns: minmax(0, 1fr); } }
