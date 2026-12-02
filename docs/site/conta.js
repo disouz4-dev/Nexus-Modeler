@@ -281,6 +281,12 @@ function ligarCompra() {
   document.querySelector("[data-preco-botao]").textContent = oferta.preco;
   const volta = "../comprar/?produto=" + produto + "&plano=" + plano + (qs.get("teste") === "1" ? "&teste=1" : "");
   document.querySelector("[data-ir-entrar]").href = "../conta/?volta=" + encodeURIComponent(volta) + "#entrar";
+  // Signing out and going to the sign-in page, so a saved session never traps the buyer.
+  // Sai da conta e vai para a entrada, para uma sessão salva nunca prender quem compra.
+  document.querySelector("[data-trocar-conta]").onclick = async () => {
+    await signOut(auth);
+    location.href = "../conta/?volta=" + encodeURIComponent(volta) + "#entrar";
+  };
   const fimPagamento = () => {
     document.querySelector("[data-pagar]").hidden = true;
     document.querySelector("[data-pago]").hidden = false;
