@@ -291,12 +291,31 @@ function ligarCompra() {
     document.querySelector("[data-pagar]").hidden = true;
     document.querySelector("[data-pago]").hidden = false;
   };
+  // Back from InfinitePay: asks the Worker to check the payment too, in case InfinitePay's own notice never arrives.
+  // Volta da InfinitePay: pede ao Worker para conferir o pagamento também, caso o aviso da própria InfinitePay não chegue.
+  const conferirPagamento = async (u) => {
+    const servidor = LOJA.servidor || (qs.get("teste") === "1" ? LOJA.teste : "");
+    const corpo = { order_nsu: qs.get("order_nsu") || "", transaction_nsu: qs.get("transaction_nsu") || "", slug: qs.get("slug") || "" };
+    if (!servidor || !corpo.order_nsu || !corpo.transaction_nsu || !corpo.slug) return;
+    for (let i = 0; i < 6; i++) {
+      try {
+        const r = await fetch(servidor.replace(/\/$/, "") + "/conferir", {
+          method: "POST",
+          headers: { Authorization: "Bearer " + (await u.getIdToken()), "Content-Type": "application/json" },
+          body: JSON.stringify(corpo)
+        });
+        if (r.ok && (await r.json()).pago) return;
+      } catch (e) { /* tries again / tenta de novo */ }
+      await new Promise((f) => setTimeout(f, 5000));
+    }
+  };
+  let conferido = false;
   onAuthStateChanged(auth, (u) => {
     if (!u) { mostrar("fora"); return; }
     registrarConta(u);
     document.querySelector("[data-email]").textContent = u.email || "";
     mostrar("pronto");
-    if (qs.get("pago") === "1") { fimPagamento(); return; }
+    if (qs.get("pago") === "1") { fimPagamento(); if (!conferido) { conferido = true; conferirPagamento(u); } return; }
     // A paid or granted purchase of this plan or a higher one wins; otherwise a creator record that covers it.
     // Compra paga ou concedida deste plano ou de um mais alto vem primeiro; senão, registro de criador que cubra o produto.
     Promise.all([
@@ -339,7 +358,9 @@ function ligarCompra() {
           if (!r.ok || !j.url) throw new Error(j.erro || "pagamento");
           location.href = j.url;
         } catch (e) {
-          erro.textContent = em() ? "The payment didn't open. Try again in a moment." : "O pagamento não abriu. Tente de novo em instantes.";
+          erro.textContent = e.message === "ja tem"
+            ? (em() ? "This account already owns this firmware." : "Esta conta já tem esta firmware.")
+            : (em() ? "The payment didn't open. Try again in a moment." : "O pagamento não abriu. Tente de novo em instantes.");
           // In test mode the reason is shown. / No modo de teste o motivo aparece.
           if (qs.get("teste") === "1") erro.textContent += " (" + e.message + ")";
           erro.hidden = false;
