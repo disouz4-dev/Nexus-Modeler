@@ -1,6 +1,6 @@
-// Balance for the main account: sales, refunds and firmware downloads of one year, with a spreadsheet to download.
+// Balance for the main account: sales, refunds, firmware and launcher downloads of one year, with a spreadsheet to download.
 // The Worker answers only to the main account; nothing is stored in the browser.
-// Balanço da conta principal: vendas, estornos e downloads de firmware de um ano, com planilha para baixar.
+// Balanço da conta principal: vendas, estornos e downloads de firmware e do launcher de um ano, com planilha para baixar.
 // O Worker só responde à conta principal; nada fica guardado no navegador.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
@@ -69,6 +69,9 @@ function linha(corpo, textos, tag = "td") {
 }
 const corpoDe = (n) => { const b = $(`[data-tabela="${n}"] tbody`); b.replaceChildren(); return b; };
 
+const launcher = (l) => l.reduce((s, d) => s + d.n, 0);
+const SISTEMAS = { mac: "macOS", windows: "Windows", linux: "Linux" };
+
 // Adds up the year: sales in the month they were paid, refunds in the month they were made.
 // Soma o ano: vendas no mês em que foram pagas, estornos no mês em que foram feitos.
 function somar() {
@@ -81,7 +84,7 @@ function somar() {
   const meses = Array.from({ length: 12 }, (_, i) => {
     const m = ano + "-" + String(i + 1).padStart(2, "0");
     const v = vendas.filter((p) => mesDe(p.pagoEm) === m), e = est.filter((p) => mesDe(p.estornadoEm) === m);
-    return { i, n: v.length, bruto: total(v, preco), ne: e.length, est: total(e, preco), dl: dados.downloads.filter((d) => mesDe(d.em) === m).length };
+    return { i, n: v.length, bruto: total(v, preco), ne: e.length, est: total(e, preco), dl: dados.downloads.filter((d) => mesDe(d.em) === m).length, la: launcher(dados.launcher.filter((d) => mesDe(d.em) === m)) };
   });
   return { ano, vendas, est, meses, ped, bruto: total(vendas, preco), totalEst: total(est, preco) };
 }
@@ -98,10 +101,12 @@ function desenhar() {
   $('[data-n="estornosN"]').textContent = s.est.length + T(" estorno(s)", " refund(s)");
   $('[data-n="liquido"]').textContent = reais(s.bruto - s.totalEst);
   $('[data-n="downloads"]').textContent = dados.downloads.length;
+  $('[data-n="launcher"]').textContent = launcher(dados.launcher);
+  $("[data-launcher-velho]").hidden = dados.launcherAtual;
 
   const cm = corpoDe("meses");
-  s.meses.forEach((m) => linha(cm, [nomeMes(m.i), m.n, reais(m.bruto), m.ne, reais(m.est), reais(m.bruto - m.est), m.dl]));
-  linha(cm, [T("Total do ano", "Year total"), s.vendas.length, reais(s.bruto), s.est.length, reais(s.totalEst), reais(s.bruto - s.totalEst), dados.downloads.length]).className = "bal-total";
+  s.meses.forEach((m) => linha(cm, [nomeMes(m.i), m.n, reais(m.bruto), m.ne, reais(m.est), reais(m.bruto - m.est), m.dl, m.la]));
+  linha(cm, [T("Total do ano", "Year total"), s.vendas.length, reais(s.bruto), s.est.length, reais(s.totalEst), reais(s.bruto - s.totalEst), dados.downloads.length, launcher(dados.launcher)]).className = "bal-total";
 
   const grupo = (l, k, v) => { const m = new Map(); l.forEach((x) => { const a = m.get(k(x)) || [0, 0]; a[0]++; a[1] += v(x); m.set(k(x), a); }); return m; };
   const cp = corpoDe("produtos");
@@ -110,7 +115,8 @@ function desenhar() {
   if (!s.vendas.length) linha(cp, [T("Nenhuma venda neste ano", "No sales this year"), "", ""]);
   const cd = corpoDe("downloads");
   grupo(dados.downloads, (d) => nomeProduto(d.produto, d.plano) + " · " + d.versao, () => 0).forEach(([n], k) => linha(cd, [k, n]));
-  if (!dados.downloads.length) linha(cd, [T("Nenhum download registrado neste ano", "No downloads recorded this year"), ""]);
+  Object.keys(SISTEMAS).forEach((so) => { const n = launcher(dados.launcher.filter((d) => d.so === so)); if (n) linha(cd, ["Launcher · " + SISTEMAS[so], n]); });
+  if (!dados.downloads.length && !dados.launcher.length) linha(cd, [T("Nenhum download registrado neste ano", "No downloads recorded this year"), ""]);
 
   const ul = $("[data-pedidos]");
   ul.replaceChildren();
@@ -162,9 +168,9 @@ const dec = (n) => (n === null ? "" : (n / 100).toFixed(2).replace(".", ","));
 function planilha(tipo) {
   const s = somar();
   if (tipo === "meses") {
-    baixar(`nexus-balanco-${s.ano}.csv`, [["Mês", "Vendas", "Vendido (R$)", "Estornos", "Estornado (R$)", "Vendido menos estornado (R$)", "Downloads"],
-      ...s.meses.map((m) => [s.ano + "-" + String(m.i + 1).padStart(2, "0"), m.n, dec(m.bruto), m.ne, dec(m.est), dec(m.bruto - m.est), m.dl]),
-      ["Total", s.vendas.length, dec(s.bruto), s.est.length, dec(s.totalEst), dec(s.bruto - s.totalEst), dados.downloads.length]]);
+    baixar(`nexus-balanco-${s.ano}.csv`, [["Mês", "Vendas", "Vendido (R$)", "Estornos", "Estornado (R$)", "Vendido menos estornado (R$)", "Downloads de firmware", "Downloads do launcher"],
+      ...s.meses.map((m) => [s.ano + "-" + String(m.i + 1).padStart(2, "0"), m.n, dec(m.bruto), m.ne, dec(m.est), dec(m.bruto - m.est), m.dl, m.la]),
+      ["Total", s.vendas.length, dec(s.bruto), s.est.length, dec(s.totalEst), dec(s.bruto - s.totalEst), dados.downloads.length, launcher(dados.launcher)]]);
   } else {
     baixar(`nexus-vendas-${s.ano}.csv`, [["Pago em", "Produto", "Preço (R$)", "Cobrado do comprador (R$)", "Meio", "Parcelas", "E-mail da conta", "Pedido", "Transação InfinitePay", "Estornado em", "Conferir"],
       ...s.ped.map((p) => [quando(p.pagoEm), nomeProduto(p.produto, p.plano), dec(p.centavos), dec(p.pagoCentavos), meio(p.meio), p.parcelas ?? "", p.email, p.pedido, p.transacao, quando(p.estornadoEm), p.conferir])]);
