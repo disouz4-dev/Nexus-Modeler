@@ -638,3 +638,12 @@ input[type="range"] { width: 100%; accent-color: var(--ciano); height: 32px; cur
 .menu a, .idioma, .topo-acoes .botao { white-space: nowrap; }
 .topo-acoes { flex-shrink: 0; }
 @media (max-width: 600px) { html:has(.produtos) { scroll-padding-top: 120px; } }
+
+/* Full gear list of each firmware / Lista completa de equipamentos de cada firmware */
+.fw-lista { border-top: 1px solid var(--borda); padding-top: 16px; }
+.fw-lista h4 { display: flex; align-items: center; gap: 8px; margin: 18px 0 9px; font: 600 14px/1.3 var(--corpo); letter-spacing: 0; text-transform: none; color: var(--texto); }
+.fw-lista h4:first-child { margin-top: 0; }
+.fw-conta { color: var(--ciano-claro); font-variant-numeric: tabular-nums; }
+.fw-lista ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
+.fw-lista li { padding: 5px 10px; border: 1px solid var(--borda-forte); border-radius: 8px; font-size: 13px; line-height: 1.3; color: var(--texto-2); }
+.fw-lista .fw-breve { border-style: dashed; color: var(--texto-3); }
