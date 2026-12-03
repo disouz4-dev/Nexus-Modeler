@@ -745,3 +745,37 @@ a.bx-so:hover, .bx-meu { border-color: var(--ciano); color: var(--texto); }
 .bal-dupla { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin: 28px 0; }
 .bal-dupla > div { min-width: 0; }
 .admin-filtros button.botao-linha { background: transparent; color: var(--texto); }
+
+/* Cube Baby controls tutorial. */
+/* Tutorial dos botões da Cube Baby. */
+.bt { padding-bottom: 96px; }
+.bt-fixo { position: sticky; top: 64px; z-index: 5; background: var(--fundo); padding: 10px 0 14px; }
+.bt-mesa { max-width: 820px; margin: 0 auto; }
+.bt-palco { position: relative; border-radius: 12px; overflow: hidden; }
+.bt-palco img { display: block; width: 100%; height: auto; }
+.bt-pe, .bt-led, .bt-knob { position: absolute; transform: translate(-50%, -50%); border-radius: 50%; opacity: 0; pointer-events: none; aspect-ratio: 1; }
+.bt-pe { width: 12%; border: 3px solid var(--ciano); background: rgba(41, 182, 255, 0.28); box-shadow: 0 0 24px rgba(41, 182, 255, 0.7); }
+.bt-led { width: 1.9%; background: #ff5a4d; box-shadow: 0 0 14px 4px rgba(255, 90, 77, 0.8); }
+.bt-knob { width: 7.6%; border: 3px solid var(--ciano); box-shadow: 0 0 18px rgba(41, 182, 255, 0.8); }
+.bt-led.on, .bt-knob.on, .bt-pe.on { opacity: 1; }
+.bt-pe.g-toque { animation: bt-toque 1.8s infinite; }
+.bt-pe.g-duplo { animation: bt-duplo 1.8s infinite; }
+.bt-pe.g-segurar { animation: bt-segurar 3s infinite; }
+.bt-pe.g-ritmo { animation: bt-toque 0.6s infinite; }
+@keyframes bt-toque { 0%, 30%, 100% { opacity: 0.25; } 10%, 18% { opacity: 1; } }
+@keyframes bt-duplo { 0%, 12%, 34%, 100% { opacity: 0.25; } 4%, 8%, 20%, 26% { opacity: 1; } }
+@keyframes bt-segurar { 0%, 80%, 100% { opacity: 0.25; } 6%, 72% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .bt-pe.on { animation: none; } }
+.bt-fala { margin: 10px 0 0; text-align: center; color: var(--texto); font-weight: 600; min-height: 1.6em; }
+.bt-fala em, .bt-item em { font-style: normal; font-size: 12px; color: #ffc457; }
+.bt-grupo { margin-top: 36px; }
+.bt-grupo > p { color: var(--texto-2); }
+.bt-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; margin-top: 14px; }
+.bt-knobs { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.bt-item { display: flex; flex-direction: column; gap: 6px; text-align: left; padding: 16px 18px; border: 1px solid var(--borda); border-radius: 12px; background: var(--painel); color: var(--texto-2); font: 400 14px/1.5 var(--corpo); cursor: pointer; }
+.bt-item:hover, .bt-item[aria-pressed="true"] { border-color: var(--ciano); }
+.bt-item strong { color: var(--texto); font-size: 16px; }
+.bt-tecla { color: var(--ciano-claro); font-size: 13px; }
+.bt-grupo, .bt-item { scroll-margin-top: 420px; }
+@media (max-height: 560px) { .bt-fixo { position: static; } }
+@media (max-width: 760px) { .bt-fixo { top: 110px; } }
