@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="pt-BR" data-lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>True Circuit Forge · Nexus</title>
+<meta name="description" content="Como o Nexus modela amplificadores e pedais a partir do circuito: entender, construir a referência, dar forma e pôr à prova." data-en="How Nexus models amps and pedals from the circuit: understand, build the reference, shape and test.">
+<meta name="theme-color" content="#0c0c0e">
+<meta property="og:title" content="True Circuit Forge">
+<meta property="og:description" content="Como o Nexus modela amplificadores e pedais a partir do circuito: entender, construir a referência, dar forma e pôr à prova.">
+<meta property="og:url" content="https://disouz4-dev.github.io/Nexus-Modeler/true-circuit-forge/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://disouz4-dev.github.io/Nexus-Modeler/img/forja/abertura-1000.webp">
+<link rel="icon" href="../img/nexus-icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../estilo.css?v=20261203c">
+<link rel="stylesheet" href="../porta.css?v=20261130b">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="nx-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f8fc"/><stop offset="1" stop-color="#93a8bf"/></linearGradient>
+    <linearGradient id="nx-xg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fd0ff"/><stop offset="1" stop-color="#0f5fd6"/></linearGradient>
+    <radialGradient id="kn-corpo" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#4a4f57"/><stop offset=".55" stop-color="#1d2025"/><stop offset="1" stop-color="#0b0c0e"/></radialGradient>
+    <linearGradient id="kn-aro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b727c"/><stop offset="1" stop-color="#1a1c20"/></linearGradient>
+  </defs>
+  <symbol id="penrose" viewBox="-2 -2 104 90.6">
+<defs>
+<linearGradient id="nxx" gradientUnits="userSpaceOnUse" x1="100.000" y1="70.986" x2="40.984" y2="0.000"><stop offset="0" stop-color="#6fd6ff"/><stop offset="1" stop-color="#1f86e8"/></linearGradient>
+<linearGradient id="nxy" gradientUnits="userSpaceOnUse" x1="100.000" y1="70.986" x2="9.016" y2="86.603"><stop offset="0" stop-color="#1f86e8"/><stop offset="1" stop-color="#0b4fb8"/></linearGradient>
+<linearGradient id="nxz" gradientUnits="userSpaceOnUse" x1="9.016" y1="86.603" x2="40.984" y2="0.000"><stop offset="0" stop-color="#8fb2d4"/><stop offset="1" stop-color="#2a4462"/></linearGradient>
+</defs>
+<path d="M36.066 70.986 L36.066 70.986 L100.000 70.986 L100.000 70.986 L100.000 70.986 L90.984 55.369 L90.984 55.369 L59.016 0.000 L59.016 0.000 L59.016 0.000 L40.984 0.000 L40.984 0.000 L40.984 0.000 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L45.082 55.369 L45.082 55.369 L45.082 55.369 L36.066 70.986Z" fill="url(#nxx)"/>
+<path d="M27.049 86.603 L27.049 86.603 L90.984 86.603 L90.984 86.603 L90.984 86.603 L100.000 70.986 L100.000 70.986 L100.000 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L50.000 46.851 L50.000 46.851 L50.000 46.851 L40.984 31.234 L40.984 31.234 L40.984 31.234 L9.016 86.603 L9.016 86.603 L9.016 86.603Z" fill="url(#nxy)"/>
+<path d="M9.016 86.603 L9.016 86.603 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L54.918 55.369 L54.918 55.369 L54.918 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L40.984 0.000 L40.984 0.000 L40.984 0.000 L31.967 15.617 L0.000 70.986 L0.000 70.986 L0.000 70.986 L9.016 86.603Z" fill="url(#nxz)"/>
+<path d="M27.180 79.504 L35.377 65.307 L32.852 60.934 L36.885 53.949" fill="none" stroke="#ffffff" stroke-opacity=".30" stroke-width=".7" stroke-linejoin="round" transform="translate(.3 .3)"/>
+<path d="M27.180 79.504 L35.377 65.307 L32.852 60.934 L36.885 53.949" fill="none" stroke="#071a2c" stroke-opacity=".7" stroke-width=".65" stroke-linejoin="round"/>
+<circle cx="27.180" cy="79.504" r=".9" fill="none" stroke="#071a2c" stroke-opacity=".7" stroke-width=".5"/>
+<circle cx="36.885" cy="53.949" r=".9" fill="none" stroke="#071a2c" stroke-opacity=".7" stroke-width=".5"/>
+<path d="M12.230 72.292 L17.148 63.774 L17.148 51.905 L24.377 39.383" fill="none" stroke="#ffffff" stroke-opacity=".30" stroke-width=".7" stroke-linejoin="round" transform="translate(.3 .3)"/>
+<path d="M12.230 72.292 L17.148 63.774 L17.148 51.905 L24.377 39.383" fill="none" stroke="#071a2c" stroke-opacity=".7" stroke-width=".65" stroke-linejoin="round"/>
+<circle cx="12.230" cy="72.292" r=".9" fill="none" stroke="#071a2c" stroke-opacity=".7" stroke-width=".5"/>
+<circle cx="24.377" cy="39.383" r=".9" fill="none" stroke="#071a2c" stroke-opacity=".7" stroke-width=".5"/>
+<path d="M38.049 19.280 L46.246 33.477 L51.295 33.477 L55.328 40.462" fill="none" stroke="#ffffff" stroke-opacity=".30" stroke-width=".7" stroke-linejoin="round" transform="translate(.3 .3)"/>
+<path d="M38.049 19.280 L46.246 33.477 L51.295 33.477 L55.328 40.462" fill="none" stroke="#071a2c" stroke-opacity=".7" stroke-width=".65" stroke-linejoin="round"/>
+<circle cx="38.049" cy="19.280" r=".9" fill="none" stroke="#071a2c" stroke-opacity=".7" stroke-width=".5"/>
+<circle cx="55.328" cy="40.462" r=".9" fill="none" stroke="#071a2c" stroke-opacity=".7" stroke-width=".5"/>
+<path d="M51.770 9.938 L56.689 18.456 L66.967 24.391 L74.197 36.913" fill="none" stroke="#ffffff" stroke-opacity=".30" stroke-width=".7" stroke-linejoin="round" transform="translate(.3 .3)"/>
+<path d="M51.770 9.938 L56.689 18.456 L66.967 24.391 L74.197 36.913" fill="none" stroke="#071a2c" stroke-opacity=".7" stroke-width=".65" stroke-linejoin="round"/>
+<circle cx="51.770" cy="9.938" r=".9" fill="none" stroke="#071a2c" stroke-opacity=".7" stroke-width=".5"/>
+<circle cx="74.197" cy="36.913" r=".9" fill="none" stroke="#071a2c" stroke-opacity=".7" stroke-width=".5"/>
+<path d="M84.770 58.805 L68.377 58.805 L65.852 63.177 L57.787 63.177" fill="none" stroke="#ffffff" stroke-opacity=".30" stroke-width=".7" stroke-linejoin="round" transform="translate(.3 .3)"/>
+<path d="M84.770 58.805 L68.377 58.805 L65.852 63.177 L57.787 63.177" fill="none" stroke="#071a2c" stroke-opacity=".7" stroke-width=".65" stroke-linejoin="round"/>
+<circle cx="84.770" cy="58.805" r=".9" fill="none" stroke="#071a2c" stroke-opacity=".7" stroke-width=".5"/>
+<circle cx="57.787" cy="63.177" r=".9" fill="none" stroke="#071a2c" stroke-opacity=".7" stroke-width=".5"/>
+<path d="M86.000 75.358 L76.164 75.358 L65.885 81.293 L51.426 81.293" fill="none" stroke="#ffffff" stroke-opacity=".30" stroke-width=".7" stroke-linejoin="round" transform="translate(.3 .3)"/>
+<path d="M86.000 75.358 L76.164 75.358 L65.885 81.293 L51.426 81.293" fill="none" stroke="#071a2c" stroke-opacity=".7" stroke-width=".65" stroke-linejoin="round"/>
+<circle cx="86.000" cy="75.358" r=".9" fill="none" stroke="#071a2c" stroke-opacity=".7" stroke-width=".5"/>
+<circle cx="51.426" cy="81.293" r=".9" fill="none" stroke="#071a2c" stroke-opacity=".7" stroke-width=".5"/>
+<path d="M36.066 70.986 L36.066 70.986 L100.000 70.986 L100.000 70.986 L100.000 70.986 L90.984 55.369 L90.984 55.369 L59.016 0.000 L59.016 0.000 L59.016 0.000 L40.984 0.000 L40.984 0.000 L40.984 0.000 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L45.082 55.369 L45.082 55.369 L45.082 55.369 L36.066 70.986Z" fill="none" stroke="#eaf7ff" stroke-opacity=".8" stroke-width=".45" stroke-linejoin="round"/>
+<path d="M27.049 86.603 L27.049 86.603 L90.984 86.603 L90.984 86.603 L90.984 86.603 L100.000 70.986 L100.000 70.986 L100.000 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L50.000 46.851 L50.000 46.851 L50.000 46.851 L40.984 31.234 L40.984 31.234 L40.984 31.234 L9.016 86.603 L9.016 86.603 L9.016 86.603Z" fill="none" stroke="#eaf7ff" stroke-opacity=".8" stroke-width=".45" stroke-linejoin="round"/>
+<path d="M9.016 86.603 L9.016 86.603 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L54.918 55.369 L54.918 55.369 L54.918 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L40.984 0.000 L40.984 0.000 L40.984 0.000 L31.967 15.617 L0.000 70.986 L0.000 70.986 L0.000 70.986 L9.016 86.603Z" fill="none" stroke="#eaf7ff" stroke-opacity=".8" stroke-width=".45" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="nexus-palavra" viewBox="0 0 292 40">
+    <path d="M0 0h8v40h-8Z M40.8 0h8v40h-8Z M0 0 L10.8 0 L48.8 40 L38 40Z M60.8 0h48.8v8h-48.8Z M60.8 16h44.9v8h-44.9Z M60.8 32h48.8v8h-48.8Z M182.4 0 L182.4 26.4 Q182.4 40 196 40 L217.6 40 Q231.2 40 231.2 26.4 L231.2 0 L223.2 0 L223.2 26.4 Q223.2 32 217.6 32 L196 32 Q190.4 32 190.4 26.4 L190.4 0Z M292 0 L292 8 L254.08 8 Q251.2 8 251.2 10.88 L251.2 13.12 Q251.2 16 254.08 16 L281.12 16 Q292 16 292 26.88 L292 29.12 Q292 40 281.12 40 L243.2 40 L243.2 32 L281.12 32 Q284 32 284 29.12 L284 26.88 Q284 24 281.12 24 L254.08 24 Q243.2 24 243.2 13.12 L243.2 10.88 Q243.2 0 254.08 0 Z" fill="url(#nx-metal)"/>
+    <path d="M121.6 0 L131.2 0 L170.4 40 L160.8 40Z M170.4 0 L160.8 0 L121.6 40 L131.2 40Z" fill="url(#nx-xg)"/>
+  </symbol>
+  <symbol id="logo" viewBox="-2 -2 416 100">
+    <use href="#penrose" x="0" y="0" width="104" height="91"/>
+    <use href="#nexus-palavra" x="120" y="8" width="292" height="40"/>
+    <g fill="#29b6ff">
+      <rect x="120" y="73.4" width="58" height="1.4"/><rect x="354" y="73.4" width="58" height="1.4"/>
+      <text x="266" y="79.5" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="500" letter-spacing="8.6">MODELER</text>
+    </g>
+  </symbol>
+  <!-- Inside lockup: same as the Modeler one, with INSIDE between the bars. -->
+  <!-- Marca do Inside: igual à do Modeler, com INSIDE entre os traços. -->
+  <symbol id="logo-inside" viewBox="-2 -2 416 100">
+    <use href="#penrose" x="0" y="0" width="104" height="91"/>
+    <use href="#nexus-palavra" x="120" y="8" width="292" height="40"/>
+    <g fill="#29b6ff">
+      <rect x="120" y="73.4" width="58" height="1.4"/><rect x="354" y="73.4" width="58" height="1.4"/>
+      <text x="266" y="79.5" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="500" letter-spacing="11">INSIDE</text>
+    </g>
+  </symbol>
+  <!-- Family mark: triangle and NEXUS only, for the door page. -->
+  <!-- Marca da família: só o triângulo e NEXUS, para a porta. -->
+  <symbol id="logo-nexus" viewBox="-2 -2 416 95">
+    <use href="#penrose" x="0" y="0" width="104" height="91"/>
+    <use href="#nexus-palavra" x="120" y="25" width="292" height="40"/>
+  </symbol>
+</svg>
+
+<a class="pular" href="#conteudo"><span class="pt">Pular para o conteúdo</span><span class="en" lang="en">Skip to content</span></a>
+
+<header class="topo">
+  <div class="contem">
+    <a class="marca" href="../inside/" aria-label="Nexus Inside">
+      <svg viewBox="-2 -2 416 100" role="img" aria-hidden="true"><use href="#logo-inside"/></svg>
+    </a>
+    <nav class="produtos" aria-label="Produtos" data-aria-en="Products">
+      <a href="../modeler/">Modeler</a>
+      <a href="../inside/" aria-current="true">Inside</a>
+    </nav>
+    <nav class="menu" aria-label="Seções" data-aria-en="Sections">
+      <a href="#ideia"><span class="pt">A ideia</span><span class="en" lang="en">The idea</span></a>
+      <a href="#processo"><span class="pt">O processo</span><span class="en" lang="en">The process</span></a>
+      <a href="#compromissos"><span class="pt">Compromissos</span><span class="en" lang="en">Commitments</span></a>
+    </nav>
+    <div class="topo-acoes">
+      <a class="botao botao-linha botao-pequeno entrar-topo" href="../conta/"><span class="pt">Entrar</span><span class="en" lang="en">Sign in</span></a>
+      <button class="idioma" type="button" id="trocar-idioma" aria-label="Read this page in English" data-aria-en="Ler a página em português">
+        <span class="pt"><b>PT</b> <span aria-hidden="true">/</span> EN</span><span class="en">PT <span aria-hidden="true">/</span> <b>EN</b></span>
+      </button>
+      <a class="botao botao-principal botao-pequeno" href="../inside/#apoiar"><span class="pt">Apoiar</span><span class="en" lang="en">Support</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+<article class="forja">
+<header class="forja-abertura">
+  <div class="forja-capa"><img src="../img/forja/abertura.webp" srcset="../img/forja/abertura-1000.webp 1000w, ../img/forja/abertura.webp 2400w" sizes="(max-width: 1180px) 100vw, 1180px" width="2400" height="1029" fetchpriority=high decoding="sync" alt="Válvulas e componentes de um amplificador de onde sai uma onda de luz azul." data-alt-en="Amplifier tubes and components giving off a wave of blue light."></div>
+  <div class="contem">
+    <p class="chapeu">True Circuit Forge</p>
+    <h1><span class="pt">O timbre começa no <em>circuito</em></span><span class="en" lang="en">Tone starts in the <em>circuit</em></span></h1>
+    <p class="lead pt">Todo amplificador clássico tem uma história contada em componentes. A válvula que satura antes da outra, o capacitor que deixa o grave respirar, o controle de tom que só faz sentido junto com o volume. O que chamamos de timbre é o resultado dessa conversa entre as peças.</p>
+<p class="lead en" lang="en">Every classic amp has a story told in components. The tube that saturates before the next one, the capacitor that lets the low end breathe, the tone control that only makes sense together with the volume. What we call tone is the result of that conversation between the parts.</p>
+
+    <p class="pt">O True Circuit Forge é a nossa forma de modelar amplificadores e pedais. Ele parte de uma ideia simples: para soar como o equipamento, o modelo precisa nascer do mesmo lugar que o equipamento nasceu. Do circuito.</p>
+<p class="en" lang="en">True Circuit Forge is our way of modeling amps and pedals. It starts from a simple idea: to sound like the gear, the model has to be born in the same place the gear was born. In the circuit.</p>
+
+  </div>
+</header>
+<section class="secao secao-escura" id="ideia"><div class="contem">
+  <h2><span class="pt">Uma fotografia não é um instrumento</span><span class="en" lang="en">A photograph is not an instrument</span></h2>
+  <figure class="forja-larga"><img src="../img/forja/foto.webp" srcset="../img/forja/foto-1000.webp 1000w, ../img/forja/foto.webp 2400w" sizes="(max-width: 1180px) 100vw, 1180px" width="2400" height="1350" loading=lazy decoding="async" alt="À esquerda, uma fotografia com uma onda parada; à direita, um botão cercado de ondas em movimento." data-alt-en="On the left, a photograph with a still wave; on the right, a knob surrounded by moving waves."></figure>
+  <div class="forja-texto">
+  <p class="pt">Há mais de um bom caminho para levar um amp a um aparelho digital. Um deles é registrar o som de um equipamento numa regulagem e reproduzir esse registro. Pode ficar excelente, e é como uma boa fotografia: fiel ao instante em que foi feita.</p>
+<p class="en" lang="en">There is more than one good way to bring an amp to a digital device. One is to record the sound of the gear at one setting and reproduce that record. It can be excellent, and it is like a good photograph: faithful to the instant it was taken.</p>
+
+  <p class="pt">Só que ninguém toca um instante. Quem toca gira o ganho, abre o agudo, ataca mais forte, baixa o volume da guitarra. O amp responde a tudo isso, e a resposta faz parte do som.</p>
+<p class="en" lang="en">But nobody plays an instant. Players turn up the gain, open the treble, dig in harder, roll off the guitar volume. The amp responds to all of it, and that response is part of the sound.</p>
+
+  <p class="forja-frase pt">Nós escolhemos o outro caminho. Em vez de registrar um resultado, estudamos o que o produz.</p>
+<p class="forja-frase en" lang="en">We chose the other way. Instead of recording a result, we study what produces it.</p>
+
+  </div>
+</div></section>
+<section class="secao" id="processo"><div class="contem">
+  <h2><span class="pt">Forjar, e não copiar</span><span class="en" lang="en">Forging, not copying</span></h2>
+  <p class="lead pt">Forjar é dar forma aos poucos: aquecer, bater, olhar, bater de novo. É o espírito do processo.</p>
+<p class="lead en" lang="en">To forge is to shape little by little: heat, strike, look, strike again. That is the spirit of the process.</p>
+
+  <ol class="forja-etapas">
+    <li><figure><img src="../img/forja/entender.webp" width="1200" height="900" loading=lazy decoding="async" alt="Uma válvula aberta, com as peças separadas no ar." data-alt-en="A tube taken apart, its pieces floating."></figure><div><span class="forja-num" aria-hidden="true">1</span><h3><span class="pt">Entender</span><span class="en" lang="en">Understand</span></h3><p class="pt">Cada equipamento é estudado como um projeto próprio: de onde o sinal vem, por onde passa, em que ponto começa a distorcer e o que cada botão realmente muda. Quando a documentação é falha ou se contradiz, a escolha feita fica anotada.</p>
+<p class="en" lang="en">Every piece of gear is studied as a project of its own: where the signal comes from, where it goes, where it starts to distort and what each knob really changes. When the documentation is incomplete or contradicts itself, the choice made is written down.</p>
+</div></li>
+    <li><figure><img src="../img/forja/referencia.webp" width="1200" height="900" loading=lazy decoding="async" alt="Uma válvula desenhada em linhas de luz sobre uma escala circular." data-alt-en="A tube drawn in lines of light over a circular scale."></figure><div><span class="forja-num" aria-hidden="true">2</span><h3><span class="pt">Construir a referência</span><span class="en" lang="en">Build the reference</span></h3><p class="pt">Antes de pensar no pedal, existe um modelo completo do circuito, sem concessões de tamanho ou de velocidade. É a régua de tudo o que vem a seguir.</p>
+<p class="en" lang="en">Before thinking about the pedal, there is a complete model of the circuit, with no compromise on size or speed. It is the yardstick for everything that follows.</p>
+</div></li>
+    <li><figure><img src="../img/forja/forma.webp" width="1200" height="900" loading=lazy decoding="async" alt="Uma peça em brasa na bigorna, com o martelo e as faíscas." data-alt-en="A glowing piece on the anvil, with the hammer and sparks."></figure><div><span class="forja-num" aria-hidden="true">3</span><h3><span class="pt">Dar forma</span><span class="en" lang="en">Shape</span></h3><p class="pt">A versão que vai para a pedaleira precisa caber e responder na hora. Ela é trabalhada até se aproximar da referência, em várias posições dos controles e em vários níveis de toque.</p>
+<p class="en" lang="en">The version that goes into the pedalboard has to fit and respond instantly. It is worked until it comes close to the reference, across many control positions and playing levels.</p>
+</div></li>
+    <li><figure><img src="../img/forja/prova.webp" width="1200" height="900" loading=lazy decoding="async" alt="Duas ondas quase iguais passando por um anel de latão." data-alt-en="Two nearly identical waves passing through a brass ring."></figure><div><span class="forja-num" aria-hidden="true">4</span><h3><span class="pt">Pôr à prova</span><span class="en" lang="en">Put to the test</span></h3><p class="pt">O modelo toca no próprio aparelho e o som que sai é comparado com a referência. Um número bom no computador não encerra o trabalho.</p>
+<p class="en" lang="en">The model plays on the actual device and the sound that comes out is compared with the reference. A good number on the computer does not end the job.</p>
+</div></li>
+  </ol>
+  <p class="forja-frase pt">O que não passa volta para o fogo.</p>
+<p class="forja-frase en" lang="en">What does not pass goes back to the fire.</p>
+
+</div></section>
+<section class="secao secao-escura" id="compromissos"><div class="contem">
+  <h2><span class="pt">Três compromissos</span><span class="en" lang="en">Three commitments</span></h2>
+  <div class="forja-tres">
+    <div><h3><span class="pt">Cada equipamento é ele mesmo</span><span class="en" lang="en">Every piece of gear is itself</span></h3><p class="pt">Não partimos de um amp genérico com outra etiqueta. Cada modelo tem o seu circuito de origem.</p>
+<p class="en" lang="en">We do not start from a generic amp with another label. Each model has its own source circuit.</p>
+</div>
+    <div><h3><span class="pt">Os botões contam a verdade</span><span class="en" lang="en">The knobs tell the truth</span></h3><p class="pt">Ganho e tom não são efeitos colados no fim do som. Eles existem porque existem no circuito, com as manias dele. Se no original um controle interage com outro, essa interação faz parte do alvo.</p>
+<p class="en" lang="en">Gain and tone are not effects glued to the end of the sound. They exist because they exist in the circuit, quirks included. If one control interacts with another in the original, that interaction is part of the target.</p>
+</div>
+    <div><h3><span class="pt">O erro fica à vista</span><span class="en" lang="en">The error stays in sight</span></h3><p class="pt">Modelar é aproximar, e toda aproximação tem limite. Medimos esse limite, modelo por modelo, e ele decide o que precisa de mais trabalho.</p>
+<p class="en" lang="en">Modeling is approximating, and every approximation has a limit. We measure that limit, model by model, and it decides what needs more work.</p>
+</div>
+  </div>
+</div></section>
+<section class="secao"><div class="contem forja-texto">
+  <h2><span class="pt">Por que não é inteligência artificial</span><span class="en" lang="en">Why it is not artificial intelligence</span></h2>
+  <p class="pt">O True Circuit Forge não usa redes neurais nem aprende com gravações de amplificadores. Cada parte de um modelo tem um papel que dá para apontar e explicar. Quando algo soa errado, procuramos a causa no modelo, em vez de empilhar mais um ajuste por cima.</p>
+<p class="en" lang="en">True Circuit Forge does not use neural networks and does not learn from amp recordings. Every part of a model has a role you can point to and explain. When something sounds wrong, we look for the cause in the model instead of stacking one more adjustment on top.</p>
+
+</div></section>
+<section class="forja-fim"><div class="forja-capa"><img src="../img/forja/botao.webp" srcset="../img/forja/botao-1000.webp 1000w, ../img/forja/botao.webp 2400w" sizes="(max-width: 1180px) 100vw, 1180px" width="2400" height="1029" loading=lazy decoding="async" alt="Um botão de amplificador visto de perto, com a escala acesa até o ponto escolhido." data-alt-en="An amp knob up close, its scale lit up to the chosen point."></div>
+<div class="contem">
+  <h2><span class="pt">O que chega ao músico</span><span class="en" lang="en">What reaches the musician</span></h2>
+  <p class="lead pt">Circuito, referência, comparação: nada disso importa se não aparecer debaixo dos dedos. O objetivo é um amp que limpa quando você toca leve, aperta quando você ataca e muda de caráter quando você gira o botão, como um amp faz.</p>
+<p class="lead en" lang="en">Circuit, reference, comparison: none of it matters if it does not show up under your fingers. The goal is an amp that cleans up when you play softly, tightens when you dig in and changes character when you turn the knob, as an amp does.</p>
+
+  <p class="forja-frase pt">A técnica fica na oficina. O que sai dela é para tocar.</p>
+<p class="forja-frase en" lang="en">The technique stays in the workshop. What comes out of it is for playing.</p>
+
+  <div class="chamadas"><a class="botao botao-linha" href="../inside/"><span class="pt">Conhecer o Nexus Inside</span><span class="en" lang="en">Discover Nexus Inside</span></a></div>
+</div></section>
+</article>
+</main>
+
+<footer class="rodape">
+  <div class="contem">
+    <svg class="logo" viewBox="-2 -2 416 100" role="img" aria-label="Nexus Inside"><use href="#logo-inside"/></svg>
+    <p class="autor"><span class="pt">Criado por</span><span class="en" lang="en">Created by</span> Diego di Souza · disouz4</p>
+  </div>
+</footer>
+
+<script src="../porta.js?v=20261130b" defer></script>
+<script type="module" src="../topo-conta.js?v=20261202h"></script>
+</body>
+</html>
