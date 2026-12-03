@@ -689,7 +689,8 @@ input[type="range"] { width: 100%; accent-color: var(--ciano); height: 32px; cur
 @media (max-width: 820px) { .in-timbre { grid-template-columns: minmax(0, 1fr); } }
 /* Gear window over the page. / Janela do equipamento sobre a página. */
 .fw-lista li:has(> a) { padding: 0; }
-.fw-lista li > a { display: block; padding: 5px 10px; color: inherit; text-decoration: underline; text-decoration-color: var(--borda-forte); text-underline-offset: 3px; }
+.fw-lista li > a { display: block; padding: 5px 10px; color: var(--ciano-claro); cursor: pointer; text-decoration: underline; text-decoration-color: rgba(95, 208, 255, 0.55); text-underline-offset: 3px; }
+.fw-lista li > a:hover { background: rgba(41, 182, 255, 0.14); border-radius: 7px; }
 .fw-lista li:has(> a):hover { border-color: var(--ciano); color: var(--texto); }
 .jan { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 16px; border: 0; background: transparent; color: var(--texto); }
 .jan[open] { display: grid; place-items: center; }
