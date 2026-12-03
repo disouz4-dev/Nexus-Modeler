@@ -618,3 +618,23 @@ input[type="range"] { width: 100%; accent-color: var(--ciano); height: 32px; cur
 @media (max-width: 420px) { .p-barra-miolo .p-nav { gap: 18px; } }
 .p-barra-miolo .topo-entrar { font-size: 12px; font-weight: 500; }
 .p-barra-miolo .topo-avatar { width: 28px; height: 28px; font-size: 13px; }
+
+/* Switch between the two products, on every page and on phones too. */
+/* Troca entre os dois produtos, em toda página e também no celular. */
+.produtos { display: flex; flex-shrink: 0; gap: 2px; padding: 3px; border: 1px solid var(--borda-forte); border-radius: 999px; }
+.produtos a { padding: 7px 14px; border-radius: 999px; color: var(--texto-2); text-decoration: none; font: 600 13px/1 var(--corpo); text-align: center; }
+.produtos a:hover { color: var(--texto); }
+.produtos a[aria-current] { background: rgba(41, 182, 255, 0.16); color: var(--ciano-claro); }
+.topo-acoes { margin-left: auto; }
+.menu + .topo-acoes { margin-left: 0; }
+@media (max-width: 1260px) { .menu { display: none; } .menu + .topo-acoes { margin-left: auto; } }
+@media (max-width: 600px) {
+  .topo .contem:has(.produtos) { flex-wrap: wrap; height: auto; padding-block: 10px; gap: 10px 12px; }
+  .produtos { order: 3; flex: 1 0 100%; }
+  .produtos a { flex: 1; padding-block: 10px; }
+}
+.topo .contem { max-width: 1400px; }
+.menu { gap: 20px; }
+.menu a, .idioma, .topo-acoes .botao { white-space: nowrap; }
+.topo-acoes { flex-shrink: 0; }
+@media (max-width: 600px) { html:has(.produtos) { scroll-padding-top: 120px; } }
