@@ -703,6 +703,10 @@ input[type="range"] { width: 100%; accent-color: var(--ciano); height: 32px; cur
 .jan-tipo { margin: 0 0 8px; color: var(--ciano-claro); font-size: 14px; }
 .jan-texto h2 { font-size: clamp(26px, 3.4vw, 36px); margin-bottom: 14px; outline: 0; }
 .jan-desc { color: var(--texto); }
+.jan-texto h3 { margin: 4px 0 6px; font: 600 15px/1.3 var(--corpo); letter-spacing: 0; text-transform: none; color: var(--ciano-claro); }
+.jan-desc, .jan-uso, .jan-insp { margin-bottom: 14px; }
+.jan-desc, .jan-uso, .jan-insp { font-size: 15.5px; line-height: 1.55; }
+.jan-uso, .jan-insp { color: var(--texto-2); }
 .jan-nota { color: var(--texto-3); font-size: 13px; }
 .jan-nota:empty { display: none; }
 .jan-setas { display: flex; align-items: center; gap: 14px; margin-top: 12px; color: var(--texto-3); font-size: 13px; }

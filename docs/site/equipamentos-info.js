@@ -1,5 +1,5 @@
-// What the gear window shows: 3D render file, kind and text. Only Nexus names here, never the original's.
-// O que a janela do equipamento mostra: arquivo do render 3D, tipo e texto. Aqui só nomes Nexus, nunca o do original.
+// What the gear window shows: 3D render file, kind and short text. The inspiration is in equipamentos-textos.js.
+// O que a janela do equipamento mostra: arquivo do render 3D, tipo e texto curto. A inspiração fica no equipamentos-textos.js.
 const A = ["Amplificador", "Amplifier"], C = ["Caixa", "Cabinet"], D = ["Drive", "Drive"], M = ["Modulação", "Modulation"], L = ["Delay", "Delay"], R = ["Reverb", "Reverb"], F = ["Dinâmica e afinação", "Dynamics and pitch"];
 export const EQUIPAMENTOS = {
   "Verb 64": ["verb64", A, "Combo americano de limpo aberto e brilhante. Com o volume baixo é cristalino; subindo, o grave amacia e a nota começa a rachar.", "An American combo with an open, bright clean. Crystal clear at low volume; as it goes up, the low end softens and notes start to break up."],
@@ -42,7 +42,7 @@ export const EQUIPAMENTOS = {
   "Black Eye Rat": ["black_eye_rat", D, "Distorção preta que vai do crunch ao quase fuzz, com filtro no tom.", "A black distortion going from crunch to near-fuzz, with a filter for tone."],
   "Silver Dollar Fuzz": ["silver_dollar_fuzz", D, "Fuzz de sustain longo e parede de som.", "A long-sustain, wall-of-sound fuzz."],
   "Fireworks Fuzz": ["fireworks_fuzz", D, "Fuzz clássico, redondo e nervoso, que limpa no volume da guitarra.", "A classic fuzz, round and unruly, that cleans up with the guitar volume."],
-  "Dark Matter Metal": ["dark_matter_metal", D, "Distorção pesada, com equalização de médios que esculpe o som.", "A heavy distortion with a mid EQ that sculpts the sound."],
+  "Dark Matter Metal": ["dark_matter_metal", D, "Distorção pesada e saturada, de ataque denso.", "A heavy, saturated distortion with a dense attack."],
   "Starburst Overdrive I": ["starburst_overdrive_1", D, "Overdrive simples e quente, de dois botões, com harmônicos assimétricos.", "A simple, warm two-knob overdrive with asymmetric harmonics."],
   "Agave Chorus": ["", M, "Chorus analógico, macio e largo.", "A soft, wide analog chorus."],
   "Aurora Flanger": ["aurora_flanger", M, "Flanger que varre do jato metálico ao movimento lento.", "A flanger that sweeps from metallic jet to slow movement."],
