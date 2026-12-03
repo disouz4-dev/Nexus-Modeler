@@ -730,3 +730,18 @@ a.bx-so:hover, .bx-meu { border-color: var(--ciano); color: var(--texto); }
 .bx-so em { font-style: normal; font-weight: 600; font-size: 14px; color: var(--ciano-claro); }
 .bx-so[aria-disabled] em { color: var(--texto-3); font-weight: 500; }
 .bx .jan-nota { margin: 14px 0 0; }
+
+/* Balance page of the main account. */
+/* Página de balanço da conta principal. */
+.bal-numeros { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.admin-filtros .bal-caixa { display: flex; align-items: center; gap: 8px; min-height: 40px; }
+.admin-filtros .bal-caixa input { min-height: 0; }
+.bal-rola { overflow-x: auto; }
+.bal { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.bal th, .bal td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--borda); white-space: nowrap; }
+.bal th { color: var(--texto-3); font-weight: 600; font-size: 13px; }
+.bal .bal-n { text-align: right; }
+.bal-total td { font-weight: 600; color: var(--texto); }
+.bal-dupla { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin: 28px 0; }
+.bal-dupla > div { min-width: 0; }
+.admin-filtros button.botao-linha { background: transparent; color: var(--texto); }
