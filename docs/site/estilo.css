@@ -820,3 +820,6 @@ a.bx-so:hover, .bx-meu { border-color: var(--ciano); color: var(--texto); }
 .admin-ficha { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 16px; margin: 10px 0 0; font-size: 14px; }
 .admin-ficha dt { color: var(--texto-3); }
 .admin-ficha dd { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
+
+/* Refund rules list, numbered so the editor and support can cite "rule 4". / Lista das regras de estorno, numerada para o editor e o suporte citarem "regra 4". */
+.estorno-regras { list-style: decimal; gap: 10px; padding-left: 24px; max-width: 70ch; }
