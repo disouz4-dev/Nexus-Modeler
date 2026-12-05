@@ -48,9 +48,14 @@ async function carregar() {
 }
 
 function desenhar() {
+  const trocar = $("[data-trocar]");
+  trocar.hidden = true;
   if (!dados || dados.estado === "recusado") { mostrar("pedir"); return; }
   document.querySelectorAll("[data-cod]").forEach((e) => { e.textContent = dados.codigo; });
-  if (dados.estado === "pedido") { mostrar("aguardando"); return; }
+  // Rename box under the notice or above the panel, while no sale used the name. / Caixa de trocar o nome abaixo do aviso ou acima do painel, enquanto nenhuma venda usou o nome.
+  trocar.hidden = !(dados.estado === "pedido" || !(dados.vendas || []).length);
+  if (dados.estado === "pedido") { mostrar("aguardando"); trocar.hidden = false; $('[data-vista="aguardando"]').after(trocar); return; }
+  $('[data-vista="painel"]').before(trocar);
   // A paused code still shows its sales below the notice. / Código pausado ainda mostra as vendas abaixo do aviso.
   mostrar("painel");
   const aviso = document.querySelector('[data-vista="pausado"]');
@@ -80,15 +85,61 @@ function desenhar() {
   $("[data-sem-vendas]").hidden = !!dados.vendas.length;
 }
 
+// Coupon name: only A-Z and 0-9, accents and spaces dropped, and a live "free or taken" check.
+// Nome do cupom: só A-Z e 0-9, sem acento nem espaço, e conferência ao vivo de "livre ou ocupado".
+const limpar = (v) => v.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 20);
+document.querySelectorAll("[data-cupom]").forEach((campo) => {
+  const status = campo.closest("form").querySelector("[data-cupom-status]");
+  let espera, vez = 0;
+  campo.addEventListener("input", () => {
+    const c = limpar(campo.value);
+    if (campo.value !== c) campo.value = c;
+    clearTimeout(espera);
+    status.className = "afi-cupom-status";
+    if (c.length < 4) { status.textContent = c ? T("Mínimo de 4.", "At least 4.") : ""; return; }
+    if (dados && c === dados.codigo) { status.textContent = T("É o seu cupom de agora.", "That's your current coupon."); return; }
+    status.textContent = T("Conferindo…", "Checking…");
+    const minha = ++vez;
+    espera = setTimeout(async () => {
+      try {
+        const r = await (await fetch(servidor + "/codigo", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ codigo: c }) })).json();
+        if (minha !== vez) return;
+        status.textContent = r.livre ? T("✓ " + c + " está livre.", "✓ " + c + " is free.") : T("✕ " + c + " já está em uso. Tente outro.", "✕ " + c + " is taken. Try another.");
+        status.classList.add(r.livre ? "livre" : "ocupado");
+      } catch (e) { if (minha === vez) status.textContent = ""; }
+    }, 400);
+  });
+});
+
+const erroCupom = (m) => m === "codigo em uso" ? T("Esse nome de cupom já é de outra pessoa. Escolha outro.", "That coupon name belongs to someone else. Pick another.")
+  : m === "codigo reservado" ? T("Esse nome é reservado para a loja. Escolha outro.", "That name is reserved for the store. Pick another.")
+  : m === "tem vendas" ? T("O cupom já tem venda, então o nome fica fixo.", "The coupon already has a sale, so its name is fixed.") : "";
+
+$("[data-form-trocar]").onsubmit = async (ev) => {
+  ev.preventDefault();
+  const f = ev.target, erro = $("[data-erro-trocar]"), botao = f.querySelector("button"), codigo = limpar(f.codigo.value);
+  erro.hidden = true;
+  const ruim = (m) => { erro.textContent = m; erro.hidden = false; };
+  if (!/^[A-Z0-9]{4,20}$/.test(codigo)) return ruim(T("O nome do cupom tem de 4 a 20 letras e números.", "The coupon name has 4 to 20 letters and numbers."));
+  botao.disabled = true;
+  try {
+    await chamar("/afiliado/trocar", { codigo });
+    f.reset(); f.querySelector("[data-cupom-status]").textContent = "";
+    $("[data-trocar]").open = false;
+    await carregar();
+  } catch (e) { ruim(erroCupom(e.message) || T("Não consegui trocar o nome. Tente de novo.", "Couldn't rename it. Try again.")); }
+  botao.disabled = false;
+};
+
 $("[data-form-pedir]").onsubmit = async (ev) => {
   ev.preventDefault();
   const f = ev.target, erro = $("[data-erro-pedir]"), botao = f.querySelector("button");
-  const codigo = f.codigo.value.trim().toUpperCase(), nome = f.nome.value.trim(), pix = f.pix.value.trim();
+  const codigo = limpar(f.codigo.value), nome = f.nome.value.trim(), pix = f.pix.value.trim();
   f.codigo.value = codigo;
   erro.hidden = true;
   const ruim = (m) => { erro.textContent = m; erro.hidden = false; };
   if (!nome || !pix) return ruim(T("Preencha o nome e a chave Pix.", "Fill in your name and Pix key."));
-  if (!/^[A-Z0-9]{4,20}$/.test(codigo)) return ruim(T("O código tem de 4 a 20 letras e números, sem espaço nem acento.", "The code has 4 to 20 letters and numbers, no spaces or accents."));
+  if (!/^[A-Z0-9]{4,20}$/.test(codigo)) return ruim(T("O nome do cupom tem de 4 a 20 letras e números.", "The coupon name has 4 to 20 letters and numbers."));
   // Evaluation form, checked like the Worker checks it. / Ficha de avaliação, conferida do jeito que o Worker confere.
   const ficha = Object.fromEntries(["plataforma", "canal", "seguidores", "visualizacoes", "conteudo", "divulgacao", "outros"].map((k) => [k, f[k].value.trim()]));
   if (!ficha.plataforma) return ruim(T("Escolha onde você divulga.", "Choose where you share."));
@@ -100,7 +151,7 @@ $("[data-form-pedir]").onsubmit = async (ev) => {
     await chamar("/afiliado/pedir", { codigo, nome, pix, ficha });
     await carregar();
   } catch (e) {
-    ruim(e.message === "codigo em uso" ? T("Esse código já é de outra pessoa. Escolha outro.", "That code belongs to someone else. Pick another.")
+    ruim(erroCupom(e.message) ? erroCupom(e.message)
       : e.message === "ja pediu" ? T("Esta conta já tem um pedido.", "This account already has a request.")
       : T("Não consegui mandar o pedido. Tente de novo.", "Couldn't send the request. Try again."));
   }

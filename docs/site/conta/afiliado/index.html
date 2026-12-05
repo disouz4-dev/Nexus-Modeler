@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../../estilo.css?v=20261205b">
+<link rel="stylesheet" href="../../estilo.css?v=20261205c">
 <link rel="stylesheet" href="../../porta.css?v=20261130b">
 </head>
 <body>
@@ -138,7 +138,9 @@
         </ul>
       <form class="conta-form afi-form" data-form-pedir novalidate>
         <label><span class="pt">Seu nome</span><span class="en" lang="en">Your name</span><input name="nome" autocomplete="name" maxlength="80" required></label>
-        <label><span class="pt">Código que você quer (4 a 20 letras e números)</span><span class="en" lang="en">Code you want (4 to 20 letters and numbers)</span><input name="codigo" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" required></label>
+        <!-- Coupon name of the affiliate's choice, checked while typed. / Nome do cupom à escolha do afiliado, conferido enquanto digita. -->
+        <label><span class="pt">Nome do seu cupom</span><span class="en" lang="en">Your coupon name</span><input name="codigo" data-cupom autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="ROCKDOJOAO" required></label>
+        <p class="nota afi-cupom-nota"><span class="pt">Escolha o nome que quiser: o seu, o do canal, o da banda. De 4 a 20 letras e números; acento, espaço e símbolo saem sozinhos.</span><span class="en" lang="en">Pick any name you like: yours, your channel's, your band's. 4 to 20 letters and numbers; accents, spaces and symbols are dropped.</span> <span class="afi-cupom-status" data-cupom-status></span></p>
         <label><span class="pt">Chave Pix para receber</span><span class="en" lang="en">Pix key to get paid</span><input name="pix" autocomplete="off" maxlength="120" required></label>
         <!-- Evaluation form: Diego reads it before approving. / Ficha de avaliação: o Diego lê antes de aprovar. -->
         <fieldset class="afi-ficha">
@@ -165,6 +167,17 @@
     <section data-vista="pausado" hidden>
       <div class="conta-aviso"><p><span class="pt">O código <b data-cod></b> está pausado e não dá desconto agora. As comissões já ganhas continuam abaixo.</span><span class="en" lang="en">The code <b data-cod></b> is paused and gives no discount now. Commissions already earned are still below.</span></p></div>
     </section>
+    <!-- Renaming the coupon: while waiting for review, or after approval while no sale used it. -->
+    <!-- Trocar o nome do cupom: enquanto espera a avaliação, ou depois de aprovado enquanto nenhuma venda o usou. -->
+    <details class="afi-trocar" data-trocar hidden>
+      <summary><span class="pt">Trocar o nome do cupom</span><span class="en" lang="en">Rename your coupon</span></summary>
+      <form class="conta-form afi-form" data-form-trocar novalidate>
+        <label><span class="pt">Novo nome do cupom</span><span class="en" lang="en">New coupon name</span><input name="codigo" data-cupom autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" required></label>
+        <p class="nota afi-cupom-nota"><span class="pt">O link antigo deixa de valer. Depois da primeira venda o nome fica fixo.</span><span class="en" lang="en">The old link stops working. After the first sale the name is fixed.</span> <span class="afi-cupom-status" data-cupom-status></span></p>
+        <p class="conta-erro" data-erro-trocar hidden></p>
+        <button class="botao botao-linha" type="submit"><span class="pt">Trocar o nome</span><span class="en" lang="en">Rename</span></button>
+      </form>
+    </details>
     <section data-vista="painel" hidden>
       <dl class="conta-ficha">
         <dt><span class="pt">Seu código</span><span class="en" lang="en">Your code</span></dt><dd><code data-cod></code></dd>
@@ -201,7 +214,7 @@
 </footer>
 
 <script src="../../porta.js?v=20261130b" defer></script>
-<script type="module" src="../../afiliado.js?v=20261205b"></script>
+<script type="module" src="../../afiliado.js?v=20261205c"></script>
 <script type="module" src="../../topo-conta.js?v=20261205a"></script>
 </body>
 </html>
