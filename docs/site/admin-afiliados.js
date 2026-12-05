@@ -16,7 +16,7 @@ const servidor = (LOJA.servidor || LOJA.teste).replace(/\/$/, "");
 const PLANOS = { essentials: "Essentials", pro: "Pro", gratis: "Core" };
 const SITUACAO = { pedido: ["Pedido", "Request"], ativo: ["Ativo", "Active"], pausado: ["Pausado", "Paused"] };
 const ESTADOS = { aguardando: ["aguardando", "waiting"], liberada: ["liberada", "released"], paga: ["paga", "paid"], estornada: ["estornada", "refunded"] };
-let lista = null;
+let lista = null, extrato = null;
 
 const mostrar = (v) => {
   $("[data-carregando]").hidden = true;
@@ -38,7 +38,8 @@ function avisar(msg) { const p = $("[data-erro]"); p.textContent = msg || ""; p.
 
 async function carregar() {
   try {
-    lista = (await chamar("/afiliados")).afiliados;
+    const r = await chamar("/afiliados");
+    lista = r.afiliados; extrato = r.extrato;
     mostrar("painel");
     desenhar();
   } catch (e) {
@@ -67,6 +68,11 @@ function botao(texto, confirmar, acao) {
 }
 
 function desenhar() {
+  // Today's statement (00:10 in Brasilia): who has commission past the 7-day refund window. / Extrato de hoje (00h10 de Brasília): quem tem comissão que passou dos 7 dias de estorno.
+  const caixa = $("[data-extrato]");
+  caixa.hidden = !extrato;
+  if (extrato) caixa.querySelector("p").textContent = T("Extrato de ", "Statement of ") + dia(extrato.dia + "T12:00:00Z") + ": " + reais(extrato.liberadaCentavos)
+    + T(" a pagar para ", " to pay to ") + extrato.afiliados + (extrato.afiliados === 1 ? T(" afiliado", " affiliate") : T(" afiliados", " affiliates")) + T(", só vendas que passaram dos 7 dias de estorno.", ", only sales past the 7-day refund window.");
   const soma = { liberada: 0, aguardando: 0, paga: 0 };
   let pedidos = 0;
   const ul = $("[data-lista]");

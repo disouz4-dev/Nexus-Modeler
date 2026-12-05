@@ -67,6 +67,11 @@ function desenhar() {
     try { await navigator.clipboard.writeText(link); $("[data-copiar]").textContent = T("Copiado", "Copied"); }
     catch (e) { getSelection().selectAllChildren($("[data-link]")); }
   };
+  // Daily statement: only commissions past the 7-day refund window are payable. / Extrato diário: só comissão que passou dos 7 dias de estorno fica a pagar.
+  const ex = dados.extrato, caixa = $("[data-extrato]");
+  caixa.hidden = !ex;
+  if (ex) caixa.querySelector("p").textContent = T("Extrato de ", "Statement of ") + dia(ex.dia + "T12:00:00Z") + ": " + reais(ex.liberadaCentavos) + T(" a pagar", " to be paid")
+    + (ex.novasCentavos ? T(" (", " (") + reais(ex.novasCentavos) + T(" liberado hoje)", " released today)") : "") + " · " + reais(ex.aguardandoCentavos) + T(" aguardando os 7 dias de estorno.", " waiting the 7-day refund window.");
   for (const k of ["aguardando", "liberada", "paga"]) $(`[data-n="${k}"]`).textContent = reais(dados.total[k] || 0);
   const corpo = $("[data-vendas] tbody");
   corpo.replaceChildren();
