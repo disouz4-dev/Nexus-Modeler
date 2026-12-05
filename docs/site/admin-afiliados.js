@@ -84,7 +84,7 @@ function desenhar() {
     for (const k in soma) soma[k] += a.total[k] || 0;
     const li = novo("li");
     const quem = novo("div", "admin-quem");
-    quem.append(novo("b", "", a.nome + " · " + a.codigo), novo("span", "", a.email), novo("span", "", "Pix: " + a.pix));
+    quem.append(novo("b", "", a.nome + " · " + a.codigo), novo("span", "", a.email), novo("span", "", "Pix" + (a.pixTipo ? " (" + ({ cpf: "CPF", cnpj: "CNPJ", email: "e-mail", celular: T("celular", "mobile"), aleatoria: T("aleatória", "random") }[a.pixTipo] || a.pixTipo) + ")" : "") + ": " + a.pix));
     const datas = novo("div", "admin-datas");
     datas.append(novo("span", "", SITUACAO[a.estado][em() ? 1 : 0] + " · " + T("desde ", "since ") + dia(a.pedidoEm)));
     if (a.estado !== "pedido") datas.append(novo("span", "", T("A pagar ", "To pay ") + reais(a.total.liberada) + " · " + T("aguardando ", "waiting ") + reais(a.total.aguardando) + " · " + T("pago ", "paid ") + reais(a.total.paga)));

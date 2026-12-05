@@ -6,6 +6,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/fireba
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { firebaseConfig } from "./firebase-config.js";
 import { LOJA } from "./loja.js?v=20261203e";
+import { ligarTipo, lerPix } from "./pix.js?v=20261205a";
 
 const auth = getAuth(initializeApp(firebaseConfig));
 const raiz = document.documentElement;
@@ -72,7 +73,7 @@ function desenhar() {
   caixa.hidden = !ex;
   if (ex) caixa.querySelector("p").textContent = T("Extrato de ", "Statement of ") + dia(ex.dia + "T12:00:00Z") + ": " + reais(ex.liberadaCentavos) + T(" a pagar", " to be paid")
     + (ex.novasCentavos ? T(" (", " (") + reais(ex.novasCentavos) + T(" liberado hoje)", " released today)") : "") + " · " + reais(ex.aguardandoCentavos) + T(" aguardando os 7 dias de estorno.", " waiting the 7-day refund window.");
-  ligarPix($('[data-vista="painel"] [data-form-pix]'), dados.pix || "");
+  ligarPix($('[data-vista="painel"] [data-form-pix]'), dados.pix || "", dados.pixTipo || "");
   for (const k of ["aguardando", "liberada", "paga"]) $(`[data-n="${k}"]`).textContent = reais(dados.total[k] || 0);
   const corpo = $("[data-vendas] tbody");
   corpo.replaceChildren();
@@ -140,11 +141,13 @@ $("[data-form-trocar]").onsubmit = async (ev) => {
 $("[data-form-pedir]").onsubmit = async (ev) => {
   ev.preventDefault();
   const f = ev.target, erro = $("[data-erro-pedir]"), botao = f.querySelector("button");
-  const codigo = limpar(f.codigo.value), nome = f.nome.value.trim(), pix = f.pix.value.trim();
+  const codigo = limpar(f.codigo.value), nome = f.nome.value.trim();
   f.codigo.value = codigo;
   erro.hidden = true;
   const ruim = (m) => { erro.textContent = m; erro.hidden = false; };
-  if (!nome || !pix) return ruim(T("Preencha o nome e a chave Pix.", "Fill in your name and Pix key."));
+  if (!nome) return ruim(T("Preencha o seu nome.", "Fill in your name."));
+  let chave;
+  try { chave = lerPix(f); } catch (e) { return ruim(e.message); }
   if (!/^[A-Z0-9]{4,20}$/.test(codigo)) return ruim(T("O nome do cupom tem de 4 a 20 letras e números.", "The coupon name has 4 to 20 letters and numbers."));
   // Evaluation form, checked like the Worker checks it. / Ficha de avaliação, conferida do jeito que o Worker confere.
   const ficha = Object.fromEntries(["plataforma", "canal", "seguidores", "visualizacoes", "conteudo", "divulgacao", "outros"].map((k) => [k, f[k].value.trim()]));
@@ -154,10 +157,11 @@ $("[data-form-pedir]").onsubmit = async (ev) => {
   if (!ficha.conteudo || !ficha.divulgacao) return ruim(T("Conte sobre o seu conteúdo e como pretende divulgar.", "Tell us about your content and how you plan to share."));
   botao.disabled = true;
   try {
-    await chamar("/afiliado/pedir", { codigo, nome, pix, ficha });
+    await chamar("/afiliado/pedir", { codigo, nome, ...chave, ficha });
     await carregar();
   } catch (e) {
     ruim(erroCupom(e.message) ? erroCupom(e.message)
+      : e.message === "pix" ? T("A chave Pix não confere com o tipo escolhido.", "The Pix key doesn't match the chosen type.")
       : e.message === "ja pediu" ? T("Esta conta já tem um pedido.", "This account already has a request.")
       : T("Não consegui mandar o pedido. Tente de novo.", "Couldn't send the request. Try again."));
   }
@@ -165,28 +169,30 @@ $("[data-form-pedir]").onsubmit = async (ev) => {
 };
 
 // Pix key form (affiliate panel). / Formulário da chave Pix (painel do afiliado).
-function ligarPix(f, atual) {
+function ligarPix(f, atual, tipo) {
   if (!f) return;
-  if (f.dataset.ligado) { if (atual && !f.pix.value) f.pix.value = atual; return; }
+  ligarTipo(f, f.dataset.ligado ? "" : tipo, atual);
+  if (f.dataset.ligado) return;
   f.dataset.ligado = "1";
-  if (atual) f.pix.value = atual;
   const okP = f.querySelector("[data-pix-ok]"), erro = f.querySelector("[data-pix-erro]");
   f.onsubmit = async (ev) => {
     ev.preventDefault();
     okP.hidden = erro.hidden = true;
-    const pix = f.pix.value.trim();
-    if (!pix) { erro.textContent = T("Digite a chave Pix.", "Type the Pix key."); erro.hidden = false; return; }
+    let chave;
+    try { chave = lerPix(f); } catch (e) { erro.textContent = e.message; erro.hidden = false; return; }
     f.querySelector("button").disabled = true;
     try {
       const r = await fetch(servidor + "/pix", {
-        method: "POST", headers: { Authorization: "Bearer " + (await auth.currentUser.getIdToken()), "Content-Type": "application/json" }, body: JSON.stringify({ pix })
+        method: "POST", headers: { Authorization: "Bearer " + (await auth.currentUser.getIdToken()), "Content-Type": "application/json" }, body: JSON.stringify(chave)
       });
       if (!r.ok) throw new Error(r.status);
-      okP.textContent = T("Chave Pix salva.", "Pix key saved."); okP.hidden = false;
+      f.pix.value = chave.pix; okP.textContent = T("Chave Pix salva.", "Pix key saved."); okP.hidden = false;
     } catch (e) { erro.textContent = T("Não consegui salvar a chave. Tente de novo.", "Couldn't save the key. Try again."); erro.hidden = false; }
     f.querySelector("button").disabled = false;
   };
 }
+
+ligarTipo($("[data-form-pedir]"));
 
 // Redraws in the other language. / Redesenha no outro idioma.
 new MutationObserver(() => { if (dados) desenhar(); }).observe(raiz, { attributes: true, attributeFilter: ["data-lang"] });

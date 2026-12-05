@@ -13,6 +13,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
 import { LOJA, NIVEL } from "./loja.js?v=20261203e";
+import { ligarTipo, lerPix } from "./pix.js?v=20261205a";
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -86,24 +87,24 @@ async function lerCriador(u) {
 const criadorLibera = (c, p) => !!c && (c.todas || (Array.isArray(c.produtos) && c.produtos.includes(p)));
 
 // Pix key form (creator box). / Formulário da chave Pix (caixa do criador).
-function ligarPix(f, atual) {
+function ligarPix(f, atual, tipo) {
   if (!f) return;
-  if (f.dataset.ligado) { if (atual && !f.pix.value) f.pix.value = atual; return; }
+  ligarTipo(f, f.dataset.ligado ? "" : tipo, atual);
+  if (f.dataset.ligado) return;
   f.dataset.ligado = "1";
-  if (atual) f.pix.value = atual;
   const okP = f.querySelector("[data-pix-ok]"), erro = f.querySelector("[data-pix-erro]");
   f.onsubmit = async (ev) => {
     ev.preventDefault();
     okP.hidden = erro.hidden = true;
-    const pix = f.pix.value.trim();
-    if (!pix) { erro.textContent = T("Digite a chave Pix.", "Type the Pix key."); erro.hidden = false; return; }
+    let chave;
+    try { chave = lerPix(f); } catch (e) { erro.textContent = e.message; erro.hidden = false; return; }
     f.querySelector("button").disabled = true;
     try {
       const r = await fetch((LOJA.servidor || LOJA.teste).replace(/\/$/, "") + "/pix", {
-        method: "POST", headers: { Authorization: "Bearer " + (await auth.currentUser.getIdToken()), "Content-Type": "application/json" }, body: JSON.stringify({ pix })
+        method: "POST", headers: { Authorization: "Bearer " + (await auth.currentUser.getIdToken()), "Content-Type": "application/json" }, body: JSON.stringify(chave)
       });
       if (!r.ok) throw new Error(r.status);
-      okP.textContent = T("Chave Pix salva.", "Pix key saved."); okP.hidden = false;
+      f.pix.value = chave.pix; okP.textContent = T("Chave Pix salva.", "Pix key saved."); okP.hidden = false;
     } catch (e) { erro.textContent = T("Não consegui salvar a chave. Tente de novo.", "Couldn't save the key. Try again."); erro.hidden = false; }
     f.querySelector("button").disabled = false;
   };
@@ -119,7 +120,7 @@ async function mostrarCriador(u) {
     ? T("Todas as firmwares pagas estão liberadas para você.", "Every paid firmware is unlocked for you.")
     : T("Liberadas para você: ", "Unlocked for you: ") + (c.produtos || []).map((p) => par(PRODUTOS, p)).join(", ") + ".";
   caixa.querySelector("[data-criador-texto]").textContent = txt;
-  ligarPix(caixa.querySelector("[data-form-pix]"), c.pix || "");
+  ligarPix(caixa.querySelector("[data-form-pix]"), c.pix || "", c.pixTipo || "");
 }
 
 async function registrarConta(u) {

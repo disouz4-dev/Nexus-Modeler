@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../estilo.css?v=20261205f">
+<link rel="stylesheet" href="../estilo.css?v=20261205g">
 <link rel="stylesheet" href="../porta.css?v=20261130b">
 </head>
 <body>
@@ -192,7 +192,7 @@
           <p><b class="pt">Conta de criador de conteúdo.</b><b class="en" lang="en">Content creator account.</b> <span data-criador-texto></span></p>
           <!-- Pix key to get paid, saved through the payment Worker. / Chave Pix para receber, gravada pelo Worker de pagamento. -->
           <form class="conta-form afi-pix" data-form-pix novalidate>
-            <label><span class="pt">Chave Pix para pagamento</span><span class="en" lang="en">Pix key for payment</span><input name="pix" autocomplete="off" spellcheck="false" maxlength="120" placeholder="e-mail, CPF, celular ou chave aleatória" required></label>
+            <div class="afi-par"><label><span class="pt">Tipo da chave Pix</span><span class="en" lang="en">Pix key type</span><select name="pixTipo" required><option value="">Escolha / Choose</option><option value="cpf">CPF</option><option value="cnpj">CNPJ</option><option value="email">E-mail</option><option value="celular">Celular / Mobile</option><option value="aleatoria">Chave aleatória / Random key</option></select></label><label><span class="pt">Chave Pix para pagamento</span><span class="en" lang="en">Pix key for payment</span><input name="pix" autocomplete="off" spellcheck="false" maxlength="80" required disabled></label></div>
             <p class="nota"><span class="pt">É nela que o Nexus paga você. Só a administração do Nexus vê.</span><span class="en" lang="en">This is where Nexus pays you. Only Nexus administration sees it.</span></p>
             <p class="conta-ok" data-pix-ok hidden></p><p class="conta-erro" data-pix-erro hidden></p>
             <button class="botao botao-linha botao-pequeno" type="submit"><span class="pt">Salvar a chave Pix</span><span class="en" lang="en">Save Pix key</span></button>
@@ -220,7 +220,7 @@
 </footer>
 
 <script src="../porta.js?v=20261130b" defer></script>
-<script type="module" src="../conta.js?v=20261205b"></script>
+<script type="module" src="../conta.js?v=20261205c"></script>
 <script type="module" src="../topo-conta.js?v=20261205a"></script>
 </body>
 </html>

@@ -809,6 +809,10 @@ a.bx-so:hover, .bx-meu { border-color: var(--ciano); color: var(--texto); }
 .afi-cupom-status { display: inline-block; font-weight: 600; }
 .afi-cupom-status.livre { color: #7ee2a8; }
 .afi-cupom-status.ocupado { color: #ff8a80; }
+/* Pix key type selector, same look as the other fields. / Seletor do tipo da chave Pix, igual aos outros campos. */
+.afi-par select { width: 100%; min-height: 46px; padding: 10px 12px; background: var(--fundo); color: var(--texto); border: 1px solid var(--borda-forte); border-radius: 10px; font: 400 15px var(--corpo); }
+.afi-par select:focus { outline: none; border-color: var(--ciano); box-shadow: 0 0 0 3px rgba(41, 182, 255, 0.2); }
+.afi-par input:disabled { opacity: .5; }
 /* Pix key form. / Formulário da chave Pix. */
 .afi-pix { margin: 12px 0 18px; max-width: 460px; gap: 10px; }
 .afi-pix .nota { margin: 0; }
