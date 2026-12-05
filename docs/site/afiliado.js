@@ -89,9 +89,15 @@ $("[data-form-pedir]").onsubmit = async (ev) => {
   const ruim = (m) => { erro.textContent = m; erro.hidden = false; };
   if (!nome || !pix) return ruim(T("Preencha o nome e a chave Pix.", "Fill in your name and Pix key."));
   if (!/^[A-Z0-9]{4,20}$/.test(codigo)) return ruim(T("O código tem de 4 a 20 letras e números, sem espaço nem acento.", "The code has 4 to 20 letters and numbers, no spaces or accents."));
+  // Evaluation form, checked like the Worker checks it. / Ficha de avaliação, conferida do jeito que o Worker confere.
+  const ficha = Object.fromEntries(["plataforma", "canal", "seguidores", "visualizacoes", "conteudo", "divulgacao", "outros"].map((k) => [k, f[k].value.trim()]));
+  if (!ficha.plataforma) return ruim(T("Escolha onde você divulga.", "Choose where you share."));
+  if (!/^https:\/\/\S+$/.test(ficha.canal)) return ruim(T("O link do canal começa com https://.", "The channel link starts with https://."));
+  if (!/^[0-9.,kKmM ]{1,20}$/.test(ficha.seguidores) || !/^[0-9.,kKmM ]{1,20}$/.test(ficha.visualizacoes)) return ruim(T("Seguidores e visualizações só com números, como 12000 ou 12k.", "Followers and views in numbers only, like 12000 or 12k."));
+  if (!ficha.conteudo || !ficha.divulgacao) return ruim(T("Conte sobre o seu conteúdo e como pretende divulgar.", "Tell us about your content and how you plan to share."));
   botao.disabled = true;
   try {
-    await chamar("/afiliado/pedir", { codigo, nome, pix });
+    await chamar("/afiliado/pedir", { codigo, nome, pix, ficha });
     await carregar();
   } catch (e) {
     ruim(e.message === "codigo em uso" ? T("Esse código já é de outra pessoa. Escolha outro.", "That code belongs to someone else. Pick another.")

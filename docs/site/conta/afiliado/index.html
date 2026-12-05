@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../../estilo.css?v=20261205a">
+<link rel="stylesheet" href="../../estilo.css?v=20261205b">
 <link rel="stylesheet" href="../../porta.css?v=20261130b">
 </head>
 <body>
@@ -140,13 +140,27 @@
         <label><span class="pt">Seu nome</span><span class="en" lang="en">Your name</span><input name="nome" autocomplete="name" maxlength="80" required></label>
         <label><span class="pt">Código que você quer (4 a 20 letras e números)</span><span class="en" lang="en">Code you want (4 to 20 letters and numbers)</span><input name="codigo" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" required></label>
         <label><span class="pt">Chave Pix para receber</span><span class="en" lang="en">Pix key to get paid</span><input name="pix" autocomplete="off" maxlength="120" required></label>
-        <p class="nota"><span class="pt">O nome e a chave Pix ficam guardados só para pagar a sua comissão, e só a administração do Nexus vê.</span><span class="en" lang="en">Your name and Pix key are kept only to pay your commission, and only Nexus administration sees them.</span></p>
+        <!-- Evaluation form: Diego reads it before approving. / Ficha de avaliação: o Diego lê antes de aprovar. -->
+        <fieldset class="afi-ficha">
+          <legend><span class="pt">Ficha para avaliação</span><span class="en" lang="en">Evaluation form</span></legend>
+          <p class="nota"><span class="pt">Conte sobre o seu canal. O pedido é avaliado e aprovado um por um.</span><span class="en" lang="en">Tell us about your channel. Each request is reviewed and approved one by one.</span></p>
+          <label><span class="pt">Onde você divulga</span><span class="en" lang="en">Where you share</span><select name="plataforma" required><option value="">Escolha / Choose</option><option>YouTube</option><option>Instagram</option><option>TikTok</option><option>Twitch</option><option>Facebook</option><option value="Site ou blog">Site ou blog / Site or blog</option><option value="Outro">Outro / Other</option></select></label>
+          <label><span class="pt">Link do canal ou perfil</span><span class="en" lang="en">Channel or profile link</span><input name="canal" type="url" inputmode="url" placeholder="https://" maxlength="200" required></label>
+          <div class="afi-par">
+            <label><span class="pt">Seguidores ou inscritos</span><span class="en" lang="en">Followers or subscribers</span><input name="seguidores" inputmode="numeric" placeholder="12000" maxlength="20" required></label>
+            <label><span class="pt">Média de visualizações por post ou vídeo</span><span class="en" lang="en">Average views per post or video</span><input name="visualizacoes" inputmode="numeric" placeholder="3000" maxlength="20" required></label>
+          </div>
+          <label><span class="pt">Sobre o que é o seu conteúdo</span><span class="en" lang="en">What your content is about</span><textarea name="conteudo" rows="3" maxlength="600" required></textarea></label>
+          <label><span class="pt">Como pretende divulgar o Nexus Inside</span><span class="en" lang="en">How you plan to share Nexus Inside</span><textarea name="divulgacao" rows="3" maxlength="600" required></textarea></label>
+          <label><span class="pt">Outros canais (opcional)</span><span class="en" lang="en">Other channels (optional)</span><textarea name="outros" rows="2" maxlength="600"></textarea></label>
+        </fieldset>
+        <p class="nota"><span class="pt">A ficha serve só para avaliar o pedido. O nome e a chave Pix ficam guardados só para pagar a sua comissão. Só a administração do Nexus vê esses dados.</span><span class="en" lang="en">The form is only used to review your request. Your name and Pix key are kept only to pay your commission. Only Nexus administration sees this data.</span></p>
         <p class="conta-erro" data-erro-pedir hidden></p>
         <button class="botao botao-principal" type="submit"><span class="pt">Pedir para ser afiliado</span><span class="en" lang="en">Ask to become an affiliate</span></button>
       </form>
     </section>
     <section data-vista="aguardando" hidden>
-      <div class="conta-aviso"><p><span class="pt">Pedido enviado com o código <b data-cod></b>. Ele começa a valer quando for aprovado.</span><span class="en" lang="en">Request sent with the code <b data-cod></b>. It starts working once approved.</span></p></div>
+      <div class="conta-aviso"><p><span class="pt">Pedido enviado com o código <b data-cod></b>. A sua ficha está em avaliação; o código começa a valer quando for aprovado.</span><span class="en" lang="en">Request sent with the code <b data-cod></b>. Your form is under review; the code starts working once approved.</span></p></div>
     </section>
     <section data-vista="pausado" hidden>
       <div class="conta-aviso"><p><span class="pt">O código <b data-cod></b> está pausado e não dá desconto agora. As comissões já ganhas continuam abaixo.</span><span class="en" lang="en">The code <b data-cod></b> is paused and gives no discount now. Commissions already earned are still below.</span></p></div>
@@ -187,7 +201,7 @@
 </footer>
 
 <script src="../../porta.js?v=20261130b" defer></script>
-<script type="module" src="../../afiliado.js?v=20261205a"></script>
+<script type="module" src="../../afiliado.js?v=20261205b"></script>
 <script type="module" src="../../topo-conta.js?v=20261205a"></script>
 </body>
 </html>

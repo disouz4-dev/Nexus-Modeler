@@ -797,3 +797,15 @@ a.bx-so:hover, .bx-meu { border-color: var(--ciano); color: var(--texto); }
 .afi-detalhe { margin-top: 24px; color: var(--texto-2); }
 .afi-detalhe summary { cursor: pointer; }
 .afi-detalhe .afi-regras { margin-top: 12px; }
+.afi-ficha { border: 1px solid var(--borda); border-radius: 12px; padding: 14px 16px 16px; margin: 4px 0 0; display: grid; gap: 14px; min-width: 0; }
+.afi-ficha legend { padding: 0 6px; font-weight: 600; color: var(--texto); }
+.afi-ficha .nota { margin: 0; }
+.afi-ficha select, .afi-ficha textarea { width: 100%; padding: 10px 12px; background: var(--fundo); color: var(--texto); border: 1px solid var(--borda-forte); border-radius: 10px; font: 400 15px var(--corpo); }
+.afi-ficha select { min-height: 46px; }
+.afi-ficha textarea { resize: vertical; }
+.afi-ficha select:focus, .afi-ficha textarea:focus { outline: none; border-color: var(--ciano); box-shadow: 0 0 0 3px rgba(41, 182, 255, 0.2); }
+.afi-par { display: grid; align-items: end; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+.afi-form { max-width: 560px; }
+.admin-ficha { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 16px; margin: 10px 0 0; font-size: 14px; }
+.admin-ficha dt { color: var(--texto-3); }
+.admin-ficha dd { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }

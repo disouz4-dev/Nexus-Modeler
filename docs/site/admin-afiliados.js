@@ -93,6 +93,26 @@ function desenhar() {
         : botao(T("Reativar", "Reactivate"), T("Confirmar", "Confirm"), () => chamar("/afiliados/decidir", { codigo: a.codigo, estado: "ativo" })));
     }
     li.append(quem, datas, acao);
+    // Evaluation form sent with the request, open while it waits for a decision. / Ficha enviada com o pedido, aberta enquanto espera decisão.
+    const fi = a.ficha || {};
+    if (Object.keys(fi).length) {
+      const det = novo("details", "admin-criador");
+      det.open = a.estado === "pedido";
+      det.append(novo("summary", "", T("Ficha de avaliação", "Evaluation form")));
+      const dl = novo("dl", "admin-ficha");
+      const campos = [["plataforma", "Onde divulga", "Where"], ["canal", "Canal", "Channel"], ["seguidores", "Seguidores", "Followers"], ["visualizacoes", "Visualizações médias", "Average views"],
+        ["conteudo", "Conteúdo", "Content"], ["divulgacao", "Como vai divulgar", "How they will share"], ["outros", "Outros canais", "Other channels"]];
+      for (const [k, pt, en] of campos) {
+        if (!fi[k]) continue;
+        const dd = novo("dd");
+        // Only https links become clickable. / Só link https vira clicável.
+        if (k === "canal" && /^https:\/\//.test(fi[k])) { const l = novo("a", "", fi[k]); l.href = fi[k]; l.target = "_blank"; l.rel = "noopener noreferrer"; dd.append(l); }
+        else dd.textContent = fi[k];
+        dl.append(novo("dt", "", T(pt, en)), dd);
+      }
+      det.append(dl);
+      li.append(det);
+    }
     if (a.vendas.length) {
       const det = novo("details", "admin-criador");
       det.append(novo("summary", "", a.vendas.length + T(" venda(s)", " sale(s)")));
