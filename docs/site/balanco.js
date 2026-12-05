@@ -14,7 +14,7 @@ const T = (pt, en) => (em() ? en : pt);
 const $ = (s) => document.querySelector(s);
 const FUSO = "America/Sao_Paulo";
 const MEIOS = { pix: ["Pix", "Pix"], credit_card: ["Cartão", "Card"], "": ["Não gravado", "Not recorded"] };
-const PLANOS = { gratis: "Free", essentials: "Essentials", pro: "Pro" };
+const PLANOS = { gratis: "Core", essentials: "Essentials", pro: "Pro" };
 let dados = null, pedido = 0;
 
 const mostrar = (v) => {
