@@ -105,7 +105,9 @@ function controleCriador(c) {
   const sum = document.createElement("summary");
   sum.textContent = T("Criador de conteúdo: ", "Content creator: ") +
     (modoAtual === "nao" ? T("desligado", "off") : modoAtual === "todas" ? T("todas as firmwares", "every firmware") :
-      [...escolhidasAtuais].map((p) => par(PRODUTOS, p)).join(", ") || T("nenhuma firmware", "no firmware"));
+      [...escolhidasAtuais].map((p) => par(PRODUTOS, p)).join(", ") || T("nenhuma firmware", "no firmware")) +
+    // The creator's own Pix key, for paying them. / A chave Pix do próprio criador, para pagar a ele.
+    ((criadores.get(c.uid) || {}).pix ? " · Pix: " + criadores.get(c.uid).pix : "");
   det.append(sum);
 
   const corpo = document.createElement("div");

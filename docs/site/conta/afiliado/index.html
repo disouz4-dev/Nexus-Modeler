@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../../estilo.css?v=20261205d">
+<link rel="stylesheet" href="../../estilo.css?v=20261205e">
 <link rel="stylesheet" href="../../porta.css?v=20261130b">
 </head>
 <body>
@@ -185,6 +185,13 @@
         <dt><span class="pt">Seu código</span><span class="en" lang="en">Your code</span></dt><dd><code data-cod></code></dd>
         <dt><span class="pt">Seu link</span><span class="en" lang="en">Your link</span></dt><dd><code data-link></code> <button class="botao botao-linha botao-pequeno" type="button" data-copiar><span class="pt">Copiar</span><span class="en" lang="en">Copy</span></button></dd>
       </dl>
+      <!-- Pix key to get paid, saved through the payment Worker. / Chave Pix para receber, gravada pelo Worker de pagamento. -->
+          <form class="conta-form afi-pix" data-form-pix novalidate>
+            <label><span class="pt">Chave Pix para pagamento</span><span class="en" lang="en">Pix key for payment</span><input name="pix" autocomplete="off" spellcheck="false" maxlength="120" placeholder="e-mail, CPF, celular ou chave aleatória" required></label>
+            <p class="nota"><span class="pt">É nela que o Nexus paga você. Só a administração do Nexus vê.</span><span class="en" lang="en">This is where Nexus pays you. Only Nexus administration sees it.</span></p>
+            <p class="conta-ok" data-pix-ok hidden></p><p class="conta-erro" data-pix-erro hidden></p>
+            <button class="botao botao-linha botao-pequeno" type="submit"><span class="pt">Salvar a chave Pix</span><span class="en" lang="en">Save Pix key</span></button>
+          </form>
       <div class="admin-numeros bal-numeros">
         <div><b data-n="aguardando"></b><span class="pt">aguardando os 7 dias</span><span class="en" lang="en">waiting the 7 days</span></div>
         <div><b data-n="liberada"></b><span class="pt">liberado, a receber</span><span class="en" lang="en">released, to be paid</span></div>
@@ -216,7 +223,7 @@
 </footer>
 
 <script src="../../porta.js?v=20261130b" defer></script>
-<script type="module" src="../../afiliado.js?v=20261205d"></script>
+<script type="module" src="../../afiliado.js?v=20261205e"></script>
 <script type="module" src="../../topo-conta.js?v=20261205a"></script>
 </body>
 </html>

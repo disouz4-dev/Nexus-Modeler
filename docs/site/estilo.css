@@ -809,6 +809,9 @@ a.bx-so:hover, .bx-meu { border-color: var(--ciano); color: var(--texto); }
 .afi-cupom-status { display: inline-block; font-weight: 600; }
 .afi-cupom-status.livre { color: #7ee2a8; }
 .afi-cupom-status.ocupado { color: #ff8a80; }
+/* Pix key form. / Formulário da chave Pix. */
+.afi-pix { margin: 12px 0 18px; max-width: 460px; gap: 10px; }
+.afi-pix .nota { margin: 0; }
 .afi-trocar { margin: 18px 0; color: var(--texto-2); }
 .afi-trocar summary { cursor: pointer; }
 .afi-trocar form { margin-top: 12px; }
