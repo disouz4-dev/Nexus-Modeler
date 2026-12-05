@@ -779,3 +779,21 @@ a.bx-so:hover, .bx-meu { border-color: var(--ciano); color: var(--texto); }
 .bt-grupo, .bt-item { scroll-margin-top: 420px; }
 @media (max-height: 560px) { .bt-fixo { position: static; } }
 @media (max-width: 760px) { .bt-fixo { top: 110px; } }
+
+/* Affiliate code at checkout and the affiliate page. */
+/* Código de afiliado no pagamento e a página do afiliado. */
+.conta-codigo { display: grid; gap: 6px; margin: 0 0 14px; }
+.conta-codigo label { font-size: 13px; font-weight: 600; color: var(--texto-2); }
+.conta-codigo-linha { display: flex; gap: 8px; }
+.conta-codigo-linha input { flex: 1 1 auto; min-width: 0; min-height: 42px; padding: 0 12px; background: var(--fundo); color: var(--texto); border: 1px solid var(--borda-forte); border-radius: 10px; font: 500 15px var(--corpo); letter-spacing: 0.06em; text-transform: uppercase; }
+.conta-codigo-linha input:focus { outline: none; border-color: var(--ciano); box-shadow: 0 0 0 3px rgba(41, 182, 255, 0.2); }
+.conta-codigo-linha .botao { cursor: pointer; }
+.conta-codigo .nota { margin: 0; }
+.afi { display: grid; gap: 14px; max-width: 760px; }
+.afi .conta-titulo { margin-top: 0; }
+.afi-regras { margin: 0 0 18px; padding-left: 20px; display: grid; gap: 6px; color: var(--texto-2); }
+.afi-form { max-width: 460px; }
+.afi .conta-ficha code { overflow-wrap: anywhere; }
+.afi-detalhe { margin-top: 24px; color: var(--texto-2); }
+.afi-detalhe summary { cursor: pointer; }
+.afi-detalhe .afi-regras { margin-top: 12px; }

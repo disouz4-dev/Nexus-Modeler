@@ -7,6 +7,15 @@ import { firebaseConfig } from "./firebase-config.js";
 // Same config, so this is the same app and session the account page uses.
 // Mesma configuração, então é o mesmo app e a mesma sessão da página da conta.
 const auth = getAuth(initializeApp(firebaseConfig));
+
+// Affiliate link (?ref=CODE on any page): the code is kept in this browser for 30 days and filled in at checkout.
+// Only the code is kept, nothing personal; if storage is blocked, the buyer can still type it.
+// Link de afiliado (?ref=CODIGO em qualquer página): o código fica neste navegador por 30 dias e entra no pagamento.
+// Só o código fica guardado, nada pessoal; se o armazenamento estiver bloqueado, a pessoa ainda pode digitar.
+try {
+  const ref = (new URLSearchParams(location.search).get("ref") || "").trim().toUpperCase();
+  if (/^[A-Z0-9]{4,20}$/.test(ref)) localStorage.setItem("nexus_ref", JSON.stringify({ codigo: ref, em: Date.now() }));
+} catch (e) { /* storage blocked / armazenamento bloqueado */ }
 const base = new URL("./", import.meta.url);
 const idioma = document.getElementById("trocar-idioma");
 

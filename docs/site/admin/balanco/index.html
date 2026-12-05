@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../../estilo.css?v=20261203k">
+<link rel="stylesheet" href="../../estilo.css?v=20261205a">
 <link rel="stylesheet" href="../../porta.css?v=20261130b">
 </head>
 <body>
@@ -124,7 +124,7 @@
     <section data-vista="painel" hidden>
       <p class="chapeu"><span class="pt">Administração</span><span class="en" lang="en">Administration</span></p>
       <h1 class="conta-titulo"><span class="pt">Balanço</span><span class="en" lang="en">Balance</span></h1>
-      <p><a href="../"><span class="pt">Contas e compras</span><span class="en" lang="en">Accounts and purchases</span></a></p>
+      <p><a href="../"><span class="pt">Contas e compras</span><span class="en" lang="en">Accounts and purchases</span></a> · <a href="../afiliados/"><span class="pt">Afiliados</span><span class="en" lang="en">Affiliates</span></a></p>
       <div class="admin-filtros">
         <label><span class="pt">Ano</span><span class="en" lang="en">Year</span> <select data-ano></select></label>
         <label class="bal-caixa"><input type="checkbox" data-com-teste checked> <span class="pt">Contar a compra de teste</span><span class="en" lang="en">Count the test purchase</span></label>
@@ -139,6 +139,7 @@
           <div><b data-n="estornos"></b><span class="pt">estornado</span><span class="en" lang="en">refunded</span><small data-n="estornosN"></small></div>
           <div><b data-n="liquido"></b><span class="pt">vendido menos estornado</span><span class="en" lang="en">sold minus refunded</span></div>
           <div><b data-n="downloads">0</b><span class="pt">downloads de firmware</span><span class="en" lang="en">firmware downloads</span></div>
+          <div><b data-n="comissoes"></b><span class="pt">comissões de afiliado pagas</span><span class="en" lang="en">affiliate commissions paid</span></div>
           <div><b data-n="launcher">0</b><span class="pt">downloads do launcher</span><span class="en" lang="en">launcher downloads</span></div>
         </div>
         <div class="bal-rola"><table class="bal" data-tabela="meses"><thead><tr><th><span class="pt">Mês</span><span class="en" lang="en">Month</span></th><th class="bal-n"><span class="pt">Vendas</span><span class="en" lang="en">Sales</span></th><th class="bal-n"><span class="pt">Vendido</span><span class="en" lang="en">Sold</span></th><th class="bal-n"><span class="pt">Estornos</span><span class="en" lang="en">Refunds</span></th><th class="bal-n"><span class="pt">Estornado</span><span class="en" lang="en">Refunded</span></th><th class="bal-n"><span class="pt">Vendido menos estornado</span><span class="en" lang="en">Sold minus refunded</span></th><th class="bal-n"><span class="pt">Firmware</span><span class="en" lang="en">Firmware</span></th><th class="bal-n">Launcher</th></tr></thead><tbody></tbody></table></div>
@@ -168,7 +169,7 @@
 </footer>
 
 <script src="../../porta.js?v=20261130b" defer></script>
-<script type="module" src="../../balanco.js?v=20261205a"></script>
-<script type="module" src="../../topo-conta.js?v=20261202h"></script>
+<script type="module" src="../../balanco.js?v=20261205b"></script>
+<script type="module" src="../../topo-conta.js?v=20261205a"></script>
 </body>
 </html>

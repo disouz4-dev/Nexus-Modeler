@@ -1,0 +1,106 @@
+// Affiliate page: asks to join (name, code, Pix key) and shows the code, the link and the sales with their commission.
+// Everything goes through the payment Worker; the buyer's email never reaches this page.
+// Página do afiliado: pede para entrar (nome, código, chave Pix) e mostra o código, o link e as vendas com a comissão.
+// Tudo passa pelo Worker de pagamento; o e-mail de quem comprou nunca chega a esta página.
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { firebaseConfig } from "./firebase-config.js";
+import { LOJA } from "./loja.js?v=20261203e";
+
+const auth = getAuth(initializeApp(firebaseConfig));
+const raiz = document.documentElement;
+const em = () => raiz.getAttribute("data-lang") === "en";
+const T = (pt, en) => (em() ? en : pt);
+const $ = (s) => document.querySelector(s);
+const servidor = (LOJA.servidor || LOJA.teste).replace(/\/$/, "");
+const PLANOS = { essentials: "Essentials", pro: "Pro", gratis: "Core" };
+const ESTADOS = { aguardando: ["Aguardando até ", "Waiting until "], liberada: ["Liberada", "Released"], paga: ["Paga em ", "Paid on "], estornada: ["Estornada", "Refunded"] };
+let dados = null;
+
+const mostrar = (v) => {
+  $("[data-carregando]").hidden = true;
+  document.querySelectorAll("[data-vista]").forEach((s) => { s.hidden = s.dataset.vista !== v; });
+};
+const reais = (c) => (c / 100).toLocaleString(em() ? "en" : "pt-BR", { style: "currency", currency: "BRL" });
+const dia = (iso) => (iso ? new Date(iso).toLocaleDateString(em() ? "en-GB" : "pt-BR", { timeZone: "America/Sao_Paulo" }) : "");
+const nome = (p, plano) => (p === "teste" ? T("Compra de teste", "Test purchase") : (p === "fw-a1" ? "Nexus Cube Cortex " : p + " ") + (PLANOS[plano] || plano));
+
+async function chamar(rota, corpo) {
+  const r = await fetch(servidor + rota, {
+    method: "POST", headers: { Authorization: "Bearer " + (await auth.currentUser.getIdToken()), "Content-Type": "application/json" }, body: JSON.stringify(corpo || {})
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error(j.erro || r.status); e.status = r.status; throw e; }
+  return j;
+}
+
+function avisar(msg) { const p = $("[data-erro]"); p.textContent = msg || ""; p.hidden = !msg; }
+
+async function carregar() {
+  avisar("");
+  try {
+    dados = (await chamar("/afiliado")).afiliado;
+    desenhar();
+  } catch (e) {
+    mostrar("");
+    avisar(T("Não consegui abrir a área de afiliados agora. Tente de novo em instantes.", "Couldn't open the affiliate area now. Try again in a moment."));
+  }
+}
+
+function desenhar() {
+  if (!dados || dados.estado === "recusado") { mostrar("pedir"); return; }
+  document.querySelectorAll("[data-cod]").forEach((e) => { e.textContent = dados.codigo; });
+  if (dados.estado === "pedido") { mostrar("aguardando"); return; }
+  // A paused code still shows its sales below the notice. / Código pausado ainda mostra as vendas abaixo do aviso.
+  mostrar("painel");
+  const aviso = document.querySelector('[data-vista="pausado"]');
+  aviso.hidden = dados.estado !== "pausado";
+  aviso.parentNode.insertBefore(aviso, document.querySelector('[data-vista="painel"]'));
+  const link = new URL("../../inside/equipamentos/cube-baby/?ref=" + dados.codigo, location.href).href;
+  $("[data-link]").textContent = link;
+  $("[data-copiar]").onclick = async () => {
+    try { await navigator.clipboard.writeText(link); $("[data-copiar]").textContent = T("Copiado", "Copied"); }
+    catch (e) { getSelection().selectAllChildren($("[data-link]")); }
+  };
+  for (const k of ["aguardando", "liberada", "paga"]) $(`[data-n="${k}"]`).textContent = reais(dados.total[k] || 0);
+  const corpo = $("[data-vendas] tbody");
+  corpo.replaceChildren();
+  for (const v of dados.vendas) {
+    const tr = document.createElement("tr");
+    const est = ESTADOS[v.estado][em() ? 1 : 0] + (v.estado === "aguardando" ? dia(v.liberaEm) : v.estado === "paga" ? dia(v.comissaoPagaEm) : "");
+    [dia(v.pagoEm), nome(v.produto, v.plano), reais(v.centavos), reais(v.comissaoCentavos), est].forEach((t, i) => {
+      const c = document.createElement("td");
+      c.textContent = t;
+      if (i === 2 || i === 3) c.className = "bal-n";
+      tr.append(c);
+    });
+    corpo.append(tr);
+  }
+  $("[data-vendas]").hidden = !dados.vendas.length;
+  $("[data-sem-vendas]").hidden = !!dados.vendas.length;
+}
+
+$("[data-form-pedir]").onsubmit = async (ev) => {
+  ev.preventDefault();
+  const f = ev.target, erro = $("[data-erro-pedir]"), botao = f.querySelector("button");
+  const codigo = f.codigo.value.trim().toUpperCase(), nome = f.nome.value.trim(), pix = f.pix.value.trim();
+  f.codigo.value = codigo;
+  erro.hidden = true;
+  const ruim = (m) => { erro.textContent = m; erro.hidden = false; };
+  if (!nome || !pix) return ruim(T("Preencha o nome e a chave Pix.", "Fill in your name and Pix key."));
+  if (!/^[A-Z0-9]{4,20}$/.test(codigo)) return ruim(T("O código tem de 4 a 20 letras e números, sem espaço nem acento.", "The code has 4 to 20 letters and numbers, no spaces or accents."));
+  botao.disabled = true;
+  try {
+    await chamar("/afiliado/pedir", { codigo, nome, pix });
+    await carregar();
+  } catch (e) {
+    ruim(e.message === "codigo em uso" ? T("Esse código já é de outra pessoa. Escolha outro.", "That code belongs to someone else. Pick another.")
+      : e.message === "ja pediu" ? T("Esta conta já tem um pedido.", "This account already has a request.")
+      : T("Não consegui mandar o pedido. Tente de novo.", "Couldn't send the request. Try again."));
+  }
+  botao.disabled = false;
+};
+
+// Redraws in the other language. / Redesenha no outro idioma.
+new MutationObserver(() => { if (dados) desenhar(); }).observe(raiz, { attributes: true, attributeFilter: ["data-lang"] });
+onAuthStateChanged(auth, (u) => { if (!u) { mostrar("fora"); return; } carregar(); });

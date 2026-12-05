@@ -102,6 +102,8 @@ function desenhar() {
   $('[data-n="liquido"]').textContent = reais(s.bruto - s.totalEst);
   $('[data-n="downloads"]').textContent = dados.downloads.length;
   $('[data-n="launcher"]').textContent = launcher(dados.launcher);
+  // Affiliate commissions marked paid this year, among the sales listed. / Comissões de afiliado marcadas como pagas neste ano, entre as vendas listadas.
+  $('[data-n="comissoes"]').textContent = reais(s.ped.filter((p) => p.comissaoPagaEm && mesDe(p.comissaoPagaEm).startsWith(String(s.ano))).reduce((t, p) => t + (p.comissaoCentavos || 0), 0));
   $("[data-launcher-velho]").hidden = dados.launcherAtual;
 
   const cm = corpoDe("meses");
@@ -172,8 +174,9 @@ function planilha(tipo) {
       ...s.meses.map((m) => [s.ano + "-" + String(m.i + 1).padStart(2, "0"), m.n, dec(m.bruto), m.ne, dec(m.est), dec(m.bruto - m.est), m.dl, m.la]),
       ["Total", s.vendas.length, dec(s.bruto), s.est.length, dec(s.totalEst), dec(s.bruto - s.totalEst), dados.downloads.length, launcher(dados.launcher)]]);
   } else {
-    baixar(`nexus-vendas-${s.ano}.csv`, [["Pago em", "Produto", "Preço (R$)", "Cobrado do comprador (R$)", "Meio", "Parcelas", "E-mail da conta", "Pedido", "Transação InfinitePay", "Estornado em", "Conferir"],
-      ...s.ped.map((p) => [quando(p.pagoEm), nomeProduto(p.produto, p.plano), dec(p.centavos), dec(p.pagoCentavos), meio(p.meio), p.parcelas ?? "", p.email, p.pedido, p.transacao, quando(p.estornadoEm), p.conferir])]);
+    baixar(`nexus-vendas-${s.ano}.csv`, [["Pago em", "Produto", "Preço (R$)", "Cobrado do comprador (R$)", "Meio", "Parcelas", "E-mail da conta", "Pedido", "Transação InfinitePay", "Estornado em", "Conferir", "Código de afiliado", "Comissão (R$)", "Comissão paga em"],
+      ...s.ped.map((p) => [quando(p.pagoEm), nomeProduto(p.produto, p.plano), dec(p.centavos), dec(p.pagoCentavos), meio(p.meio), p.parcelas ?? "", p.email, p.pedido, p.transacao, quando(p.estornadoEm), p.conferir,
+        p.codigo || "", p.codigo ? dec(p.comissaoCentavos) : "", quando(p.comissaoPagaEm)])]);
   }
 }
 

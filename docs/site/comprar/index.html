@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../estilo.css?v=20261203i">
+<link rel="stylesheet" href="../estilo.css?v=20261205a">
 <link rel="stylesheet" href="../porta.css?v=20261130b">
 </head>
 <body>
@@ -158,6 +158,16 @@
         <div class="conta-pagar" data-pagar hidden>
           <p class="nota pt" data-subir hidden>Você já tem a Essentials. A Pro inclui tudo dela e mais o resto.</p>
           <p class="nota en" lang="en" data-subir hidden>You already own Essentials. Pro includes all of it and the rest.</p>
+          <!-- Affiliate code: optional, 10% off; the Worker checks it again and charges its own price. -->
+          <!-- Código de afiliado: opcional, 10% de desconto; o Worker confere de novo e cobra o próprio preço. -->
+          <form class="conta-codigo" data-codigo-form novalidate>
+            <label for="codigo-afiliado"><span class="pt">Código de afiliado (opcional)</span><span class="en" lang="en">Affiliate code (optional)</span></label>
+            <div class="conta-codigo-linha">
+              <input id="codigo-afiliado" name="codigo" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" data-codigo>
+              <button class="botao botao-linha botao-pequeno" type="submit"><span class="pt">Aplicar</span><span class="en" lang="en">Apply</span></button>
+            </div>
+            <p class="nota" data-codigo-msg hidden></p>
+          </form>
           <button class="botao botao-principal" type="button" data-abrir-pagamento><span class="pt">Pagar</span><span class="en" lang="en">Pay</span> <span data-preco-botao></span></button>
           <p class="nota pt">Pix ou cartão, pela InfinitePay. Pagamento único, para sempre nesta conta. O preço é o do Pix; no cartão, a taxa é somada e aparece antes de você pagar.</p>
           <p class="nota en" lang="en">Pix or card, through InfinitePay. One payment, yours for good on this account. The price is for Pix; by card, the card fee is added and shown before you pay.</p>
@@ -183,7 +193,7 @@
 </footer>
 
 <script src="../porta.js?v=20261130b" defer></script>
-<script type="module" src="../conta.js?v=20261203j"></script>
-<script type="module" src="../topo-conta.js?v=20261202h"></script>
+<script type="module" src="../conta.js?v=20261205a"></script>
+<script type="module" src="../topo-conta.js?v=20261205a"></script>
 </body>
 </html>

@@ -277,8 +277,18 @@ function ligarCompra() {
   if (!/^[a-z0-9][a-z0-9-]{0,39}$/.test(produto) || !oferta || (produto === "teste" && qs.get("teste") !== "1")) { mostrar("sem-produto"); return; }
   document.querySelector("[data-produto]").textContent = item.aparelho;
   document.querySelector("[data-plano]").textContent = oferta.nome;
-  document.querySelector("[data-preco]").textContent = oferta.preco;
-  document.querySelector("[data-preco-botao]").textContent = oferta.preco;
+  // Price in cents from the display text ("R$ 29,99"); the Worker's own price is what is charged.
+  // Preço em centavos a partir do texto ("R$ 29,99"); o que se cobra é o preço do próprio Worker.
+  const cheio = Math.round(Number(oferta.preco.replace(/[^0-9,]/g, "").replace(",", ".")) * 100);
+  const reais = (c) => (c / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  let codigo = "";
+  const precoAgora = (desconto) => {
+    // Same rule as the Worker: never below R$ 1. / Mesma regra do Worker: nunca abaixo de R$ 1.
+    const c = desconto ? Math.max(Math.min(cheio, 100), Math.round(cheio * (1 - desconto))) : cheio;
+    document.querySelector("[data-preco]").textContent = desconto ? reais(c) + " (" + oferta.preco + " − " + Math.round(desconto * 100) + "%)" : oferta.preco;
+    document.querySelector("[data-preco-botao]").textContent = reais(c);
+  };
+  precoAgora(0);
   const volta = "../comprar/?produto=" + produto + "&plano=" + plano + (qs.get("teste") === "1" ? "&teste=1" : "");
   document.querySelector("[data-ir-entrar]").href = "../conta/?volta=" + encodeURIComponent(volta) + "#entrar";
   // Signing out and going to the sign-in page, so a saved session never traps the buyer.
@@ -308,6 +318,39 @@ function ligarCompra() {
       } catch (e) { /* tries again / tenta de novo */ }
       await new Promise((f) => setTimeout(f, 5000));
     }
+  };
+  // Affiliate code: filled from the link (?ref=, kept 30 days) and checked with the Worker before showing the discount.
+  // Código de afiliado: vem do link (?ref=, guardado por 30 dias) e é conferido com o Worker antes de mostrar o desconto.
+  let codigoLigado = false;
+  const ligarCodigo = (servidor) => {
+    if (codigoLigado) return;
+    codigoLigado = true;
+    const form = document.querySelector("[data-codigo-form]"), campo = document.querySelector("[data-codigo]"), msg = document.querySelector("[data-codigo-msg]");
+    const dizer = (texto, ruim) => { msg.textContent = texto; msg.hidden = !texto; msg.classList.toggle("conta-erro", !!ruim); };
+    const aplicar = async () => {
+      const c = campo.value.trim().toUpperCase();
+      campo.value = c;
+      codigo = "";
+      precoAgora(0);
+      if (!c) { dizer(""); return; }
+      if (!/^[A-Z0-9]{4,20}$/.test(c)) { dizer(em() ? "Codes have 4 to 20 letters and numbers." : "O código tem de 4 a 20 letras e números.", true); return; }
+      try {
+        const r = await fetch(servidor.replace(/\/$/, "") + "/codigo", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ codigo: c }) });
+        const j = await r.json();
+        if (!r.ok || !j.valido) { dizer(em() ? "This code is not valid." : "Este código não vale.", true); return; }
+        codigo = c;
+        precoAgora(j.desconto);
+        dizer(em() ? Math.round(j.desconto * 100) + "% off with " + c + "." : Math.round(j.desconto * 100) + "% de desconto com " + c + ".");
+      } catch (e) { dizer(em() ? "Couldn't check the code. Try again." : "Não consegui conferir o código. Tente de novo.", true); }
+    };
+    form.onsubmit = (ev) => { ev.preventDefault(); aplicar(); };
+    let salvo = "";
+    try {
+      const g = JSON.parse(localStorage.getItem("nexus_ref") || "null");
+      if (g && Date.now() - g.em < 30 * 864e5) salvo = g.codigo;
+    } catch (e) { /* storage blocked / armazenamento bloqueado */ }
+    const doLink = (qs.get("ref") || "").trim();
+    if (doLink || salvo) { campo.value = doLink || salvo; aplicar(); }
   };
   let conferido = false;
   onAuthStateChanged(auth, (u) => {
@@ -339,6 +382,7 @@ function ligarCompra() {
       document.querySelector("[data-em-breve]").hidden = aberto;
       document.querySelector("[data-pagar]").hidden = !aberto;
       if (!aberto) return;
+      ligarCodigo(servidor);
       const botao = document.querySelector("[data-abrir-pagamento]");
       const erro = document.querySelector("[data-erro-pagamento]");
       botao.onclick = async () => {
@@ -352,7 +396,7 @@ function ligarCompra() {
           const r = await fetch(servidor.replace(/\/$/, "") + "/preferencia", {
             method: "POST",
             headers: { Authorization: "Bearer " + (await u.getIdToken()), "Content-Type": "application/json" },
-            body: JSON.stringify({ produto, plano })
+            body: JSON.stringify({ produto, plano, ...(codigo ? { codigo } : {}) })
           });
           const j = await r.json();
           if (!r.ok || !j.url) throw new Error(j.erro || "pagamento");
@@ -360,6 +404,10 @@ function ligarCompra() {
         } catch (e) {
           erro.textContent = e.message === "ja tem"
             ? (em() ? "This account already owns this firmware." : "Esta conta já tem esta firmware.")
+            : e.message === "codigo proprio"
+            ? (em() ? "You can't use your own affiliate code." : "Você não pode usar o seu próprio código de afiliado.")
+            : e.message === "codigo"
+            ? (em() ? "This affiliate code is not valid anymore. Remove it to pay the full price." : "Este código de afiliado não vale mais. Apague o código para pagar o preço cheio.")
             : (em() ? "The payment didn't open. Try again in a moment." : "O pagamento não abriu. Tente de novo em instantes.");
           // In test mode the reason is shown. / No modo de teste o motivo aparece.
           if (qs.get("teste") === "1") erro.textContent += " (" + e.message + ")";
