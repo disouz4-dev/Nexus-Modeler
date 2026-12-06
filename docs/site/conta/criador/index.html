@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="pt-BR" data-lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit do criador · Nexus</title>
+<meta name="description" content="Kit de thumbnails para os criadores de conteúdo do Nexus." data-en="Thumbnail kit for Nexus content creators.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0c0c0e">
+<link rel="icon" href="../../img/nexus-icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../estilo.css?v=20261205f">
+<link rel="stylesheet" href="../../porta.css?v=20261130b">
+<style>
+/* Creator kit grid and cards. / Grade e cartões do kit do criador. */
+.kit { max-width: 1040px; }
+.kit h2 { margin: 36px 0 4px; }
+.kit h3 { margin: 28px 0 12px; font-size: 16px; color: var(--texto-2); }
+.kit-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; align-items: start; }
+.kit-card { margin: 0; background: var(--painel); border: 1px solid var(--borda); border-radius: var(--raio); overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.kit-largo { grid-column: span 2; }
+@media (max-width: 620px) { .kit-largo { grid-column: auto; } }
+.kit-ver { display: grid; place-items: center; padding: 18px; min-height: 130px; }
+.kit-largo .kit-ver { padding: 0; }
+.kit-ver img { max-height: 220px; width: auto; }
+.kit-largo .kit-ver img { width: 100%; max-height: none; }
+.kit-card figcaption { padding: 12px 14px 4px; font-size: 14px; color: var(--texto-2); }
+.kit-bt { display: flex; gap: 8px; padding: 8px 14px 14px; flex-wrap: wrap; }
+.kit-fotos { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.kit-foto { display: flex; flex-direction: column; gap: 8px; background: var(--painel); border: 1px solid var(--borda); border-radius: var(--raio); padding: 12px; color: var(--texto-3); font-size: 12px; text-decoration: none; min-width: 0; }
+.kit-foto:hover { border-color: var(--ciano); color: var(--texto); }
+.kit-foto img { aspect-ratio: 4 / 3; object-fit: contain; width: 100%; }
+.kit-foto span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kit-cores { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+.kit-cor { display: grid; grid-template-columns: 36px auto; column-gap: 10px; align-items: center; background: var(--painel); border: 1px solid var(--borda); border-radius: 10px; padding: 8px 14px 8px 8px; color: var(--texto); font: inherit; font-size: 13px; cursor: pointer; text-align: left; }
+.kit-cor i { grid-row: span 2; width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--borda-forte); }
+.kit-cor span { color: var(--texto-3); font-size: 12px; }
+.kit-cor:hover { border-color: var(--ciano); }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="nx-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f8fc"/><stop offset="1" stop-color="#93a8bf"/></linearGradient>
+    <linearGradient id="nx-xg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fd0ff"/><stop offset="1" stop-color="#0f5fd6"/></linearGradient>
+    <radialGradient id="kn-corpo" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#4a4f57"/><stop offset=".55" stop-color="#1d2025"/><stop offset="1" stop-color="#0b0c0e"/></radialGradient>
+    <linearGradient id="kn-aro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b727c"/><stop offset="1" stop-color="#1a1c20"/></linearGradient>
+  </defs>
+  <symbol id="penrose" viewBox="-2 -2 104 90.6">
+<defs>
+<linearGradient id="nxx" gradientUnits="userSpaceOnUse" x1="100.000" y1="70.986" x2="40.984" y2="0.000"><stop offset="0" stop-color="#6fd6ff"/><stop offset="1" stop-color="#1f86e8"/></linearGradient>
+<linearGradient id="nxy" gradientUnits="userSpaceOnUse" x1="100.000" y1="70.986" x2="9.016" y2="86.603"><stop offset="0" stop-color="#1f86e8"/><stop offset="1" stop-color="#0b4fb8"/></linearGradient>
+<linearGradient id="nxz" gradientUnits="userSpaceOnUse" x1="9.016" y1="86.603" x2="40.984" y2="0.000"><stop offset="0" stop-color="#8fb2d4"/><stop offset="1" stop-color="#2a4462"/></linearGradient>
+</defs>
+<path d="M36.066 70.986 L36.066 70.986 L100.000 70.986 L100.000 70.986 L100.000 70.986 L90.984 55.369 L90.984 55.369 L59.016 0.000 L59.016 0.000 L59.016 0.000 L40.984 0.000 L40.984 0.000 L40.984 0.000 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L45.082 55.369 L45.082 55.369 L45.082 55.369 L36.066 70.986Z" fill="url(#nxx)"/>
+<path d="M27.049 86.603 L27.049 86.603 L90.984 86.603 L90.984 86.603 L90.984 86.603 L100.000 70.986 L100.000 70.986 L100.000 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L50.000 46.851 L50.000 46.851 L50.000 46.851 L40.984 31.234 L40.984 31.234 L40.984 31.234 L9.016 86.603 L9.016 86.603 L9.016 86.603Z" fill="url(#nxy)"/>
+<path d="M9.016 86.603 L9.016 86.603 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L54.918 55.369 L54.918 55.369 L54.918 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L40.984 0.000 L40.984 0.000 L40.984 0.000 L31.967 15.617 L0.000 70.986 L0.000 70.986 L0.000 70.986 L9.016 86.603Z" fill="url(#nxz)"/>
+<path d="M27.180 79.504 L35.377 65.307 L32.852 60.934 L36.885 53.949" fill="none" stroke="#ffffff" stroke-opacity=".30" stroke-width=".7" stroke-linejoin="round" transform="translate(.3 .3)"/>
+<path d="M27.180 79.504 L35.377 65.307 L32.852 60.934 L36.885 53.949" fill="none" stroke="#071a2c" stroke-opacity=".7" stroke-width=".65" stroke-linejoin="round"/>
+<circle cx="27.180" cy="79.504" r=".9" fill="none" stroke="#071a2c" stroke-opacity=".7" stroke-width=".5"/>
+<circle cx="36.885" cy="53.949" r=".9" fill="none" stroke="#071a2c" stroke-opacity=".7" stroke-width=".5"/>
+<path d="M12.230 72.292 L17.148 63.774 L17.148 51.905 L24.377 39.383" fill="none" stroke="#ffffff" stroke-opacity=".30" stroke-width=".7" stroke-linejoin="round" transform="translate(.3 .3)"/>
+<path d="M12.230 72.292 L17.148 63.774 L17.148 51.905 L24.377 39.383" fill="none" stroke="#071a2c" stroke-opacity=".7" stroke-width=".65" stroke-linejoin="round"/>
+<circle cx="12.230" cy="72.292" r=".9" fill="none" stroke="#071a2c" stroke-opacity=".7" stroke-width=".5"/>
+<circle cx="24.377" cy="39.383" r=".9" fill="none" stroke="#071a2c" stroke-opacity=".7" stroke-width=".5"/>
+<path d="M38.049 19.280 L46.246 33.477 L51.295 33.477 L55.328 40.462" fill="none" stroke="#ffffff" stroke-opacity=".30" stroke-width=".7" stroke-linejoin="round" transform="translate(.3 .3)"/>
+<path d="M38.049 19.280 L46.246 33.477 L51.295 33.477 L55.328 40.462" fill="none" stroke="#071a2c" stroke-opacity=".7" stroke-width=".65" stroke-linejoin="round"/>
+<circle cx="38.049" cy="19.280" r=".9" fill="none" stroke="#071a2c" stroke-opacity=".7" stroke-width=".5"/>
+<circle cx="55.328" cy="40.462" r=".9" fill="none" stroke="#071a2c" stroke-opacity=".7" stroke-width=".5"/>
+<path d="M51.770 9.938 L56.689 18.456 L66.967 24.391 L74.197 36.913" fill="none" stroke="#ffffff" stroke-opacity=".30" stroke-width=".7" stroke-linejoin="round" transform="translate(.3 .3)"/>
+<path d="M51.770 9.938 L56.689 18.456 L66.967 24.391 L74.197 36.913" fill="none" stroke="#071a2c" stroke-opacity=".7" stroke-width=".65" stroke-linejoin="round"/>
+<circle cx="51.770" cy="9.938" r=".9" fill="none" stroke="#071a2c" stroke-opacity=".7" stroke-width=".5"/>
+<circle cx="74.197" cy="36.913" r=".9" fill="none" stroke="#071a2c" stroke-opacity=".7" stroke-width=".5"/>
+<path d="M84.770 58.805 L68.377 58.805 L65.852 63.177 L57.787 63.177" fill="none" stroke="#ffffff" stroke-opacity=".30" stroke-width=".7" stroke-linejoin="round" transform="translate(.3 .3)"/>
+<path d="M84.770 58.805 L68.377 58.805 L65.852 63.177 L57.787 63.177" fill="none" stroke="#071a2c" stroke-opacity=".7" stroke-width=".65" stroke-linejoin="round"/>
+<circle cx="84.770" cy="58.805" r=".9" fill="none" stroke="#071a2c" stroke-opacity=".7" stroke-width=".5"/>
+<circle cx="57.787" cy="63.177" r=".9" fill="none" stroke="#071a2c" stroke-opacity=".7" stroke-width=".5"/>
+<path d="M86.000 75.358 L76.164 75.358 L65.885 81.293 L51.426 81.293" fill="none" stroke="#ffffff" stroke-opacity=".30" stroke-width=".7" stroke-linejoin="round" transform="translate(.3 .3)"/>
+<path d="M86.000 75.358 L76.164 75.358 L65.885 81.293 L51.426 81.293" fill="none" stroke="#071a2c" stroke-opacity=".7" stroke-width=".65" stroke-linejoin="round"/>
+<circle cx="86.000" cy="75.358" r=".9" fill="none" stroke="#071a2c" stroke-opacity=".7" stroke-width=".5"/>
+<circle cx="51.426" cy="81.293" r=".9" fill="none" stroke="#071a2c" stroke-opacity=".7" stroke-width=".5"/>
+<path d="M36.066 70.986 L36.066 70.986 L100.000 70.986 L100.000 70.986 L100.000 70.986 L90.984 55.369 L90.984 55.369 L59.016 0.000 L59.016 0.000 L59.016 0.000 L40.984 0.000 L40.984 0.000 L40.984 0.000 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L45.082 55.369 L45.082 55.369 L45.082 55.369 L36.066 70.986Z" fill="none" stroke="#eaf7ff" stroke-opacity=".8" stroke-width=".45" stroke-linejoin="round"/>
+<path d="M27.049 86.603 L27.049 86.603 L90.984 86.603 L90.984 86.603 L90.984 86.603 L100.000 70.986 L100.000 70.986 L100.000 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L36.066 70.986 L50.000 46.851 L50.000 46.851 L50.000 46.851 L40.984 31.234 L40.984 31.234 L40.984 31.234 L9.016 86.603 L9.016 86.603 L9.016 86.603Z" fill="none" stroke="#eaf7ff" stroke-opacity=".8" stroke-width=".45" stroke-linejoin="round"/>
+<path d="M9.016 86.603 L9.016 86.603 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L40.984 31.234 L54.918 55.369 L54.918 55.369 L54.918 55.369 L72.951 55.369 L72.951 55.369 L72.951 55.369 L40.984 0.000 L40.984 0.000 L40.984 0.000 L31.967 15.617 L0.000 70.986 L0.000 70.986 L0.000 70.986 L9.016 86.603Z" fill="none" stroke="#eaf7ff" stroke-opacity=".8" stroke-width=".45" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="nexus-palavra" viewBox="0 0 292 40">
+    <path d="M0 0h8v40h-8Z M40.8 0h8v40h-8Z M0 0 L10.8 0 L48.8 40 L38 40Z M60.8 0h48.8v8h-48.8Z M60.8 16h44.9v8h-44.9Z M60.8 32h48.8v8h-48.8Z M182.4 0 L182.4 26.4 Q182.4 40 196 40 L217.6 40 Q231.2 40 231.2 26.4 L231.2 0 L223.2 0 L223.2 26.4 Q223.2 32 217.6 32 L196 32 Q190.4 32 190.4 26.4 L190.4 0Z M292 0 L292 8 L254.08 8 Q251.2 8 251.2 10.88 L251.2 13.12 Q251.2 16 254.08 16 L281.12 16 Q292 16 292 26.88 L292 29.12 Q292 40 281.12 40 L243.2 40 L243.2 32 L281.12 32 Q284 32 284 29.12 L284 26.88 Q284 24 281.12 24 L254.08 24 Q243.2 24 243.2 13.12 L243.2 10.88 Q243.2 0 254.08 0 Z" fill="url(#nx-metal)"/>
+    <path d="M121.6 0 L131.2 0 L170.4 40 L160.8 40Z M170.4 0 L160.8 0 L121.6 40 L131.2 40Z" fill="url(#nx-xg)"/>
+  </symbol>
+  <symbol id="logo" viewBox="-2 -2 416 100">
+    <use href="#penrose" x="0" y="0" width="104" height="91"/>
+    <use href="#nexus-palavra" x="120" y="8" width="292" height="40"/>
+    <g fill="#29b6ff">
+      <rect x="120" y="73.4" width="58" height="1.4"/><rect x="354" y="73.4" width="58" height="1.4"/>
+      <text x="266" y="79.5" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="500" letter-spacing="8.6">MODELER</text>
+    </g>
+  </symbol>
+  <!-- Inside lockup: same as the Modeler one, with INSIDE between the bars. -->
+  <!-- Marca do Inside: igual à do Modeler, com INSIDE entre os traços. -->
+  <symbol id="logo-inside" viewBox="-2 -2 416 100">
+    <use href="#penrose" x="0" y="0" width="104" height="91"/>
+    <use href="#nexus-palavra" x="120" y="8" width="292" height="40"/>
+    <g fill="#29b6ff">
+      <rect x="120" y="73.4" width="58" height="1.4"/><rect x="354" y="73.4" width="58" height="1.4"/>
+      <text x="266" y="79.5" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="500" letter-spacing="11">INSIDE</text>
+    </g>
+  </symbol>
+  <!-- Family mark: triangle and NEXUS only, for the door page. -->
+  <!-- Marca da família: só o triângulo e NEXUS, para a porta. -->
+  <symbol id="logo-nexus" viewBox="-2 -2 416 95">
+    <use href="#penrose" x="0" y="0" width="104" height="91"/>
+    <use href="#nexus-palavra" x="120" y="25" width="292" height="40"/>
+  </symbol>
+</svg>
+
+<a class="pular" href="#conteudo"><span class="pt">Pular para o conteúdo</span><span class="en" lang="en">Skip to content</span></a>
+
+<header class="topo">
+  <div class="contem">
+    <a class="marca" href="../../" aria-label="Nexus">
+      <svg viewBox="-2 -2 416 95" role="img" aria-hidden="true"><use href="#logo-nexus"/></svg>
+    </a>
+    <nav class="produtos" aria-label="Produtos" data-aria-en="Products">
+      <a href="../../modeler/">Modeler</a>
+      <a href="../../inside/">Inside</a>
+    </nav>
+    <div class="topo-acoes">
+      <button class="idioma" type="button" id="trocar-idioma" aria-label="Read this page in English" data-aria-en="Ler a página em português">
+        <span class="pt"><b>PT</b> <span aria-hidden="true">/</span> EN</span><span class="en">PT <span aria-hidden="true">/</span> <b>EN</b></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo" class="admin">
+  <div class="contem afi kit">
+    <p class="chapeu"><span class="pt">Área do criador</span><span class="en" lang="en">Creator area</span></p>
+    <h1 class="conta-titulo"><span class="pt">Kit para thumbnails</span><span class="en" lang="en">Thumbnail kit</span></h1>
+    <!-- Shown until the creator record is checked. / Aparece até o registro de criador ser conferido. -->
+    <p class="lead" data-kit-espera><span class="pt">Conferindo a sua conta…</span><span class="en" lang="en">Checking your account…</span></p>
+    <div class="conta-aviso" data-kit-entrar hidden><p><span class="pt">Esta área é dos criadores de conteúdo do Nexus. Entre com a sua conta para abrir.</span><span class="en" lang="en">This area belongs to Nexus content creators. Sign in to open it.</span></p><a class="botao botao-pequeno" href="../?volta=..%2Fconta%2Fcriador%2F"><span class="pt">Entrar</span><span class="en" lang="en">Sign in</span></a></div>
+    <div class="conta-aviso" data-kit-negado hidden><p><span class="pt">Esta área é só para contas com o status de criador de conteúdo. Se você produz conteúdo sobre o Nexus, fale com a gente.</span><span class="en" lang="en">This area is only for accounts with content creator status. If you make content about Nexus, get in touch.</span></p><a class="botao botao-linha botao-pequeno" href="../"><span class="pt">Voltar para a conta</span><span class="en" lang="en">Back to the account</span></a></div>
+    <div data-kit hidden>
+    <p class="lead"><span class="pt">Tudo o que serve para montar thumbnails e vídeos sobre o Nexus: marcas, fundos, selos, telas do programa e fotos dos equipamentos, em alta resolução.</span><span class="en" lang="en">Everything you need for thumbnails and videos about Nexus: marks, backgrounds, seals, program screens and gear pictures, in high resolution.</span></p>
+    <p><a class="botao botao-principal" href="kit/kit-criador-nexus.zip" download><span class="pt">Baixar tudo</span><span class="en" lang="en">Download everything</span> (.zip, 14.2 MB)</a></p>
+
+    <h2><span class="pt">Marcas</span><span class="en" lang="en">Marks</span></h2>
+    <div class="kit-grade">
+      <figure class="kit-card"><div class="kit-ver" style="background:#0c0c0e"><img src="kit/logos/nexus-modeler-fundo-escuro.png" alt="" loading="lazy"></div>
+        <figcaption><span class="pt">Nexus Modeler, fundo escuro</span><span class="en" lang="en">Nexus Modeler, dark background</span></figcaption><div class="kit-bt"><a class="botao botao-linha botao-pequeno" href="kit/logos/nexus-modeler-fundo-escuro.png" download>PNG</a><a class="botao botao-linha botao-pequeno" href="kit/logos/nexus-modeler-fundo-escuro.svg" download>SVG</a></div></figure>
+      <figure class="kit-card"><div class="kit-ver" style="background:#eef1f4"><img src="kit/logos/nexus-modeler-fundo-claro.png" alt="" loading="lazy"></div>
+        <figcaption><span class="pt">Nexus Modeler, fundo claro</span><span class="en" lang="en">Nexus Modeler, light background</span></figcaption><div class="kit-bt"><a class="botao botao-linha botao-pequeno" href="kit/logos/nexus-modeler-fundo-claro.png" download>PNG</a><a class="botao botao-linha botao-pequeno" href="kit/logos/nexus-modeler-fundo-claro.svg" download>SVG</a></div></figure>
+      <figure class="kit-card"><div class="kit-ver" style="background:#3d5873"><img src="kit/logos/nexus-modeler-branco.png" alt="" loading="lazy"></div>
+        <figcaption><span class="pt">Nexus Modeler, branco (sobre foto)</span><span class="en" lang="en">Nexus Modeler, white (over photos)</span></figcaption><div class="kit-bt"><a class="botao botao-linha botao-pequeno" href="kit/logos/nexus-modeler-branco.png" download>PNG</a><a class="botao botao-linha botao-pequeno" href="kit/logos/nexus-modeler-branco.svg" download>SVG</a></div></figure>
+      <figure class="kit-card"><div class="kit-ver" style="background:#0c0c0e"><img src="kit/logos/nexus-inside-fundo-escuro.png" alt="" loading="lazy"></div>
+        <figcaption><span class="pt">Nexus Inside, fundo escuro</span><span class="en" lang="en">Nexus Inside, dark background</span></figcaption><div class="kit-bt"><a class="botao botao-linha botao-pequeno" href="kit/logos/nexus-inside-fundo-escuro.png" download>PNG</a><a class="botao botao-linha botao-pequeno" href="kit/logos/nexus-inside-fundo-escuro.svg" download>SVG</a></div></figure>
+      <figure class="kit-card"><div class="kit-ver" style="background:#eef1f4"><img src="kit/logos/nexus-inside-fundo-claro.png" alt="" loading="lazy"></div>
+        <figcaption><span class="pt">Nexus Inside, fundo claro</span><span class="en" lang="en">Nexus Inside, light background</span></figcaption><div class="kit-bt"><a class="botao botao-linha botao-pequeno" href="kit/logos/nexus-inside-fundo-claro.png" download>PNG</a><a class="botao botao-linha botao-pequeno" href="kit/logos/nexus-inside-fundo-claro.svg" download>SVG</a></div></figure>
+      <figure class="kit-card"><div class="kit-ver" style="background:#3d5873"><img src="kit/logos/nexus-inside-branco.png" alt="" loading="lazy"></div>
+        <figcaption><span class="pt">Nexus Inside, branco (sobre foto)</span><span class="en" lang="en">Nexus Inside, white (over photos)</span></figcaption><div class="kit-bt"><a class="botao botao-linha botao-pequeno" href="kit/logos/nexus-inside-branco.png" download>PNG</a><a class="botao botao-linha botao-pequeno" href="kit/logos/nexus-inside-branco.svg" download>SVG</a></div></figure>
+      <figure class="kit-card"><div class="kit-ver" style="background:#0c0c0e"><img src="kit/logos/nexus-simbolo.png" alt="" loading="lazy"></div>
+        <figcaption><span class="pt">Símbolo sozinho</span><span class="en" lang="en">Symbol only</span></figcaption><div class="kit-bt"><a class="botao botao-linha botao-pequeno" href="kit/logos/nexus-simbolo.png" download>PNG</a><a class="botao botao-linha botao-pequeno" href="kit/logos/nexus-simbolo.svg" download>SVG</a></div></figure>
+    </div>
+
+    <h2><span class="pt">Fundos e selos</span><span class="en" lang="en">Backgrounds and seals</span></h2>
+    <p class="nota"><span class="pt">Os fundos têm 1920×1080, já no formato da thumbnail do YouTube. O selo vai num canto, por cima da foto.</span><span class="en" lang="en">Backgrounds are 1920×1080, already in the YouTube thumbnail format. The seal goes in a corner, over the picture.</span></p>
+    <div class="kit-grade">
+      <figure class="kit-card kit-largo"><div class="kit-ver" style="background:#0c0c0e"><img src="kit/fundos/fundo-nexus-modeler.png" alt="" loading="lazy"></div>
+        <figcaption><span class="pt">Fundo com a marca do Modeler · 1920×1080</span><span class="en" lang="en">Background with the Modeler mark · 1920×1080</span></figcaption><div class="kit-bt"><a class="botao botao-linha botao-pequeno" href="kit/fundos/fundo-nexus-modeler.png" download>PNG</a></div></figure>
+      <figure class="kit-card kit-largo"><div class="kit-ver" style="background:#0c0c0e"><img src="kit/fundos/fundo-nexus-inside.png" alt="" loading="lazy"></div>
+        <figcaption><span class="pt">Fundo com a marca do Inside · 1920×1080</span><span class="en" lang="en">Background with the Inside mark · 1920×1080</span></figcaption><div class="kit-bt"><a class="botao botao-linha botao-pequeno" href="kit/fundos/fundo-nexus-inside.png" download>PNG</a></div></figure>
+      <figure class="kit-card kit-largo"><div class="kit-ver" style="background:#0c0c0e"><img src="kit/fundos/fundo-limpo.png" alt="" loading="lazy"></div>
+        <figcaption><span class="pt">Fundo sem marca · 1920×1080</span><span class="en" lang="en">Background without mark · 1920×1080</span></figcaption><div class="kit-bt"><a class="botao botao-linha botao-pequeno" href="kit/fundos/fundo-limpo.png" download>PNG</a></div></figure>
+      <figure class="kit-card"><div class="kit-ver" style="background:#55606c"><img src="kit/fundos/selo-nexus-modeler.png" alt="" loading="lazy"></div>
+        <figcaption><span class="pt">Selo de canto, Modeler</span><span class="en" lang="en">Corner seal, Modeler</span></figcaption><div class="kit-bt"><a class="botao botao-linha botao-pequeno" href="kit/fundos/selo-nexus-modeler.png" download>PNG</a></div></figure>
+      <figure class="kit-card"><div class="kit-ver" style="background:#55606c"><img src="kit/fundos/selo-nexus-inside.png" alt="" loading="lazy"></div>
+        <figcaption><span class="pt">Selo de canto, Inside</span><span class="en" lang="en">Corner seal, Inside</span></figcaption><div class="kit-bt"><a class="botao botao-linha botao-pequeno" href="kit/fundos/selo-nexus-inside.png" download>PNG</a></div></figure>
+    </div>
+
+    <h2><span class="pt">Telas e equipamentos</span><span class="en" lang="en">Screens and gear</span></h2>
+    <p class="nota"><span class="pt">Clique na imagem para baixar o PNG.</span><span class="en" lang="en">Click a picture to download the PNG.</span></p>
+    <h3><span class="pt">Telas do programa</span><span class="en" lang="en">Program screens</span></h3>
+    <div class="kit-grade kit-fotos">
+      <a class="kit-foto" href="kit/fotos/tela-principal.png" download><img src="kit/fotos/tela-principal.png" alt="" loading="lazy"><span>tela-principal.png</span></a>
+      <a class="kit-foto" href="kit/fotos/tela-dois-cabecotes.png" download><img src="kit/fotos/tela-dois-cabecotes.png" alt="" loading="lazy"><span>tela-dois-cabecotes.png</span></a>
+      <a class="kit-foto" href="kit/fotos/tela-capturas.png" download><img src="kit/fotos/tela-capturas.png" alt="" loading="lazy"><span>tela-capturas.png</span></a>
+      <a class="kit-foto" href="kit/fotos/tela-equalizador.png" download><img src="kit/fotos/tela-equalizador.png" alt="" loading="lazy"><span>tela-equalizador.png</span></a>
+      <a class="kit-foto" href="kit/fotos/tela-estudio.png" download><img src="kit/fotos/tela-estudio.png" alt="" loading="lazy"><span>tela-estudio.png</span></a>
+    </div>
+    <h3><span class="pt">Pedaleiras</span><span class="en" lang="en">Pedalboards</span></h3>
+    <div class="kit-grade kit-fotos">
+      <a class="kit-foto" href="kit/fotos/inside-pedaleira.png" download><img src="kit/fotos/inside-pedaleira.png" alt="" loading="lazy"><span>inside-pedaleira.png</span></a>
+      <a class="kit-foto" href="kit/fotos/cube-baby.png" download><img src="kit/fotos/cube-baby.png" alt="" loading="lazy"><span>cube-baby.png</span></a>
+    </div>
+    <h3><span class="pt">Cabeçotes</span><span class="en" lang="en">Amp heads</span></h3>
+    <div class="kit-grade kit-fotos">
+      <a class="kit-foto" href="kit/fotos/modeler-cabecote.png" download><img src="kit/fotos/modeler-cabecote.png" alt="" loading="lazy"><span>modeler-cabecote.png</span></a>
+      <a class="kit-foto" href="kit/fotos/be100.png" download><img src="kit/fotos/be100.png" alt="" loading="lazy"><span>be100.png</span></a>
+      <a class="kit-foto" href="kit/fotos/block5150.png" download><img src="kit/fotos/block5150.png" alt="" loading="lazy"><span>block5150.png</span></a>
+      <a class="kit-foto" href="kit/fotos/brit800.png" download><img src="kit/fotos/brit800.png" alt="" loading="lazy"><span>brit800.png</span></a>
+      <a class="kit-foto" href="kit/fotos/mark3.png" download><img src="kit/fotos/mark3.png" alt="" loading="lazy"><span>mark3.png</span></a>
+      <a class="kit-foto" href="kit/fotos/recto-dual.png" download><img src="kit/fotos/recto-dual.png" alt="" loading="lazy"><span>recto-dual.png</span></a>
+      <a class="kit-foto" href="kit/fotos/sl100.png" download><img src="kit/fotos/sl100.png" alt="" loading="lazy"><span>sl100.png</span></a>
+    </div>
+    <h3><span class="pt">Pedais</span><span class="en" lang="en">Pedals</span></h3>
+    <div class="kit-grade kit-fotos">
+      <a class="kit-foto" href="kit/fotos/agave-chorus.png" download><img src="kit/fotos/agave-chorus.png" alt="" loading="lazy"><span>agave-chorus.png</span></a>
+      <a class="kit-foto" href="kit/fotos/antennae-drive.png" download><img src="kit/fotos/antennae-drive.png" alt="" loading="lazy"><span>antennae-drive.png</span></a>
+      <a class="kit-foto" href="kit/fotos/birch-delay.png" download><img src="kit/fotos/birch-delay.png" alt="" loading="lazy"><span>birch-delay.png</span></a>
+      <a class="kit-foto" href="kit/fotos/cactus-gate.png" download><img src="kit/fotos/cactus-gate.png" alt="" loading="lazy"><span>cactus-gate.png</span></a>
+      <a class="kit-foto" href="kit/fotos/green-bean-drive.png" download><img src="kit/fotos/green-bean-drive.png" alt="" loading="lazy"><span>green-bean-drive.png</span></a>
+      <a class="kit-foto" href="kit/fotos/juniper-reverb.png" download><img src="kit/fotos/juniper-reverb.png" alt="" loading="lazy"><span>juniper-reverb.png</span></a>
+      <a class="kit-foto" href="kit/fotos/leo-overdrive.png" download><img src="kit/fotos/leo-overdrive.png" alt="" loading="lazy"><span>leo-overdrive.png</span></a>
+      <a class="kit-foto" href="kit/fotos/virgo-drive.png" download><img src="kit/fotos/virgo-drive.png" alt="" loading="lazy"><span>virgo-drive.png</span></a>
+    </div>
+
+    <h2><span class="pt">Cores e fontes</span><span class="en" lang="en">Colors and fonts</span></h2>
+    <p class="nota"><span class="pt">Clique na cor para copiar o código.</span><span class="en" lang="en">Click a color to copy its code.</span> <span data-copiado hidden></span></p>
+    <div class="kit-cores">
+      <button class="kit-cor" type="button" data-copiar="#0c0c0e"><i style="background:#0c0c0e"></i><b>#0c0c0e</b><span class="pt">Fundo</span><span class="en" lang="en">Background</span></button>
+      <button class="kit-cor" type="button" data-copiar="#16171a"><i style="background:#16171a"></i><b>#16171a</b><span class="pt">Painel</span><span class="en" lang="en">Panel</span></button>
+      <button class="kit-cor" type="button" data-copiar="#29b6ff"><i style="background:#29b6ff"></i><b>#29b6ff</b><span class="pt">Ciano</span><span class="en" lang="en">Cyan</span></button>
+      <button class="kit-cor" type="button" data-copiar="#5fd0ff"><i style="background:#5fd0ff"></i><b>#5fd0ff</b><span class="pt">Ciano claro</span><span class="en" lang="en">Light cyan</span></button>
+      <button class="kit-cor" type="button" data-copiar="#0f5fd6"><i style="background:#0f5fd6"></i><b>#0f5fd6</b><span class="pt">Azul</span><span class="en" lang="en">Blue</span></button>
+      <button class="kit-cor" type="button" data-copiar="#8fa3b8"><i style="background:#8fa3b8"></i><b>#8fa3b8</b><span class="pt">Aço</span><span class="en" lang="en">Steel</span></button>
+      <button class="kit-cor" type="button" data-copiar="#eceef1"><i style="background:#eceef1"></i><b>#eceef1</b><span class="pt">Texto</span><span class="en" lang="en">Text</span></button>
+    </div>
+    <p><span class="pt">Títulos em</span><span class="en" lang="en">Headlines in</span> <a href="https://fonts.google.com/specimen/Oswald" target="_blank" rel="noopener">Oswald</a> <span class="pt">(caixa alta, peso 500 ou 600). Texto em</span><span class="en" lang="en">(uppercase, weight 500 or 600). Body in</span> <a href="https://fonts.google.com/specimen/Inter" target="_blank" rel="noopener">Inter</a>. <span class="pt">As duas são grátis no Google Fonts.</span><span class="en" lang="en">Both are free on Google Fonts.</span></p>
+
+    <h2><span class="pt">Como usar</span><span class="en" lang="en">How to use</span></h2>
+    <ol class="afi-regras">
+      <li><span class="pt">Use a marca inteira, sem esticar, cortar, girar nem trocar as cores. Deixe um respiro em volta.</span><span class="en" lang="en">Use the whole mark without stretching, cropping, rotating or recoloring it. Leave some room around it.</span></li>
+      <li><span class="pt">Fundo escuro pede a versão "fundo escuro"; fundo claro, a "fundo claro"; por cima de foto, a branca.</span><span class="en" lang="en">Dark backgrounds take the "dark background" version, light ones the "light background" one, photos the white one.</span></li>
+      <li><span class="pt">Chame os equipamentos pelos nomes do Nexus (Brit 800, Leo Overdrive…). Não escreva nem mostre marcas e logos de fabricantes reais na thumbnail.</span><span class="en" lang="en">Call the gear by its Nexus names (Brit 800, Leo Overdrive…). Don't write or show real manufacturers' brands or logos on the thumbnail.</span></li>
+      <li><span class="pt">Pouco texto e grande: a thumbnail é vista pequena no celular. Três a cinco palavras bastam.</span><span class="en" lang="en">Little text, and big: thumbnails are seen small on phones. Three to five words are enough.</span></li>
+      <li><span class="pt">Se você é afiliado, ponha o seu cupom no vídeo e na descrição.</span><span class="en" lang="en">If you're an affiliate, put your coupon in the video and the description.</span></li>
+    </ol>
+    </div>
+  </div>
+</main>
+
+<footer class="rodape">
+  <div class="contem">
+    <svg class="logo" viewBox="-2 -2 416 95" role="img" aria-label="Nexus"><use href="#logo-nexus"/></svg>
+    <p class="autor"><span class="pt">Criado por</span><span class="en" lang="en">Created by</span> Diego di Souza · disouz4</p>
+    <p class="aviso pt">A conta Nexus guarda o seu nome, o seu e-mail e as suas compras. Nada disso é vendido nem passado adiante.</p>
+    <p class="aviso en" lang="en">Your Nexus account keeps your name, your email and your purchases. None of it is sold or passed on.</p>
+  </div>
+</footer>
+
+<script src="../../porta.js?v=20261130b" defer></script>
+<script type="module" src="../../criador-kit.js?v=20261206a"></script>
+<script type="module" src="../../topo-conta.js?v=20261205a"></script>
+</body>
+</html>
