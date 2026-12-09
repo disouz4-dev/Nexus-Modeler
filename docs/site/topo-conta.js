@@ -86,7 +86,9 @@ if (idioma) {
       sair.disabled = true;
       try { await signOut(auth); } catch (e) { sair.disabled = false; }
     };
-    menu.append(novo("b", "", nome), novo("small", "", u.email || ""), minha, sair);
+    const afi = rotulo(novo("a"), "Afiliados", "Affiliates");
+    afi.href = new URL("conta/afiliado/", base).href;
+    menu.append(novo("b", "", nome), novo("small", "", u.email || ""), minha, afi, sair);
     caixa.append(botao, menu);
 
     botao.onclick = () => {
@@ -105,4 +107,46 @@ if (idioma) {
   };
   document.addEventListener("click", (e) => { if (!caixa.contains(e.target)) fechar(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && fechar()) caixa.querySelector(".topo-avatar").focus(); });
+}
+
+// Account tabs: on the account and admin pages, a bar under the header moves between the screens.
+// "Creator kit" shows only for an active creator record and "Admin" only for the account the Firestore rules let read "contas".
+// Abas da conta: nas páginas da conta e do admin, uma barra embaixo do cabeçalho leva de uma tela para outra.
+// "Kit do criador" só aparece com registro de criador ativo e "Admin" só para a conta que as regras do Firestore deixam ler "contas".
+const aqui = location.pathname.slice(base.pathname.length);
+const topo = document.querySelector("header.topo");
+if (topo && /^(conta|admin)\//.test(aqui)) {
+  const ABAS = [
+    ["conta/", "Minha conta", "My account"],
+    ["conta/afiliado/", "Afiliados", "Affiliates"],
+    ["conta/criador/", "Kit do criador", "Creator kit", "criador"],
+    ["conta/estorno/", "Regras de estorno", "Refund rules"],
+    ["admin/", "Admin", "Admin", "admin"],
+  ];
+  const nav = novo("nav", "conta-abas");
+  nav.setAttribute("aria-label", "Conta");
+  const miolo = novo("div", "contem");
+  nav.append(miolo);
+  // The current tab is the longest path that starts this page's path. / A aba atual é o caminho mais longo que começa o desta página.
+  const atual = ABAS.map((a) => a[0]).filter((c) => aqui.startsWith(c)).sort((a, b) => b.length - a.length)[0];
+  const links = {};
+  for (const [caminho, pt, en, so] of ABAS) {
+    const a = rotulo(novo("a"), pt, en);
+    a.href = new URL(caminho, base).href;
+    if (caminho === atual) a.setAttribute("aria-current", "page");
+    // Gated tabs start hidden, except on their own page. / Abas restritas começam escondidas, menos na própria página.
+    if (so && caminho !== atual) a.hidden = true;
+    if (so) links[so] = a;
+    miolo.append(a);
+  }
+  topo.after(nav);
+  onAuthStateChanged(auth, async (u) => {
+    if (!u) return;
+    try {
+      const fs = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
+      const db = fs.getFirestore(auth.app);
+      fs.getDoc(fs.doc(db, "criadores", u.uid)).then((d) => { if (d.exists() && d.data().ativo) links.criador.hidden = false; }).catch(() => {});
+      fs.getDocs(fs.query(fs.collection(db, "contas"), fs.limit(1))).then(() => { links.admin.hidden = false; }).catch(() => {});
+    } catch (e) { /* offline / sem rede */ }
+  });
 }
